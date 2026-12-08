@@ -541,14 +541,72 @@
             padding: 9px 26px;
         }
         @media (max-width: 991.98px) {
-            ul.tourlist {
-                grid-template-columns: repeat(2, 1fr);
+            ul.tourlist,
+            ul.shi-destinationlist {
+                grid-template-columns: repeat(2, 1fr) !important;
             }
         }
         @media (max-width: 575.98px) {
-            ul.tourlist {
-                grid-template-columns: 1fr;
+            ul.tourlist,
+            ul.shi-destinationlist {
+                grid-template-columns: 1fr !important;
             }
+        }
+        /* Global Section Responsive Overrides */
+        html, body {
+            overflow-x: hidden !important;
+            max-width: 100% !important;
+        }
+        .shi-toppacknew,
+        .shi-destinationpkg,
+        .shi-bestservices,
+        .shi-customersreview,
+        .shi-white-bg {
+            height: auto !important;
+            padding: 56px 0 !important;
+        }
+        .shi-bacbg {
+            margin-top: 0 !important;
+        }
+        .popupsliderblk {
+            width: 100% !important;
+            overflow: hidden;
+        }
+        ul.shi-destinationlist {
+            display: grid !important;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin: 30px 0 0 0 !important;
+            padding: 0 !important;
+        }
+        ul.shi-destinationlist li {
+            width: 100% !important;
+            float: none !important;
+            margin: 0 !important;
+            height: auto !important;
+        }
+        ul.shi-servicelist li {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        ul.shi-servicelist li .shi-imgiconblk {
+            float: none !important;
+            width: auto !important;
+            flex-shrink: 0;
+        }
+        ul.shi-servicelist li .shi-txtrightblk {
+            float: none !important;
+            width: auto !important;
+            flex: 1;
+        }
+        ul.shi-btmsocal {
+            display: flex !important;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            padding: 0 15px !important;
         }
         .tourinner, .shi-destiblk, .edublk {
             border-radius: 12px;
@@ -575,24 +633,80 @@
             transition: all 0.25s ease;
         }
         @media (max-width: 991.98px) {
+            .headerbgnew {
+                height: auto !important;
+            }
+            .headeblk {
+                position: relative !important;
+                height: auto !important;
+            }
+            .newslide,
+            .newslide .swiper-container,
+            .newslide .swiper-slide {
+                height: 440px !important;
+            }
+            .offerslidernew {
+                width: 100% !important;
+                padding: 20px 18px !important;
+            }
+            .offerslidernew .head1 {
+                font-size: clamp(1.45rem, 4vw, 2.2rem) !important;
+                line-height: 1.25 !important;
+            }
+            .offerslidernew .subhead1 {
+                font-size: clamp(1rem, 2.5vw, 1.3rem) !important;
+            }
+            .offerslidernew .ptxt {
+                font-size: 13.5px !important;
+            }
+            .shi-headtxt {
+                font-size: clamp(1.45rem, 3.5vw, 2rem) !important;
+                line-height: 1.3 !important;
+            }
+            .shi-subheadtxt {
+                font-size: 14px !important;
+                line-height: 1.5 !important;
+            }
             .shi-top-b ul.spi-topleft,
             .shi-top-b ul.spi-topright {
                 justify-content: center;
                 flex-wrap: wrap;
                 gap: 8px;
             }
-            .shi-serblk {
-                display: flex;
-                flex-wrap: wrap;
-                gap: 8px;
-            }
-            .shi-serblk li {
-                width: 100% !important;
-                margin-right: 0 !important;
-            }
             .shi-searchbg {
                 height: auto !important;
-                padding: 18px 0 !important;
+                padding: 20px 0 26px !important;
+            }
+            .tt-why-photo-wrap img {
+                height: 300px !important;
+            }
+            .shi-padleft {
+                padding-left: 15px !important;
+            }
+        }
+        @media (max-width: 575.98px) {
+            .newslide,
+            .newslide .swiper-container,
+            .newslide .swiper-slide {
+                height: 360px !important;
+            }
+            .tt-enquiry-wrap {
+                padding: 24px 16px !important;
+            }
+            .tt-why-photo-wrap img {
+                height: 240px !important;
+            }
+            .shi-toppack,
+            .shi-toppackother,
+            .shi-onpack,
+            .shi-toppacknew,
+            .shi-destinationpkg,
+            .shi-tourpackages,
+            .shi-bestservices,
+            .shi-customersreview,
+            .shi-addressform,
+            .shi-addresscolor {
+                padding: 44px 0 !important;
             }
         }
     </style>
