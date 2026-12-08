@@ -269,17 +269,19 @@
         }
         .shi-searchbg {
             background-image: none !important;
-            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%) !important;
-            border-top: 4px solid #eab308;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            background: linear-gradient(180deg, #1e293b 0%, #856318 52%, #eab308 85%, #f6c431 100%) !important;
+            border-top: 3px solid #eab308;
+            border-bottom: none;
             height: auto !important;
-            padding: 26px 0 !important;
+            padding: 28px 0 34px !important;
         }
         .tt-search-card {
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: rgba(15, 23, 42, 0.86);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(251, 191, 36, 0.28);
             border-radius: 12px;
             padding: 18px 20px;
+            box-shadow: 0 14px 30px rgba(15, 23, 42, 0.25);
         }
         .tt-search-card .form-control {
             height: 44px;
