@@ -1,81 +1,84 @@
-<div class="shi-bacbg sec-slide-effect"></div>
+<div class="shi-bacbg"></div>
 
-<div class="shi-btmstrip sec-slide-effect">
+<div class="shi-btmstrip">
     <div class="container">
         <div class="row">
-            <div class="col-sm-12 col-md-3 col-lg-3">
-                <img src="{{ asset('logo.png') }}" alt="Shikhar Travels Logo" class="footer-logo" />
-                <div class="shi-logoftr">Multiple Time National Tourism Award Winner</div>
+            <div class="col-12 col-md-6 col-lg-3 mb-4 mb-lg-0">
+                <img src="{{ asset('logo.png') }}" alt="Tibet Trekking Tour Logo" class="footer-logo" />
+                <div class="font-weight-bold mb-2" style="color: #1e293b; font-size: 15px;">Tibet Trekking Tour</div>
+                <p class="small mb-3" style="color: #334155; line-height: 1.55;">
+                    Authorized Tibet &amp; Himalayan expedition specialists crafting Lhasa cultural journeys, Kailash pilgrimages, and Everest Base Camp overland crossings.
+                </p>
+                <div class="tt-footer-social d-flex" style="gap: 8px;">
+                    <a href="#"><i class="fa fa-facebook"></i></a>
+                    <a href="#"><i class="fa fa-instagram"></i></a>
+                    <a href="#"><i class="fa fa-youtube-play"></i></a>
+                    <a href="#"><i class="fa fa-whatsapp"></i></a>
+                </div>
             </div>
-            <div class="col-sm-12 col-md-6 col-lg-6">
+
+            <div class="col-12 col-md-6 col-lg-6 mb-4 mb-lg-0">
                 <div class="row">
-                    <div class="col-sm-12 col-md-4 col-lg-4">
-                        <div class="shi-ftrhead">Quick Links</div>
+                    <div class="col-6 col-sm-4 mb-3 mb-sm-0">
+                        <div class="shi-ftrhead">Tibet Regions</div>
                         <ul class="shi-ftrlist">
-                            <li><a href="#">Culture</a></li>
-                            <li><a href="#">Wildlife</a></li>
-                            <li><a href="#">Incentive Ideas</a></li>
-                            <li><a href="#">Activity Holidays</a></li>
-                            <li><a href="#">Fixed Departure</a></li>
-                            <li><a href="#">Luxury Holidays</a></li>
-                            <li><a href="#">Destination Wedding</a></li>
-                            <br>
-                            <li><b>Partner Company</b></li>
-                            <li><a href="#">Life on the Planet Ladakh</a></li>
+                            <li><a href="#">&rsaquo; Lhasa &amp; Potala</a></li>
+                            <li><a href="#">&rsaquo; Mount Kailash</a></li>
+                            <li><a href="#">&rsaquo; Everest North Camp</a></li>
+                            <li><a href="#">&rsaquo; Shigatse &amp; Gyantse</a></li>
+                            <li><a href="#">&rsaquo; Namtso Lake</a></li>
+                            <li><a href="#">&rsaquo; Nyingchi Valley</a></li>
                         </ul>
                     </div>
-                    <div class="col-sm-12 col-md-4 col-lg-4">
-                        <div class="shi-ftrhead">Navigation</div>
+
+                    <div class="col-6 col-sm-4 mb-3 mb-sm-0">
+                        <div class="shi-ftrhead">Expeditions</div>
                         <ul class="shi-ftrlist">
-                            <li><a href="#">Airline Ticketing</a></li>
-                            <li><a href="#">Transportation</a></li>
-                            <li><a href="#">List of Expeditions Handled</a></li>
-                            <li><a href="#">Women Only Travel</a></li>
-                            <li><a href="#">Festivals of India</a></li>
-                            <li><a href="#">Corporate Social Responsibility</a></li>
-                            <li><a href="#">Term &amp; Condition</a></li>
-                            <li><a href="#">Disclaimer</a></li>
-                            <li><a href="#">Privacy Policy</a></li>
+                            <li><a href="#">&rsaquo; Kailash Yatra</a></li>
+                            <li><a href="#">&rsaquo; Ganden Samye Trek</a></li>
+                            <li><a href="#">&rsaquo; Overland 4x4 Tours</a></li>
+                            <li><a href="#">&rsaquo; Saga Dawa Festival</a></li>
+                            <li><a href="#">&rsaquo; Monastery Retreats</a></li>
+                            <li><a href="#">&rsaquo; Sky Train Routes</a></li>
                         </ul>
                     </div>
-                    <div class="col-sm-12 col-md-4 col-lg-4">
-                        <div class="shi-ftrhead">Other Links</div>
+
+                    <div class="col-12 col-sm-4">
+                        <div class="shi-ftrhead">Travel Info</div>
                         <ul class="shi-ftrlist">
-                            <li><a href="#">Payment - ICICI</a></li>
-                            <li><a href="#">Payment - Razorpay</a></li>
-                            <li><a href="#">About Shikhar</a></li>
-                            <li><a href="#">Awards &amp; Achievements</a></li>
-                            <li><a href="#">Career</a></li>
-                            <li><a href="#">Contact us</a></li>
-                            <li><a href="#">Enquiry</a></li>
-                            <li><a href="#">Group Websites</a></li>
-                            <li><a href="#">Blog</a></li>
-                            <li><a href="#">Insurance Partner</a></li>
+                            <li><a href="#">&rsaquo; Tibet Travel Permit</a></li>
+                            <li><a href="#">&rsaquo; Altitude Safety</a></li>
+                            <li><a href="#">&rsaquo; Packing Checklist</a></li>
+                            <li><a href="#">&rsaquo; Terms &amp; Conditions</a></li>
+                            <li><a href="#">&rsaquo; Privacy Policy</a></li>
+                            <li><a href="#">&rsaquo; Contact Desk</a></li>
                         </ul>
                     </div>
                 </div>
             </div>
-            <div class="col-sm-12 col-md-3 col-lg-3 shi-newsletter">
-                <div id="customForm">
-                    <div class="quick_form_8_css" style="background-color: rgb(255, 218, 42); width: 100%; max-width: 350px; z-index: 2; font-family: Arial; border-width: 1px; border-style: solid; border-color: rgb(235, 235, 235); overflow: hidden" name="SIGNUP_BODY">
-                        <div>
-                            <span style="font-size: 14px; font-family: Arial; font-weight: bold; color: rgb(136, 136, 136); text-align: left; padding: 10px 20px 5px; width: 100%; display: block; background-color: rgb(255, 218, 42)" id="SIGNUP_HEADING">Join Our Newsletter</span>
-                            <form method="POST" id="zcampaignOptinForm" style="margin: 0px; width: 100%" action="#">
-                                <div style="position: relative; margin: 10px 10px 10px; width: 165px; height: 30px; display: inline-block">
-                                    <input type="email" style="font-size: 14px; border: 1px solid rgb(221, 221, 221); border-radius: 0; width: 100%; height: 100%; z-index: 4; outline: none; padding: 5px 10px; color: rgb(136, 136, 136); text-align: left; font-family: Arial; background-color: rgb(255, 255, 255); box-sizing: border-box" placeholder="Email" name="CONTACT_EMAIL" id="EMBED_FORM_EMAIL_LABEL" required>
-                                </div>
-                                <div style="position: relative; margin: 10px 5px; width: 90px; height: 30px; text-align: left; display: inline-block">
-                                    <input type="submit" style="text-align: center; border-radius: 5px; width: 100%; height: 100%; z-index: 5; border: 0px; color: rgb(255, 255, 255); cursor: pointer; outline: none; font-size: 14px; background-color: rgb(0, 0, 0); margin: 0px" name="SIGNUP_SUBMIT_BUTTON" id="zcWebOptin" value="Join Now">
-                                </div>
-                            </form>
+
+            <div class="col-12 col-lg-3">
+                <div class="tt-footer-newsletter">
+                    <span class="badge badge-warning mb-2" style="background: #eab308; color: #1e293b; font-weight: 700; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase;">Tibet Dispatch</span>
+                    <h5 class="font-weight-bold text-white mb-2" style="font-size: 17px;">Join Our Newsletter</h5>
+                    <p class="small mb-3" style="color: #cbd5e1;">Get 2026&ndash;2027 Kailash departure dates, permit updates &amp; seasonal offers.</p>
+                    <form method="POST" action="#" onsubmit="return false;">
+                        <div class="mb-2">
+                            <input type="email" class="form-control" placeholder="Enter your email" name="CONTACT_EMAIL" required>
                         </div>
-                    </div>
+                        <button type="submit" class="btn btn-warning btn-block font-weight-bold" style="background: #eab308; border-color: #eab308; color: #1e293b; border-radius: 8px;">
+                            Subscribe Now <i class="fa fa-paper-plane ml-1"></i>
+                        </button>
+                    </form>
                 </div>
             </div>
         </div>
     </div>
 </div>
 
-<div class="shi-copyback sec-slide-effect">
-    &copy; {{ date('Y') }} Shikhar Travel India Pvt Ltd. All Rights Reserved.
+<div class="shi-copyback">
+    <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center">
+        <div>&copy; {{ date('Y') }} Tibet Trekking Tour. All Rights Reserved.</div>
+        <div class="small mt-1 mt-sm-0" style="color: #fbbf24;">Lhasa &bull; Kathmandu &bull; Mount Kailash</div>
+    </div>
 </div>

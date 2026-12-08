@@ -3,9 +3,9 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>@yield('title', 'India Tour Packages | Best Travel Agency in India | Holiday packages')</title>
-    <meta name="description" content="@yield('meta_description', 'India Tour Packages -Shikhar Travel is an Award-winning tour & Best Travel Agency in India offering deals on India Holiday packages. Trip to India with our well-crafted vacation tour packages.')">
-    <meta name="keywords" content="@yield('meta_keywords', 'holiday package India, tour and travel agency, Indian travel agent, travel agency in India, tour operators, adventure tour operators in India, holiday packages in India, India tour packages, Indian travel agency, educational tours, adventure tours, travel agency in india, India holiday packages, tour of india, travel to india, indian holiday')">
+    <title>@yield('title', 'Tibet Trekking Tour | Tibet Tour Packages, Kailash Yatra & Himalayan Expeditions')</title>
+    <meta name="description" content="@yield('meta_description', 'Tibet Trekking Tour offers curated Tibet tour packages, Mount Kailash pilgrimages, Lhasa cultural journeys, and Everest North Base Camp overland expeditions.')">
+    <meta name="keywords" content="@yield('meta_keywords', 'Tibet Trekking Tour, Tibet tour packages, Mount Kailash yatra, Lhasa tours, Everest Base Camp Tibet, Himalayan trekking, Tibet travel permit')">
 
     <link rel="canonical" href="{{ url()->current() }}">
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
@@ -150,10 +150,448 @@
             }
         }
         .shi-btmstrip img.footer-logo {
-            max-height: 150px;
+            max-height: 120px;
             width: auto;
+            max-width: 100%;
             object-fit: contain;
             margin-bottom: 12px;
+        }
+        /* Light Design Refresh, Color Shift & Responsive Polish */
+        .headeblk {
+            background: linear-gradient(135deg, #f6c431 0%, #eab308 100%) !important;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.12);
+        }
+        .shi-top-b {
+            border-bottom: 3px solid #1e293b !important;
+        }
+        ul.spi-topleft li a,
+        ul.spi-topright li a,
+        .menubar .navbar-dark .navbar-nav .nav-link {
+            color: #1e293b !important;
+            font-weight: 600;
+        }
+        .menubar .navbar-dark .navbar-nav .nav-link:hover {
+            color: #7c1d26 !important;
+        }
+        .shi-btn {
+            background: #1e293b !important;
+            color: #fbbf24 !important;
+            border-radius: 6px;
+            transition: all 0.25s ease;
+        }
+        .shi-btn:hover {
+            background: #0f172a !important;
+            color: #ffffff !important;
+        }
+        .shi-btn.btncol {
+            background: #eab308 !important;
+            color: #1e293b !important;
+            font-weight: 700;
+        }
+        .shi-btn.btncol:hover {
+            background: #1e293b !important;
+            color: #fbbf24 !important;
+        }
+        .shi-btmstrip {
+            background: linear-gradient(180deg, #f6c431 0%, #e6ab19 100%) !important;
+            padding: 56px 0 44px !important;
+        }
+        .shi-ftrhead {
+            color: #1e293b !important;
+            font-size: 15px !important;
+            font-weight: 700 !important;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding-bottom: 8px;
+            margin-bottom: 14px !important;
+            border-bottom: 2px solid rgba(30, 41, 59, 0.22);
+        }
+        ul.shi-ftrlist li {
+            margin-bottom: 7px !important;
+        }
+        ul.shi-ftrlist li a {
+            color: #1e293b !important;
+            font-weight: 500;
+            font-size: 13.5px;
+            transition: padding-left 0.2s ease, color 0.2s ease;
+        }
+        ul.shi-ftrlist li a:hover {
+            color: #7c1d26 !important;
+            padding-left: 4px;
+        }
+        .tt-footer-newsletter {
+            background: #1e293b;
+            color: #f8fafc;
+            border-radius: 14px;
+            padding: 22px;
+            box-shadow: 0 14px 30px rgba(15, 23, 42, 0.22);
+        }
+        .tt-footer-newsletter .form-control {
+            height: 42px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            background: rgba(255, 255, 255, 0.95);
+            font-size: 13.5px;
+        }
+        .tt-footer-social a {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: #1e293b;
+            color: #fbbf24;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+        .tt-footer-social a:hover {
+            transform: translateY(-2px);
+            background: #0f172a;
+            color: #ffffff;
+        }
+        .shi-copyback {
+            background: #1e293b !important;
+            color: #e2e8f0 !important;
+            padding: 18px 0 !important;
+            margin: 0 !important;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 13.5px;
+        }
+        html, body {
+            margin: 0 !important;
+            padding: 0 !important;
+            height: auto !important;
+            top: 0 !important;
+        }
+        body > .skiptranslate {
+            display: none !important;
+        }
+        .shi-searchbg {
+            background-image: none !important;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%) !important;
+            border-top: 4px solid #eab308;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            height: auto !important;
+            padding: 26px 0 !important;
+        }
+        .tt-search-card {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 12px;
+            padding: 18px 20px;
+        }
+        .tt-search-card .form-control {
+            height: 44px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            background: #ffffff;
+            color: #1e293b;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        .tt-search-card .form-control:focus {
+            border-color: #eab308;
+            box-shadow: 0 0 0 3px rgba(234, 179, 8, 0.25);
+        }
+        .shi-tourpackages {
+            background-image: linear-gradient(135deg, rgba(15, 23, 42, 0.9) 0%, rgba(30, 41, 59, 0.85) 100%), url('https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1800&q=80') !important;
+            background-size: cover !important;
+            background-position: center center !important;
+            height: auto !important;
+            padding: 72px 0 !important;
+        }
+        .tt-why-photo-wrap {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+            border: 3px solid rgba(251, 191, 36, 0.45);
+        }
+        .tt-why-photo-wrap img {
+            width: 100%;
+            height: 440px;
+            object-fit: cover;
+            display: block;
+        }
+        .tt-why-badge {
+            position: absolute;
+            bottom: 18px;
+            left: 18px;
+            background: rgba(15, 23, 42, 0.9);
+            border-left: 4px solid #eab308;
+            color: #f8fafc;
+            padding: 12px 18px;
+            border-radius: 8px;
+        }
+        .tt-why-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+        .tt-why-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 8px;
+            background: rgba(234, 179, 8, 0.18);
+            border: 1px solid rgba(234, 179, 8, 0.45);
+            color: #fbbf24;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .shi-addressform {
+            position: relative;
+            background-image: linear-gradient(135deg, rgba(15, 23, 42, 0.82) 0%, rgba(30, 41, 59, 0.72) 100%), url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1800&q=80') !important;
+            background-size: cover !important;
+            background-position: center center !important;
+            height: auto !important;
+            padding: 72px 0 !important;
+        }
+        .tt-enquiry-wrap {
+            max-width: 880px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 36px 32px;
+            box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
+            border-top: 5px solid #eab308;
+        }
+        .tt-enquiry-wrap .form-control {
+            height: 46px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            font-size: 14px;
+            color: #1e293b;
+            background: #f8fafc;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .tt-enquiry-wrap textarea.form-control {
+            height: auto;
+            padding-top: 12px;
+        }
+        .tt-enquiry-wrap .form-control:focus {
+            border-color: #eab308;
+            background: #ffffff;
+            box-shadow: 0 0 0 3px rgba(234, 179, 8, 0.2);
+        }
+        .tt-enquiry-submit {
+            background: linear-gradient(135deg, #f6c431 0%, #eab308 100%);
+            color: #1e293b;
+            font-weight: 700;
+            font-size: 15px;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            padding: 13px 34px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(234, 179, 8, 0.35);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .tt-enquiry-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(234, 179, 8, 0.45);
+        }
+        .shi-addresscolor {
+            background: #1e293b !important;
+            padding: 56px 0 42px !important;
+            height: auto !important;
+            margin-top: 0 !important;
+        }
+        .tt-contact-card {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 14px;
+            padding: 24px 20px;
+            text-align: center;
+            height: 100%;
+            transition: background 0.25s ease, transform 0.25s ease;
+        }
+        .tt-contact-card:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-3px);
+        }
+        .tt-contact-icon {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #f6c431 0%, #eab308 100%);
+            color: #1e293b;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            margin-bottom: 14px;
+        }
+        .tt-contact-card h6 {
+            color: #fbbf24;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+        .tt-contact-card p,
+        .tt-contact-card a {
+            color: #e2e8f0;
+            font-size: 14.5px;
+            margin: 0;
+        }
+        .shi-durationinner {
+            background: #1e293b;
+            color: #fbbf24 !important;
+            display: inline-block;
+            padding: 3px 12px;
+            border-radius: 999px;
+            font-size: 12px !important;
+            margin-bottom: 8px;
+        }
+        .shi-onpack {
+            background: linear-gradient(180deg, #f6c431 0%, #eab308 100%) !important;
+            padding: 64px 0 !important;
+            height: auto !important;
+        }
+        .shi-toppack,
+        .shi-toppackother {
+            height: auto !important;
+            padding: 64px 0 !important;
+        }
+        ul.tourlist {
+            display: grid !important;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin: 30px 0 0 0 !important;
+            padding: 0 !important;
+        }
+        ul.tourlist li {
+            width: 100% !important;
+            height: auto !important;
+            min-height: 0 !important;
+            float: none !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            background: transparent !important;
+            box-shadow: none !important;
+            display: flex !important;
+        }
+        ul.tourlist li.applytri::before,
+        ul.tourlist li.applytri::after {
+            display: none !important;
+        }
+        .tourinner {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            background: #ffffff;
+            border-radius: 10px;
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
+            overflow: hidden;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .tourinner:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 30px rgba(15, 23, 42, 0.14);
+        }
+        .shi-tourcontentblk {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+            padding: 22px 18px 26px !important;
+            text-align: center !important;
+            height: auto !important;
+        }
+        .shi-tourcontentblk .shi-durationinner {
+            margin-bottom: 10px;
+        }
+        .shi-tourcontentblk .shi-theadinner {
+            font-size: 19px !important;
+            font-weight: 700;
+            line-height: 1.35;
+            margin-bottom: 10px;
+            min-height: 0 !important;
+        }
+        .shi-tourcontentblk .shi-theadinner a {
+            color: #1e293b !important;
+        }
+        .shi-tourcontentblk .shi-theadinner a:hover {
+            color: #b45309 !important;
+        }
+        .shi-tourcontentblk .shi-textinner {
+            font-size: 14px !important;
+            color: #555555 !important;
+            margin-bottom: 20px !important;
+            flex: 1;
+            min-height: 0 !important;
+        }
+        .shi-tourcontentblk .shi-btn.btncol {
+            display: inline-block;
+            width: auto;
+            margin-top: auto;
+            padding: 9px 26px;
+        }
+        @media (max-width: 991.98px) {
+            ul.tourlist {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 575.98px) {
+            ul.tourlist {
+                grid-template-columns: 1fr;
+            }
+        }
+        .tourinner, .shi-destiblk, .edublk {
+            border-radius: 12px;
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            overflow: hidden;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .tourinner:hover, .shi-destiblk:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 26px rgba(0, 0, 0, 0.14);
+        }
+        .tourinner img, .shi-destiblk .imgblk img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+        .edublk img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+        }
+        .shi-btn {
+            border-radius: 6px;
+            transition: all 0.25s ease;
+        }
+        @media (max-width: 991.98px) {
+            .shi-top-b ul.spi-topleft,
+            .shi-top-b ul.spi-topright {
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+            .shi-serblk {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+            .shi-serblk li {
+                width: 100% !important;
+                margin-right: 0 !important;
+            }
+            .shi-searchbg {
+                height: auto !important;
+                padding: 18px 0 !important;
+            }
         }
     </style>
 
@@ -165,7 +603,7 @@
             <div class="container">
                 <div class="header-split">
                     <a class="header-main-logo d-none d-lg-flex" href="{{ route('home') }}">
-                        <img src="{{ asset('logo.png') }}" alt="Shikhar logo" />
+                        <img src="{{ asset('logo.png') }}" alt="Tibet Trekking Tour logo" />
                     </a>
                     <div class="header-right-col">
                         @include('frontend.includes.topbar')
@@ -273,19 +711,18 @@
         });
 
         $(document).ready(function() {
+            var localTours = [
+                "Lhasa & Potala Palace Tour",
+                "Mount Kailash & Lake Manasarovar Yatra",
+                "Everest North Base Camp Overland",
+                "Kathmandu to Lhasa Friendship Highway",
+                "Ganden to Samye Monastery Trek",
+                "Namtso Heavenly Lake & Nyingchi"
+            ];
             $("#searchInput").autocomplete({
-                source: "https://www.shikhar.com/ajax-db-search.php",
-                minLength: 1,
-                select: function(event, ui) {
-                    $("#searchInput").val(ui.item.value);
-                    $("#userID").val(ui.item.id);
-                }
-            }).data("ui-autocomplete")._renderItem = function(ul, item) {
-                return $("<li class='ui-autocomplete-row'></li>")
-                    .data("item.autocomplete", item)
-                    .append(item.label)
-                    .appendTo(ul);
-            };
+                source: localTours,
+                minLength: 1
+            });
         });
 
         document.addEventListener("click", function(e) {

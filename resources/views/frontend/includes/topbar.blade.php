@@ -3,32 +3,32 @@
         <div class="col-12 col-md-4">
             <ul class="spi-topleft">
                 <li>
-                    <a href="https://api.whatsapp.com/send?phone=+919821088817&text=I%20would%20like%20to%20know%20more%21" target="_blank">
-                        <i class="fa fa-whatsapp fa-lg" aria-hidden="true"></i> Chat on WhatsApp
+                    <a href="#">
+                        <i class="fa fa-whatsapp fa-lg" aria-hidden="true"></i> Tibet Helpdesk
                     </a>
                 </li>
-                <li><a href="#">Blog</a></li>
+                <li><a href="#">Travel Guide</a></li>
                 <li><a href="#">Contact Us</a></li>
             </ul>
         </div>
         <div class="col-12 col-md-3 topmody">
             <div class="autocomplete-container">
-                <input id="searchInput" placeholder="Enter Search Tour ..." autocomplete="off" value="" class="form-control">
+                <input id="searchInput" placeholder="Search Tibet Tours ..." autocomplete="off" value="" class="form-control">
             </div>
         </div>
         <div class="col-12 col-md-5 topmobilehide">
             <ul class="spi-topright">
                 <li class="pay-dropdown">
                     <a href="javascript:void(0);" class="pay-toggle">
-                        <i class="fa fa-money"></i> Payment
+                        <i class="fa fa-file-text-o"></i> Permits
                         <i class="fa fa-angle-down"></i>
                     </a>
                     <ul class="pay-submenu">
-                        <li><a href="#">Payment Option 1</a></li>
-                        <li><a href="#">Payment Option 2</a></li>
+                        <li><a href="#">Tibet Travel Permit</a></li>
+                        <li><a href="#">Kailash Visa Guide</a></li>
                     </ul>
                 </li>
-                <li><a href="#"><i class="fa fa-key" aria-hidden="true"></i> Booking</a></li>
+                <li><a href="#"><i class="fa fa-compass" aria-hidden="true"></i> Plan Trip</a></li>
                 <li><div id="google_translate_element"></div></li>
             </ul>
         </div>

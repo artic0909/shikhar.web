@@ -1,56 +1,46 @@
-﻿@extends('frontend.layouts.app')
+@extends('frontend.layouts.app')
 
 @section('hero')
     <div class="newslide">
         <div class="swiper-container">
             <div class="swiper-wrapper">
-                <div class="swiper-slide" style="background-image:url(https://www.shikhar.com/images/slider/first-intro.jpg);">
+                <div class="swiper-slide" style="background-image:url(https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1800&q=80);">
                     <div class="backoverlay"></div>
                     <div class="offerslidernew">
-                        <div class="head1">India's First Company to Offer Fully-Guided Mountaineering Expeditions</div>
-                        <div class="subhead1">Pioneering Himalayan Adventures Since 1979</div>
-                        <div class="ptxt">400+ Successful Expeditions | Unmatched Logistics | Legendary Leadership in the Indian Himalayas</div>
-                        <div class="sbtns"><a href="#">Plan Your Adventure</a></div>
+                        <div class="head1">Journey Across the Roof of the World</div>
+                        <div class="subhead1">Handcrafted Tibet Cultural Tours &amp; Himalayan Expeditions</div>
+                        <div class="ptxt">Lhasa &bull; Shigatse &bull; Everest North Base Camp &bull; Full Tibet Permit Support</div>
+                        <div class="sbtns"><a href="#">Plan Your Tibet Trip</a></div>
                     </div>
                 </div>
 
-                <div class="swiper-slide" style="background-image:url(https://www.shikhar.com/images/slider/three-intro.jpg);">
+                <div class="swiper-slide" style="background-image:url(https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1800&q=80);">
                     <div class="backoverlay"></div>
                     <div class="offerslidernew">
-                        <div class="head1">From Gentle Trails to Rugged Summits</div>
-                        <div class="subhead1">Trek the Unseen Side of India</div>
-                        <div class="ptxt">Step Into the Wild &ndash; Discover India&rsquo;s Most Breathtaking Trails and Untamed Beauty</div>
-                        <div class="sbtns"><a href="#">Discover the Trails</a></div>
+                        <div class="head1">Mount Kailash &amp; Lake Manasarovar Yatra</div>
+                        <div class="subhead1">Walk the Sacred 52-km Himalayan Kora</div>
+                        <div class="ptxt">Guided Pilgrimages with Medical Oxygen, Experienced Sherpa Support &amp; Private 4x4 Fleet</div>
+                        <div class="sbtns"><a href="#">Explore Kailash Routes</a></div>
                     </div>
                 </div>
 
-                <div class="swiper-slide" style="background-image:url(https://www.shikhar.com/images/slider/five-intro.jpg);">
+                <div class="swiper-slide" style="background-image:url(https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1800&q=80);">
                     <div class="backoverlay"></div>
                     <div class="offerslidernew">
-                        <div class="head1">Seven Continents. Seven Legends. One Dream</div>
-                        <div class="subhead1">Summit the highest peak on each continent and etch your name into mountaineering history</div>
-                        <div class="ptxt">With over 46 years of expedition excellence, we guide elite climbers to the highest peak on every continent. Join the legends. Create your legacy.</div>
-                        <div class="sbtns"><a href="#">Start Your Seven Summit Journey</a></div>
+                        <div class="head1">Everest North Face &amp; Rongbuk Valley</div>
+                        <div class="subhead1">Cross Turquoise Alpine Lakes &amp; 5,000m Passes</div>
+                        <div class="ptxt">Overland Departures from Lhasa and Kathmandu Along the Scenic Friendship Highway</div>
+                        <div class="sbtns"><a href="#">View Overland Tours</a></div>
                     </div>
                 </div>
 
-                <div class="swiper-slide" style="background-image:url(https://www.shikhar.com/images/slider/four-intro.jpg);">
+                <div class="swiper-slide" style="background-image:url(https://images.unsplash.com/photo-1589308078059-be1415eab4c3?auto=format&fit=crop&w=1800&q=80);">
                     <div class="backoverlay"></div>
                     <div class="offerslidernew">
-                        <div class="head1">Dive Into Living Cultures &amp; Timeless Traditions</div>
-                        <div class="subhead1">Experience the Soul of Incredible India</div>
-                        <div class="ptxt">46 Years of Unmatched Expertise in Crafting Life-Changing Travel Experiences</div>
-                        <div class="sbtns"><a href="#">Discover Your Style of Travel</a></div>
-                    </div>
-                </div>
-
-                <div class="swiper-slide" style="background-image:url(https://www.shikhar.com/images/slider/two-intro.jpg);">
-                    <div class="backoverlay"></div>
-                    <div class="offerslidernew">
-                        <div class="head1">The Spiritual Heartbeat of India</div>
-                        <div class="subhead1">Where Every Step Echoes Faith, Devotion &amp; Divine Energy</div>
-                        <div class="ptxt"></div>
-                        <div class="sbtns"><a href="#">Start Your Spiritual Experience</a></div>
+                        <div class="head1">Timeless Monasteries &amp; Living Traditions</div>
+                        <div class="subhead1">Discover Potala Palace, Jokhang &amp; Sera Monastic Debates</div>
+                        <div class="ptxt">Native Tibetan Guides &amp; Acclimatization-First Itineraries Tailored to Your Pace</div>
+                        <div class="sbtns"><a href="#">Discover Cultural Tours</a></div>
                     </div>
                 </div>
             </div>
@@ -63,140 +53,128 @@
 @endsection
 
 @section('content')
-    {{-- Find a Tour Search Bar --}}
+    {{-- 1. Find a Tour Search Bar --}}
     <div class="shi-searchbg sec-slide-effect">
         <div class="container">
-            <form enctype="multipart/form-data" name="formnewsearch" method="post" action="#">
-                <ul class="shi-serblk">
-                    <li class="shi-seahead">Find a Tour</li>
-                    <li>
-                        <select class="form-control" name="theme_id" id="theme_id">
-                            <option value="0">Select Theme</option>
-                            <option value="13">Activity Holidays</option>
-                            <option value="7">Beach Tour Packages In India</option>
-                            <option value="72">Climb Seven Summit Of India</option>
-                            <option value="52">Climbing The Seven Summits</option>
-                            <option value="8">Culture &amp; Heritage</option>
-                            <option value="16">Cycling Trips</option>
-                            <option value="17">Educational Tours</option>
-                            <option value="73">Eight Thousand Meter Peaks</option>
-                            <option value="31">Experiential Tours</option>
-                            <option value="11">Fairs &amp; Festivals</option>
-                            <option value="22">Fixed Departure 2027</option>
-                            <option value="29">Golf Tours</option>
-                            <option value="74">High Altitude Treks 2026</option>
-                            <option value="35">Himalayan Climbing Expeditions</option>
-                            <option value="25">Holidays Outside India</option>
-                            <option value="93">India Honeymoon Tour Special</option>
-                            <option value="98">International Climbing Expedition</option>
-                            <option value="39">International Honeymoon</option>
-                            <option value="2">Luxury Holiday &amp; Luxury Trains</option>
-                            <option value="3">Luxury Trains Tour</option>
-                            <option value="43">Mountaineering Course India</option>
-                            <option value="20">Overland Safari's</option>
-                            <option value="94">Packages For NRI</option>
-                            <option value="83">Photography Tours</option>
-                            <option value="28">Pilgrimage Tours</option>
-                            <option value="38">Religious / Spiritual Tours</option>
-                            <option value="10">River Cruise</option>
-                            <option value="23">Special Interest Tours</option>
-                            <option value="26">Special Offers For Expats In India</option>
-                            <option value="14">Trekking And Hiking</option>
-                            <option value="99">Tribal Tour In India</option>
-                            <option value="71">Weekend Tours</option>
-                            <option value="4">Wildlife Tour Packages In India</option>
-                            <option value="36">Winter Treks</option>
-                            <option value="1">Yoga And Wellness Tours</option>
-                        </select>
-                    </li>
-                    <li>
-                        <select class="form-control" name="page_id" id="page_id">
-                            <option value="0">Select Destination</option>
-                            <option value="54">America</option>
-                            <option value="38">Andaman And Nicobar Islands</option>
-                            <option value="15">Andhra Pradesh</option>
-                            <option value="61">Antarctica</option>
-                            <option value="55">Argentina</option>
-                            <option value="21">Arunachal Pradesh</option>
-                            <option value="22">Assam</option>
-                            <option value="58">Australia</option>
-                            <option value="43">Bhutan</option>
-                            <option value="28">Bihar</option>
-                            <option value="37">Chhattisgarh</option>
-                            <option value="6">Delhi</option>
-                            <option value="33">Goa</option>
-                            <option value="32">Gujarat</option>
-                            <option value="12">Haryana</option>
-                            <option value="10">Himachal Pradesh</option>
-                            <option value="49">Indonesia</option>
-                            <option value="16">Karnataka</option>
-                            <option value="9">Kashmir</option>
-                            <option value="17">Kerala</option>
-                            <option value="14">Ladakh</option>
-                            <option value="36">Madhya Pradesh</option>
-                            <option value="34">Maharashtra</option>
-                            <option value="47">Maldives</option>
-                            <option value="31">Meghalaya</option>
-                            <option value="24">Nagaland</option>
-                            <option value="41">Nepal</option>
-                            <option value="27">Odisha</option>
-                            <option value="20">Pondicherry</option>
-                            <option value="13">Punjab</option>
-                            <option value="7">Rajasthan</option>
-                            <option value="62">Russia</option>
-                            <option value="26">Sikkim</option>
-                            <option value="18">Tamil Nadu</option>
-                            <option value="45">Tanzania Kilimanjaro</option>
-                            <option value="67">Thailand</option>
-                            <option value="65">Tibet</option>
-                            <option value="63">Turkey</option>
-                            <option value="51">United Arab Emirates</option>
-                            <option value="8">Uttar Pradesh</option>
-                            <option value="11">Uttarakhand</option>
-                            <option value="25">West Bengal</option>
-                        </select>
-                    </li>
-                    <li>
-                        <select class="form-control" id="days" name="days">
-                            <option value="0">Select Days / Nights</option>
-                            <option value="1">Upto 3 Days Packages</option>
-                            <option value="2">4-7 Days Packages</option>
-                            <option value="3">8-12 Days Packages</option>
-                            <option value="4">13-16 Days Packages</option>
-                            <option value="5">17-21 Days Packages</option>
-                            <option value="6">22-30 Days Packages</option>
-                        </select>
-                    </li>
-                    <li>
-                        <select class="form-control" name="destination_of_month_id" id="destination_of_month_id">
-                            <option value="0">Select Departure</option>
-                            <option value="1">January</option>
-                            <option value="2">February</option>
-                            <option value="3">March</option>
-                            <option value="4">April</option>
-                            <option value="5">May</option>
-                            <option value="6">June</option>
-                            <option value="7">July</option>
-                            <option value="8">August</option>
-                            <option value="9">September</option>
-                            <option value="10">October</option>
-                            <option value="11">November</option>
-                            <option value="12">December</option>
-                        </select>
-                    </li>
-                    <li>
-                        <input type="submit" value="Submit" class="shi-btn">
-                    </li>
-                </ul>
-            </form>
+            <div class="tt-search-card">
+                <form name="formnewsearch" method="post" action="#" onsubmit="return false;">
+                    <div class="row align-items-center">
+                        <div class="col-12 col-lg-2 mb-3 mb-lg-0">
+                            <div class="small text-uppercase font-weight-bold" style="color: #fbbf24; letter-spacing: 0.08em;">Plan Your Route</div>
+                            <div class="font-weight-bold text-white" style="font-size: 20px; line-height: 1.2;">Find a Tour</div>
+                        </div>
+                        <div class="col-12 col-sm-6 col-lg-3 mb-2 mb-lg-0">
+                            <select class="form-control" name="theme_id" id="theme_id">
+                                <option value="0">Select Travel Style</option>
+                                <option value="1">Cultural &amp; Monastery Tours</option>
+                                <option value="2">Mount Kailash Pilgrimage</option>
+                                <option value="3">Everest North Base Camp</option>
+                                <option value="4">Overland 4x4 Expeditions</option>
+                                <option value="5">High-Altitude Trekking</option>
+                                <option value="6">Saga Dawa Festival Tours</option>
+                                <option value="7">Photography Expeditions</option>
+                                <option value="8">Qinghai-Tibet Sky Train</option>
+                            </select>
+                        </div>
+                        <div class="col-12 col-sm-6 col-lg-2 mb-2 mb-lg-0">
+                            <select class="form-control" name="page_id" id="page_id">
+                                <option value="0">Select Region</option>
+                                <option value="1">Lhasa Valley</option>
+                                <option value="2">Mount Kailash &amp; Ngari</option>
+                                <option value="3">Everest North Camp</option>
+                                <option value="4">Shigatse &amp; Gyantse</option>
+                                <option value="5">Namtso Heavenly Lake</option>
+                                <option value="6">Nyingchi &amp; Eastern Tibet</option>
+                                <option value="7">Kathmandu to Lhasa</option>
+                            </select>
+                        </div>
+                        <div class="col-12 col-sm-6 col-lg-2 mb-2 mb-lg-0">
+                            <select class="form-control" id="days" name="days">
+                                <option value="0">Select Duration</option>
+                                <option value="1">4 &ndash; 6 Days</option>
+                                <option value="2">7 &ndash; 10 Days</option>
+                                <option value="3">11 &ndash; 15 Days</option>
+                                <option value="4">16+ Days</option>
+                            </select>
+                        </div>
+                        <div class="col-12 col-sm-6 col-lg-3">
+                            <div class="d-flex" style="gap: 8px;">
+                                <select class="form-control" name="destination_of_month_id" id="destination_of_month_id">
+                                    <option value="0">Departure</option>
+                                    <option value="4">April</option>
+                                    <option value="5">May</option>
+                                    <option value="6">June</option>
+                                    <option value="7">July</option>
+                                    <option value="8">August</option>
+                                    <option value="9">September</option>
+                                    <option value="10">October</option>
+                                </select>
+                                <button type="submit" class="tt-enquiry-submit px-4" style="height: 44px; padding: 0 20px; white-space: nowrap;">
+                                    <i class="fa fa-search"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
         </div>
     </div>
 
-    {{-- Travel That Matches Your Mood --}}
+    {{-- 2. Featured Tibet & Himalayan Journeys --}}
+    <div class="shi-onpack sec-slide-effect">
+        <div class="container">
+            <div class="shi-headtxt"><span style="font-size: 80%;">Featured Tibet &amp; Himalayan Tours</span></div>
+            <div class="shi-subheadtxt"><span style="font-size: 70%;">Handpicked plateau circuits with private 4x4 transport, local Tibetan guides, and all permits included.</span></div>
+
+            <ul class="tourlist">
+                <li>
+                    <div class="tourinner">
+                        <a href="#">
+                            <img src="https://images.unsplash.com/photo-1589308078059-be1415eab4c3?auto=format&fit=crop&w=800&q=80" alt="Lhasa Heritage & Yamdrok Explorer" />
+                        </a>
+                        <div class="shi-tourcontentblk">
+                            <div class="shi-durationinner">6 Days / 5 Nights</div>
+                            <div class="shi-theadinner"><a href="#">Lhasa Heritage &amp; Yamdrok Explorer</a></div>
+                            <p class="shi-textinner">Potala Palace &rarr; Jokhang Temple &rarr; Sera Monastery &rarr; Yamdrok Turquoise Lake &rarr; Karola Glacier</p>
+                            <a href="#" class="shi-btn btncol">Book Now</a>
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    <div class="tourinner">
+                        <a href="#">
+                            <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=800&q=80" alt="Trans-Himalayan Kathmandu to Lhasa" />
+                        </a>
+                        <div class="shi-tourcontentblk">
+                            <div class="shi-durationinner">9 Days / 8 Nights</div>
+                            <div class="shi-theadinner"><a href="#">Trans-Himalayan Kathmandu to Lhasa</a></div>
+                            <p class="shi-textinner">Kathmandu &rarr; Gyirong Valley &rarr; Tingri &rarr; Everest Base Camp &rarr; Shigatse &rarr; Lhasa</p>
+                            <a href="#" class="shi-btn btncol">Book Now</a>
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    <div class="tourinner">
+                        <a href="#">
+                            <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=800&q=80" alt="Namtso Lake & Ganden Trail" />
+                        </a>
+                        <div class="shi-tourcontentblk">
+                            <div class="shi-durationinner">7 Days / 6 Nights</div>
+                            <div class="shi-theadinner"><a href="#">Namtso Heavenly Lake &amp; Ganden Trail</a></div>
+                            <p class="shi-textinner">Lhasa &rarr; Ganden Monastery Kora &rarr; Yangpachen Hot Springs &rarr; Namtso Lake Shore</p>
+                            <a href="#" class="shi-btn btncol">Book Now</a>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    {{-- 3. Travel That Matches Your Mood --}}
     <div class="shi-toppacknew sec-slide-effect">
         <div class="container">
-            <div class="shi-headtxt">Travel That Matches Your Mood</div>
-            <div class="shi-subheadtxt">Whether you&rsquo;re a seeker, a summit-chaser, a culture lover, or a curious learner &ndash; we have a travel theme just for you</div>
+            <div class="shi-headtxt">Travel That Matches Your Spirit</div>
+            <div class="shi-subheadtxt">Whether you seek sacred pilgrimage, high-altitude trails, or ancient monastic heritage &ndash; we craft your route</div>
 
             <div class="row martop40">
                 <div class="popupsliderblk">
@@ -206,9 +184,9 @@
                                 <div class="edublk">
                                     <a href="#" style="display: block; position: relative; z-index: 4;">
                                         <div class="overleynew">
-                                            <div class="thhead">Tribal Tour In India</div>
+                                            <div class="thhead">Sacred Kailash Kora</div>
                                         </div>
-                                        <img src="https://www.shikhar.com/images/themes/tribal-tour-in-india-home.jpg" alt="Tribal Tour In India" />
+                                        <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=600&q=80" alt="Sacred Kailash Kora" />
                                     </a>
                                 </div>
                             </div>
@@ -217,9 +195,9 @@
                                 <div class="edublk">
                                     <a href="#" style="display: block; position: relative; z-index: 4;">
                                         <div class="overleynew">
-                                            <div class="thhead">International Climbing Expedition</div>
+                                            <div class="thhead">Monastery &amp; Heritage</div>
                                         </div>
-                                        <img src="https://www.shikhar.com/images/themes/international-climbing-expedition-home.jpg" alt="International Climbing Expedition" />
+                                        <img src="https://images.unsplash.com/photo-1589308078059-be1415eab4c3?auto=format&fit=crop&w=600&q=80" alt="Monastery & Heritage" />
                                     </a>
                                 </div>
                             </div>
@@ -228,9 +206,9 @@
                                 <div class="edublk">
                                     <a href="#" style="display: block; position: relative; z-index: 4;">
                                         <div class="overleynew">
-                                            <div class="thhead">Religious / Spiritual Tours</div>
+                                            <div class="thhead">Overland 4x4 Routes</div>
                                         </div>
-                                        <img src="https://www.shikhar.com/images/themes/religious-spiritual-tours-home.jpg" alt="Religious / Spiritual Tours" />
+                                        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=600&q=80" alt="Overland 4x4 Routes" />
                                     </a>
                                 </div>
                             </div>
@@ -239,9 +217,9 @@
                                 <div class="edublk">
                                     <a href="#" style="display: block; position: relative; z-index: 4;">
                                         <div class="overleynew">
-                                            <div class="thhead">Climbing The Seven Summits</div>
+                                            <div class="thhead">High-Altitude Treks</div>
                                         </div>
-                                        <img src="https://www.shikhar.com/images/themes/climbing-the-seven-summits-home.jpg" alt="Climbing The Seven Summits" />
+                                        <img src="https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=600&q=80" alt="High-Altitude Treks" />
                                     </a>
                                 </div>
                             </div>
@@ -250,9 +228,9 @@
                                 <div class="edublk">
                                     <a href="#" style="display: block; position: relative; z-index: 4;">
                                         <div class="overleynew">
-                                            <div class="thhead">Educational Tours</div>
+                                            <div class="thhead">Photography Expeditions</div>
                                         </div>
-                                        <img src="https://www.shikhar.com/images/themes/education-tours-home.jpg" alt="Educational Tours" />
+                                        <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=600&q=80" alt="Photography Expeditions" />
                                     </a>
                                 </div>
                             </div>
@@ -261,42 +239,9 @@
                                 <div class="edublk">
                                     <a href="#" style="display: block; position: relative; z-index: 4;">
                                         <div class="overleynew">
-                                            <div class="thhead">Luxury Holiday &amp; Luxury Trains</div>
+                                            <div class="thhead">Alpine Lakes &amp; Passes</div>
                                         </div>
-                                        <img src="https://www.shikhar.com/images/themes/luxury-holiday-home.jpg" alt="Luxury Holiday & Luxury Trains" />
-                                    </a>
-                                </div>
-                            </div>
-
-                            <div class="swiper-slide">
-                                <div class="edublk">
-                                    <a href="#" style="display: block; position: relative; z-index: 4;">
-                                        <div class="overleynew">
-                                            <div class="thhead">Wildlife Tour Packages In India</div>
-                                        </div>
-                                        <img src="https://www.shikhar.com/images/themes/wildlife-tours-home.jpg" alt="Wildlife Tour Packages In India" />
-                                    </a>
-                                </div>
-                            </div>
-
-                            <div class="swiper-slide">
-                                <div class="edublk">
-                                    <a href="#" style="display: block; position: relative; z-index: 4;">
-                                        <div class="overleynew">
-                                            <div class="thhead">Experiential Tours</div>
-                                        </div>
-                                        <img src="https://www.shikhar.com/images/themes/experiential-tours-home.jpg" alt="Experiential Tours" />
-                                    </a>
-                                </div>
-                            </div>
-
-                            <div class="swiper-slide">
-                                <div class="edublk">
-                                    <a href="#" style="display: block; position: relative; z-index: 4;">
-                                        <div class="overleynew">
-                                            <div class="thhead">Culture &amp; Heritage</div>
-                                        </div>
-                                        <img src="https://www.shikhar.com/images/themes/culture-heritage-home.jpg" alt="Culture & Heritage" />
+                                        <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=600&q=80" alt="Alpine Lakes & Passes" />
                                     </a>
                                 </div>
                             </div>
@@ -310,207 +255,24 @@
         </div>
     </div>
 
-    {{-- Trending Travel Experiences --}}
-    <div class="shi-onpack sec-slide-effect">
-        <div class="container">
-            <div class="shi-headtxt"><span style="font-size: 80%;">Trending Travel Experiences</span></div>
-            <div class="shi-subheadtxt"><span style="font-size: 70%;">Popular trips our travelers are booking right now.</span></div>
-
-            <ul class="tourlist">
-                <li>
-                    <div class="tourinner">
-                        <a href="#">
-                            <img src="https://www.shikhar.com/images/tours/mount-aconcagua-expedition-intro.jpg" alt="Aconcagua Mountain Climbing Expedition" />
-                        </a>
-                        <div class="shi-tourcontentblk">
-                            <div class="shi-durationinner">20 Days / 19 Nights</div>
-                            <div class="shi-theadinner"><a href="#">Aconcagua Mountain Climbing Expedition</a></div>
-                            <p class="shi-textinner">Mendoza - Penitentes - Plaza Argentina - Plaza de Mulas - Mendoza</p>
-                            <a href="#" class="shi-btn btncol">Book Now</a>
-                        </div>
-                    </div>
-                </li>
-                <li>
-                    <div class="tourinner">
-                        <a href="#">
-                            <img src="https://www.shikhar.com/images/tours/phu-quoc-island-tour-intro.jpg" alt="Phu Quoc Island Tour" />
-                        </a>
-                        <div class="shi-tourcontentblk">
-                            <div class="shi-durationinner">6 Days / 5 Nights</div>
-                            <div class="shi-theadinner"><a href="#">Phu Quoc Island Tour - 6 Days And 5 Nights</a></div>
-                            <p class="shi-textinner">Grand World &rarr; Vinpearl Safari &rarr; VinWonders &rarr; Sunset Town &amp; Kiss Bridge &rarr; 4 Island Speedboat Tour</p>
-                            <a href="#" class="shi-btn btncol">Book Now</a>
-                        </div>
-                    </div>
-                </li>
-                <li>
-                    <div class="tourinner">
-                        <a href="#">
-                            <img src="https://www.shikhar.com/images/tours/hornbill-festival-nagaland-intro.jpg" alt="Hornbill Festival Tour Package - Nagaland" />
-                        </a>
-                        <div class="shi-tourcontentblk">
-                            <div class="shi-durationinner">9 Days / 8 Nights</div>
-                            <div class="shi-theadinner"><a href="#">Hornbill Festival Tour Package - Nagaland</a></div>
-                            <p class="shi-textinner">Kolkata - Dimapur - Kohima - Mokokchung - Mon - Dibrugarh - Kolkata</p>
-                            <a href="#" class="shi-btn btncol">Book Now</a>
-                        </div>
-                    </div>
-                </li>
-            </ul>
-        </div>
-    </div>
-
-    {{-- High-Altitude Adventures & Cultural Trails --}}
-    <div class="shi-toppack sec-slide-effect">
-        <div class="container">
-            <div class="shi-headtxt"><span style="font-size: 80%;">High-Altitude Adventures &amp; Cultural Trails</span></div>
-            <div class="shi-subheadtxt"><span style="font-size: 70%;">Explore legendary peaks, remote trails, and once-in-a-lifetime expeditions led by expert guides</span></div>
-
-            <ul class="tourlist">
-                <li>
-                    <div class="tourinner">
-                        <a href="#">
-                            <img src="https://www.shikhar.com/images/tours/mount-kun-expedition-7077m-newhome.jpg" alt="Mount Kun Expedition" />
-                        </a>
-                        <div class="shi-tourcontentblk">
-                            <div class="shi-durationinner">24 Days / 23 Nights</div>
-                            <div class="shi-theadinner"><a href="#">Mount Kun Expedition (7077 M | 23218 Ft)</a></div>
-                            <p class="shi-textinner">Delhi - Leh - Kargil - Parkachik - Shafat Nala - Base Camp - Summit - Base Camp - Kargil - Leh - Delhi</p>
-                            <a href="#" class="shi-btn btncol">Book Now</a>
-                        </div>
-                    </div>
-                </li>
-                <li class="applytri">
-                    <div class="tourinner">
-                        <a href="#">
-                            <img src="https://www.shikhar.com/images/tours/markha-valley-winter-trek-newhome.jpg" alt="Markha Valley Trek" />
-                        </a>
-                        <div class="shi-tourcontentblk">
-                            <div class="shi-durationinner">7 Days / 6 Nights</div>
-                            <div class="shi-theadinner"><a href="#">Markha Valley Trek - Cost And Itinerary Of Markha Valley</a></div>
-                            <p class="shi-textinner">Leh - Chilling - Skiu - Sara &ndash; Markha Village - Skiu &ndash; Chilling &ndash; Leh</p>
-                            <a href="#" class="shi-btn btncol">Book Now</a>
-                        </div>
-                    </div>
-                </li>
-                <li>
-                    <div class="tourinner">
-                        <a href="#">
-                            <img src="https://www.shikhar.com/images/tours/mount-nun-expedition-7135-m-newhome.jpg" alt="Mount Nun Climbing Expedition" />
-                        </a>
-                        <div class="shi-tourcontentblk">
-                            <div class="shi-durationinner">24 Days / 23 Nights</div>
-                            <div class="shi-theadinner"><a href="#">Mount Nun Climbing Expedition (7135 M | 23409 Ft)</a></div>
-                            <p class="shi-textinner">Delhi - Leh - Kargil - Tangol - Base Camp - Summit Mt Nun - Base Camp - Tangol - Kargil - Leh - Delhi</p>
-                            <a href="#" class="shi-btn btncol">Book Now</a>
-                        </div>
-                    </div>
-                </li>
-            </ul>
-
-            <div class="viewallblk">
-                <a href="#" class="shi-btn btncol">Explore India</a>
-            </div>
-        </div>
-    </div>
-
-    {{-- Top Experiential Tours in India --}}
-    <div class="shi-toppackother sec-slide-effect">
-        <div class="container">
-            <div class="shi-headtxt"><span style="font-size: 80%;">Top Experiential Tours in India</span></div>
-            <div class="shi-subheadtxt"><span style="font-size: 70%;">Uncover the Heart of India Through Curated, Authentic Experiences</span></div>
-
-            <ul class="tourlist">
-                <li>
-                    <div class="tourinner">
-                        <a href="#">
-                            <img src="https://www.shikhar.com/images/tours/kerala-the-treasure-land-intro.jpg" alt="Splendour Of Kerala" />
-                        </a>
-                        <div class="shi-tourcontentblk">
-                            <div class="shi-durationinner">7 Days / 6 Nights</div>
-                            <div class="shi-theadinner"><a href="#">Splendour Of Kerala</a></div>
-                            <p class="shi-textinner">Cochin - Munnar - Periyar - Kovalam - Trivandrum</p>
-                            <a href="#" class="shi-btn btncol">Book Now</a>
-                        </div>
-                    </div>
-                </li>
-                <li class="applytri">
-                    <div class="tourinner">
-                        <a href="#">
-                            <img src="https://www.shikhar.com/images/tours/rajasthan-camel-safari-tour-intro.jpg" alt="Rajasthan Camel Safari Tour" />
-                        </a>
-                        <div class="shi-tourcontentblk">
-                            <div class="shi-durationinner">16 Days / 15 Nights</div>
-                            <div class="shi-theadinner"><a href="#">Rajasthan Camel Safari Tour</a></div>
-                            <p class="shi-textinner">Delhi - Mandawa - Bikaner - Jaisalmer - Sand dunes - Kanoi - Masoordi - Deegasar - Amarsagar - Jaisalmer - Jodhpur - Jaipur</p>
-                            <a href="#" class="shi-btn btncol">Book Now</a>
-                        </div>
-                    </div>
-                </li>
-                <li>
-                    <div class="tourinner">
-                        <a href="#">
-                            <img src="https://www.shikhar.com/images/tours/meghalaya-tour-intro.jpg" alt="Meghalaya Tour" />
-                        </a>
-                        <div class="shi-tourcontentblk">
-                            <div class="shi-durationinner">4 Days / 3 Nights</div>
-                            <div class="shi-theadinner"><a href="#">Meghalaya Tour</a></div>
-                            <p class="shi-textinner">Guwahati - Cherrapunjee - Shillong - Dawki - Mawlynnong</p>
-                            <a href="#" class="shi-btn btncol">Book Now</a>
-                        </div>
-                    </div>
-                </li>
-            </ul>
-
-            <div class="viewallblk">
-                <a href="#" class="shi-btn btncol">Explore Packages</a>
-            </div>
-        </div>
-    </div>
-
-    {{-- Why Travelers Choose Shikhar --}}
-    <div class="shi-tourpackages">
-        <div class="container">
-            <div class="row">
-                <div class="col-xs-12 col-sm-12 col-md-6 col-lg-6"></div>
-                <div class="col-xs-12 col-sm-12 col-md-6 col-lg-6 shi-padleft">
-                    <div class="shi-tourheadtxt"><span style="font-size: 80%;">Why Travelers from Around the World Choose Shikhar</span></div>
-                    <div class="shi-subtourheadtxt"><span style="font-size: 70%;">More than travel &ndash; we deliver experiences crafted with passion, precision, and a personal touch</span></div>
-                    <ul class="shi-stourtxt">
-                        <li>&#x1F9ED; <strong>Decades of Trusted Experience</strong><br>Delivering unforgettable travel experiences since 1979.</li>
-                        <li>&#x1F3AF; <strong>Trusted by 100,000+ Travelers</strong><br>Foreign embassies, mountaineers, students &amp; explorers.</li>
-                        <li>&#x1F3DE;&#xFE0F; <strong>Authentic, Local Experiences</strong><br>Deep cultural insights, offbeat trails, and real connections.</li>
-                        <li>&#x26F0;&#xFE0F; <strong>Experts in the Himalayas &amp; Beyond</strong><br>India&rsquo;s first guided mountaineering &amp; expedition company.</li>
-                        <li>&#x1F4BC; <strong>Full-Service Logistics Support</strong><br>From visa help to gear to guides&mdash;every detail managed.</li>
-                        <li>&#x1F310; <strong>Global Standards, Indian Hospitality</strong><br>Safe, smooth, and unforgettable.</li>
-                    </ul>
-                    <ul class="shi-tlist"></ul>
-                    <div class="shi-destibtnblk">
-                        <a href="#" class="shi-btn">View All Packages</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    {{-- Discover India's Best-Kept Secrets --}}
+    {{-- 4. Discover Tibet's Sacred Regions (Moved Up) --}}
     <div class="shi-destinationpkg sec-slide-effect">
         <div class="container sec-slide-effect">
-            <div class="shi-headtxt"><span style="font-size: 80%;">Discover India&rsquo;s Best-Kept Secrets</span></div>
-            <div class="shi-subheadtxt"><span style="font-size: 70%;">Carefully crafted India tours blending cultural depth, natural beauty, and unforgettable experiences</span></div>
+            <div class="shi-headtxt"><span style="font-size: 80%;">Discover Tibet&rsquo;s Sacred Regions</span></div>
+            <div class="shi-subheadtxt"><span style="font-size: 70%;">Thoughtfully paced routes blending spiritual depth, alpine scenery, and warm Tibetan hospitality</span></div>
 
             <ul class="shi-destinationlist">
                 <li>
                     <div class="shi-destiblk">
                         <div class="shi-destiheading">
-                            <a href="#">Kerala</a>
+                            <a href="#">Lhasa &amp; Potala</a>
                         </div>
                         <div class="imgblk">
                             <a href="#">
-                                <img src="https://www.shikhar.com/images/destinations/kerala-tours-intro.jpg" alt="Kerala" />
+                                <img src="https://images.unsplash.com/photo-1589308078059-be1415eab4c3?auto=format&fit=crop&w=700&q=80" alt="Lhasa & Potala" />
                             </a>
                         </div>
-                        <p>Kerala adores exclusive topographical features that have made it one of the most popular tourist destinations in Asia. An...</p>
+                        <p>Explore the iconic Potala Palace, Jokhang Temple, and vibrant Barkhor pilgrim circuit in the cultural heart of Tibet...</p>
                         <div class="shi-stip">
                             <div class="blk"><a href="#">View All Packages</a></div>
                         </div>
@@ -519,14 +281,14 @@
                 <li>
                     <div class="shi-destiblk">
                         <div class="shi-destiheading">
-                            <a href="#">Meghalaya</a>
+                            <a href="#">Mount Kailash</a>
                         </div>
                         <div class="imgblk">
                             <a href="#">
-                                <img src="https://www.shikhar.com/images/destinations/meghalaya-tours-intro.jpg" alt="Meghalaya" />
+                                <img src="https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?auto=format&fit=crop&w=700&q=80" alt="Mount Kailash" />
                             </a>
                         </div>
-                        <p>Here's good news for monsoon lovers, avail great discounts on Meghalaya tour packages that will take you deep in the heart of...</p>
+                        <p>Embark on the sacred 52-km parikrama around Mount Kailash and reflect beside the tranquil shores of Lake Manasarovar...</p>
                         <div class="shi-stip">
                             <div class="blk"><a href="#">View All Packages</a></div>
                         </div>
@@ -535,14 +297,14 @@
                 <li>
                     <div class="shi-destiblk">
                         <div class="shi-destiheading">
-                            <a href="#">Karnataka</a>
+                            <a href="#">Everest North Camp</a>
                         </div>
                         <div class="imgblk">
                             <a href="#">
-                                <img src="https://www.shikhar.com/images/destinations/karnataka-tours-intro.jpg" alt="Karnataka" />
+                                <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=700&q=80" alt="Everest North Camp" />
                             </a>
                         </div>
-                        <p>This state adorns the southwestern coastlines of India. The famous IT hub of India, Bangalore, a city also well known for its...</p>
+                        <p>Drive across sweeping Himalayan passes to Rongbuk Monastery and witness sunrise over the towering north face of Everest...</p>
                         <div class="shi-stip">
                             <div class="blk"><a href="#">View All Packages</a></div>
                         </div>
@@ -556,33 +318,206 @@
         </div>
     </div>
 
-    {{-- Our Core B2B Services --}}
+    {{-- 5. High-Altitude Kailash & Trekking Expeditions --}}
+    <div class="shi-toppack sec-slide-effect">
+        <div class="container">
+            <div class="shi-headtxt"><span style="font-size: 80%;">Kailash Yatra &amp; High-Altitude Treks</span></div>
+            <div class="shi-subheadtxt"><span style="font-size: 70%;">Guided expeditions across remote valleys and sacred mountain passes led by veteran Tibetan crews</span></div>
+
+            <ul class="tourlist">
+                <li>
+                    <div class="tourinner">
+                        <a href="#">
+                            <img src="https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?auto=format&fit=crop&w=800&q=80" alt="Mount Kailash Kora" />
+                        </a>
+                        <div class="shi-tourcontentblk">
+                            <div class="shi-durationinner">15 Days / 14 Nights</div>
+                            <div class="shi-theadinner"><a href="#">Mount Kailash &amp; Manasarovar Kora</a></div>
+                            <p class="shi-textinner">Lhasa &rarr; Shigatse &rarr; Saga &rarr; Lake Manasarovar &rarr; Darchen &rarr; 3-Day Kailash Parikrama</p>
+                            <a href="#" class="shi-btn btncol">Book Now</a>
+                        </div>
+                    </div>
+                </li>
+                <li class="applytri">
+                    <div class="tourinner">
+                        <a href="#">
+                            <img src="https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=800&q=80" alt="Ganden to Samye Trek" />
+                        </a>
+                        <div class="shi-tourcontentblk">
+                            <div class="shi-durationinner">10 Days / 9 Nights</div>
+                            <div class="shi-theadinner"><a href="#">Ganden to Samye Monastery Trek</a></div>
+                            <p class="shi-textinner">Lhasa &rarr; Ganden Monastery &rarr; Chitu La Pass (5,100m) &rarr; Samye &rarr; Tsedang</p>
+                            <a href="#" class="shi-btn btncol">Book Now</a>
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    <div class="tourinner">
+                        <a href="#">
+                            <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=800&q=80" alt="Everest Kangshung Face" />
+                        </a>
+                        <div class="shi-tourcontentblk">
+                            <div class="shi-durationinner">18 Days / 17 Nights</div>
+                            <div class="shi-theadinner"><a href="#">Everest Kangshung East Face Trek</a></div>
+                            <p class="shi-textinner">Lhasa &rarr; Kharta Valley &rarr; Shao La &rarr; Pethang Ringmo &rarr; Kangshung Base</p>
+                            <a href="#" class="shi-btn btncol">Book Now</a>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+
+            <div class="viewallblk">
+                <a href="#" class="shi-btn btncol">Explore Expeditions</a>
+            </div>
+        </div>
+    </div>
+
+    {{-- 6. Why Travelers Choose Tibet Trekking Tour --}}
+    <div class="shi-tourpackages">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-12 col-lg-6 mb-4 mb-lg-0">
+                    <div class="tt-why-photo-wrap">
+                        <img src="https://images.unsplash.com/photo-1526772662000-3f88f10405ff?auto=format&fit=crop&w=1000&q=80" alt="Tibet Trekking Tour Expedition" />
+                        <div class="tt-why-badge">
+                            <div class="font-weight-bold" style="color: #fbbf24; font-size: 14px;">100% Official Tibet Permits</div>
+                            <div class="small text-white-50">Direct Lhasa &amp; Kathmandu Ground Operations</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-6 pl-lg-5">
+                    <div class="shi-tourheadtxt mb-2" style="color: #fbbf24; font-size: 30px; line-height: 1.25;">Why Travelers Choose Tibet Trekking Tour</div>
+                    <div class="shi-subtourheadtxt mb-4" style="color: #cbd5e1; font-size: 15px;">Acclimatization-first itineraries, native Tibetan scholars, and reliable high-altitude logistics across the plateau.</div>
+
+                    <div class="tt-why-item">
+                        <div class="tt-why-icon"><i class="fa fa-id-card-o"></i></div>
+                        <div>
+                            <strong class="text-white d-block">Direct Permit &amp; Visa Handling</strong>
+                            <span class="small" style="color: #cbd5e1;">Tibet Entry Permits, Alien&rsquo;s Permits, and border clearances processed in-house without delays.</span>
+                        </div>
+                    </div>
+
+                    <div class="tt-why-item">
+                        <div class="tt-why-icon"><i class="fa fa-heartbeat"></i></div>
+                        <div>
+                            <strong class="text-white d-block">Altitude-Smart Safety Protocol</strong>
+                            <span class="small" style="color: #cbd5e1;">Medical oxygen cylinders, pulse oximeters, and gradual elevation pacing on every trek.</span>
+                        </div>
+                    </div>
+
+                    <div class="tt-why-item">
+                        <div class="tt-why-icon"><i class="fa fa-users"></i></div>
+                        <div>
+                            <strong class="text-white d-block">Native Tibetan Guides &amp; Crews</strong>
+                            <span class="small" style="color: #cbd5e1;">Fluent English-speaking local historians and mountain-certified 4x4 drivers.</span>
+                        </div>
+                    </div>
+
+                    <div class="tt-why-item">
+                        <div class="tt-why-icon"><i class="fa fa-car"></i></div>
+                        <div>
+                            <strong class="text-white d-block">Modern Overland 4WD Fleet</strong>
+                            <span class="small" style="color: #cbd5e1;">Licensed Land Cruisers and tourist coaches maintained for high Himalayan passes.</span>
+                        </div>
+                    </div>
+
+                    <div class="tt-why-item">
+                        <div class="tt-why-icon"><i class="fa fa-shield"></i></div>
+                        <div>
+                            <strong class="text-white d-block">Transparent, All-Inclusive Pricing</strong>
+                            <span class="small" style="color: #cbd5e1;">Clear inclusions with boutique Lhasa stays and zero hidden surcharges.</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <a href="#" class="tt-enquiry-submit d-inline-block text-decoration-none">Explore Tibet Packages</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {{-- 7. Signature Cultural & Overland Tours --}}
+    <div class="shi-toppackother sec-slide-effect">
+        <div class="container">
+            <div class="shi-headtxt"><span style="font-size: 80%;">Signature Cultural &amp; Overland Tours</span></div>
+            <div class="shi-subheadtxt"><span style="font-size: 70%;">Immersive routes through ancient Tibetan valleys, sky-train corridors, and alpine forests</span></div>
+
+            <ul class="tourlist">
+                <li>
+                    <div class="tourinner">
+                        <a href="#">
+                            <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=800&q=80" alt="Nyingchi & Basum Tso" />
+                        </a>
+                        <div class="shi-tourcontentblk">
+                            <div class="shi-durationinner">7 Days / 6 Nights</div>
+                            <div class="shi-theadinner"><a href="#">Nyingchi Forests &amp; Basum Tso Lake</a></div>
+                            <p class="shi-textinner">Lhasa &rarr; Basum Tso &rarr; Lulang Forest &rarr; Yarlung Tsangpo Grand Canyon</p>
+                            <a href="#" class="shi-btn btncol">Book Now</a>
+                        </div>
+                    </div>
+                </li>
+                <li class="applytri">
+                    <div class="tourinner">
+                        <a href="#">
+                            <img src="https://images.unsplash.com/photo-1526772662000-3f88f10405ff?auto=format&fit=crop&w=800&q=80" alt="Tsedang & Yarlung Valley" />
+                        </a>
+                        <div class="shi-tourcontentblk">
+                            <div class="shi-durationinner">6 Days / 5 Nights</div>
+                            <div class="shi-theadinner"><a href="#">Yarlung Valley &amp; Samye Heritage</a></div>
+                            <p class="shi-textinner">Lhasa &rarr; Yumbulagang Palace &rarr; Samye Monastery &rarr; Yamdrok Lake</p>
+                            <a href="#" class="shi-btn btncol">Book Now</a>
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    <div class="tourinner">
+                        <a href="#">
+                            <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80" alt="Saga Dawa Festival" />
+                        </a>
+                        <div class="shi-tourcontentblk">
+                            <div class="shi-durationinner">14 Days / 13 Nights</div>
+                            <div class="shi-theadinner"><a href="#">Saga Dawa Festival &amp; Kailash Tour</a></div>
+                            <p class="shi-textinner">Lhasa &rarr; Gyantse &rarr; Tarboche Flagpole Ceremony &rarr; Kailash Kora</p>
+                            <a href="#" class="shi-btn btncol">Book Now</a>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+
+            <div class="viewallblk">
+                <a href="#" class="shi-btn btncol">Explore Packages</a>
+            </div>
+        </div>
+    </div>
+
+    {{-- 8. Core Travel & Permit Services --}}
     <div class="shi-bestservices sec-slide-effect">
         <div class="container sec-slide-effect">
-            <div class="shi-headtxt colyellow">Our Core B2B Services</div>
-            <div class="shi-subheadtxt colwhite">Partner with Us for Seamless Travel Solution</div>
+            <div class="shi-headtxt colyellow">Our Core Travel &amp; Permit Services</div>
+            <div class="shi-subheadtxt colwhite">Seamless Ground Operations Across Tibet &amp; Nepal</div>
             <div class="row">
                 <div class="col-sm-12 col-md-6 col-lg-6">
                     <ul class="shi-servicelist">
                         <li>
-                            <div class="shi-imgiconblk"><i class="fa fa-briefcase fa-4x" aria-hidden="true"></i></div>
+                            <div class="shi-imgiconblk"><i class="fa fa-file-text-o fa-4x" aria-hidden="true"></i></div>
                             <div class="shi-txtrightblk">
-                                <div class="htxt">Dedicated Tour Management</div>
-                                <p>Our experienced tour directors work closely with your team to design tailored itineraries that align with your clients&rsquo; needs, ensuring smooth execution from planning to post-travel follow-up</p>
+                                <div class="htxt">Official Tibet Travel Permits</div>
+                                <p>End-to-end processing of Tibet Entry Permits, Alien&rsquo;s Travel Permits, and Military Permits for restricted Ngari and Everest zones.</p>
                             </div>
                         </li>
                         <li>
-                            <div class="shi-imgiconblk"><i class="fa fa-arrows-h fa-4x" aria-hidden="true"></i></div>
+                            <div class="shi-imgiconblk"><i class="fa fa-car fa-4x" aria-hidden="true"></i></div>
                             <div class="shi-txtrightblk">
-                                <div class="htxt">Account-Based Service</div>
-                                <p>We provide one-on-one service to our B2B partners, offering dedicated account managers who understand your market, booking patterns, and specific preferences to deliver consistent results</p>
+                                <div class="htxt">Private 4x4 Overland Fleet</div>
+                                <p>Comfortable, high-altitude-ready Land Cruisers and tourist vans with licensed Tibetan drivers for smooth mountain crossings.</p>
                             </div>
                         </li>
                         <li>
                             <div class="shi-imgiconblk"><i class="fa fa-users fa-4x" aria-hidden="true"></i></div>
                             <div class="shi-txtrightblk">
-                                <div class="htxt">Tailor-Made Packages for FITs &amp; Groups</div>
-                                <p>Whether you're catering to individual travelers or large groups, we provide fully customizable tour packages. Select from our pre-designed programs or collaborate with us to create unique offerings under your brand</p>
+                                <div class="htxt">Custom Group &amp; B2B Departures</div>
+                                <p>Tailored private tours and white-label ground handling for international travel agencies, spiritual groups, and clubs.</p>
                             </div>
                         </li>
                     </ul>
@@ -591,24 +526,24 @@
                 <div class="col-sm-12 col-md-6 col-lg-6">
                     <ul class="shi-servicelist">
                         <li>
-                            <div class="shi-imgiconblk"><img src="https://www.shikhar.com/images/icons/luxurytrains.png" alt="Luxury Trains" /></div>
+                            <div class="shi-imgiconblk"><i class="fa fa-train fa-4x" aria-hidden="true"></i></div>
                             <div class="shi-txtrightblk">
-                                <div class="htxt">Fixed Departures</div>
-                                <p>Access our catalog of fixed departure tours across India professionally managed and competitively priced to enhance your product range with minimal effort</p>
+                                <div class="htxt">Qinghai-Tibet Sky Train</div>
+                                <p>Confirmed soft-sleeper rail tickets from Xining, Chengdu, or Beijing into Lhasa along the world&rsquo;s highest railway.</p>
                             </div>
                         </li>
                         <li>
-                            <div class="shi-imgiconblk"><i class="fa fa-plane fa-4x" aria-hidden="true"></i></div>
+                            <div class="shi-imgiconblk"><i class="fa fa-medkit fa-4x" aria-hidden="true"></i></div>
                             <div class="shi-txtrightblk">
-                                <div class="htxt">Consolidated Ticketing Services</div>
-                                <p>We offer streamlined ticketing solutions for domestic and international air and train travel. Our systems enable quick fare comparisons, seat availability checks, and hassle-free bookings</p>
+                                <div class="htxt">High-Altitude Camp Support</div>
+                                <p>Four-season tents, yak porters, hot meals, and supplemental oxygen for Kailash Kora and remote Himalayan treks.</p>
                             </div>
                         </li>
                         <li>
-                            <div class="shi-imgiconblk"><i class="fa fa-key fa-4x" aria-hidden="true"></i></div>
+                            <div class="shi-imgiconblk"><i class="fa fa-bed fa-4x" aria-hidden="true"></i></div>
                             <div class="shi-txtrightblk">
-                                <div class="htxt">Global Hotel Contracting</div>
-                                <p>Tap into our wide network of contracted hotels in India and abroad. We provide competitive rates, real-time availability, and reliable reservation management, saving you time and maximizing your margins</p>
+                                <div class="htxt">Handpicked Tibetan Stays</div>
+                                <p>Oxygen-equipped boutique heritage hotels in Lhasa and clean, vetted guesthouses along the Everest and Kailash routes.</p>
                             </div>
                         </li>
                     </ul>
@@ -617,23 +552,21 @@
         </div>
     </div>
 
-    {{-- A Legacy of Happy Customer --}}
+    {{-- 9. Traveler Stories --}}
     <div class="shi-customersreview sec-slide-effect">
         <div class="container sec-slide-effect">
-            <div class="shi-headtxt colyellow">A Legacy of Happy Customer</div>
-            <div class="shi-subheadtxt colwhite">Travel in Good Company</div>
+            <div class="shi-headtxt colyellow">Traveler Stories From the Plateau</div>
+            <div class="shi-subheadtxt colwhite">Verified Experiences Across Tibet</div>
             <div class="container-fluid bg-body-tertiary py-3">
                 <div id="testimonialCarousel" class="carousel">
                     <div class="carousel-inner">
                         <div class="carousel-item active">
                             <div class="card shadow-sm rounded-3">
-                                <div class="quotes display-2 text-body-tertiary"><i class="bi bi-quote"></i></div>
                                 <div class="card-body">
-                                    <p class="card-text">"Very good and exceptionally strong guides at Satopanth 2024. Very good ratio to climbers. Good food during all the expedition. Good relation between service and price. Recommend Shikhar Travels!"</p>
+                                    <p class="card-text">&ldquo;Our permits arrived on schedule, and our guide Tenzin made every monastery in Lhasa come alive. Watching sunrise over Everest North Base Camp was unforgettable.&rdquo;</p>
                                     <div class="d-flex align-items-center pt-2">
-                                        <img src="https://www.shikhar.com/images/profile.jpg" alt="José Rivadeneira">
                                         <div>
-                                            <h5 class="card-title fw-bold">Jos&eacute; Rivadeneira</h5>
+                                            <h5 class="card-title fw-bold">Elena Rostova</h5>
                                         </div>
                                     </div>
                                 </div>
@@ -642,13 +575,11 @@
 
                         <div class="carousel-item">
                             <div class="card shadow-sm rounded-3">
-                                <div class="quotes display-2 text-body-tertiary"><i class="bi bi-quote"></i></div>
                                 <div class="card-body">
-                                    <p class="card-text">"August 2024 expedition mount nun: the agency provided me with excellent pre- and post-trip assistance, very comfortable accommodations, excellent transportation service as well as the group to base camp, guide and sherpa were very good in managing the expedition given the weather conditions were not always..."</p>
+                                    <p class="card-text">&ldquo;Completing the 3-day Mount Kailash kora at 5,630m felt safe and deeply spiritual thanks to the crew&rsquo;s acclimatization schedule, warm meals, and constant oxygen checks.&rdquo;</p>
                                     <div class="d-flex align-items-center pt-2">
-                                        <img src="https://www.shikhar.com/images/profile.jpg" alt="Daniela Cason">
                                         <div>
-                                            <h5 class="card-title fw-bold">Daniela Cason</h5>
+                                            <h5 class="card-title fw-bold">Arvind &amp; Meera Nair</h5>
                                         </div>
                                     </div>
                                 </div>
@@ -657,13 +588,11 @@
 
                         <div class="carousel-item">
                             <div class="card shadow-sm rounded-3">
-                                <div class="quotes display-2 text-body-tertiary"><i class="bi bi-quote"></i></div>
                                 <div class="card-body">
-                                    <p class="card-text">"During my recent Mount Nun expedition with Shikhar Travels, I had an exceptionally positive experience. Every aspect of the expedition was well organized and executed, from the quality of food and hotel management to the exceptional support provided by the cooking staff Kishan ji and Ashu, Sherpas, porters,..."</p>
+                                    <p class="card-text">&ldquo;The overland drive from Kathmandu to Lhasa was seamlessly organized at the Gyirong border. Clean vehicles, knowledgeable drivers, and zero hidden costs.&rdquo;</p>
                                     <div class="d-flex align-items-center pt-2">
-                                        <img src="https://www.shikhar.com/images/profile.jpg" alt="Shree (Shristi Sharma)">
                                         <div>
-                                            <h5 class="card-title fw-bold">Shree (Shristi Sharma)</h5>
+                                            <h5 class="card-title fw-bold">Marcus Lindqvist</h5>
                                         </div>
                                     </div>
                                 </div>
@@ -672,43 +601,11 @@
 
                         <div class="carousel-item">
                             <div class="card shadow-sm rounded-3">
-                                <div class="quotes display-2 text-body-tertiary"><i class="bi bi-quote"></i></div>
                                 <div class="card-body">
-                                    <p class="card-text">"It was our first visit in India. Shikhar travels organized our trip &ldquo;golden triangle&rdquo; perfectly. It was a good choice of places of interest and a choice of qualified guides and hotels. But more than that we enjoyed our trip with our driver Sanjeev - he did not only drive us perfectly from one place to the..."</p>
+                                    <p class="card-text">&ldquo;Namtso Lake and Yamdrok Lake looked surreal in October. Thank you Tibet Trekking Tour for crafting a relaxed itinerary that gave us plenty of time to acclimatize.&rdquo;</p>
                                     <div class="d-flex align-items-center pt-2">
-                                        <img src="https://www.shikhar.com/images/profile.jpg" alt="Annette Krause-Thiel">
                                         <div>
-                                            <h5 class="card-title fw-bold">Annette Krause-Thiel</h5>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="carousel-item">
-                            <div class="card shadow-sm rounded-3">
-                                <div class="quotes display-2 text-body-tertiary"><i class="bi bi-quote"></i></div>
-                                <div class="card-body">
-                                    <p class="card-text">"Very helpful full service agent arranged our 14 days India trip from Kerala to Karshmir. Very responsive communication via WhatsApp. Thanks to Sushila to help us throughout the entire journey."</p>
-                                    <div class="d-flex align-items-center pt-2">
-                                        <img src="https://www.shikhar.com/images/profile.jpg" alt="Qiru Zhou">
-                                        <div>
-                                            <h5 class="card-title fw-bold">Qiru Zhou</h5>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="carousel-item">
-                            <div class="card shadow-sm rounded-3">
-                                <div class="quotes display-2 text-body-tertiary"><i class="bi bi-quote"></i></div>
-                                <div class="card-body">
-                                    <p class="card-text">"Shikkar Travel smoothly arranged a lovely 10 day trip for my husband and me to the 25th annual Hornbill Festival in Nagaland, India. All lodging, transportation, and 3 meals daily plus a driver and guides meeting our flights were provided by Shikkar. Our driver and guides in Kolkata and throughout Nagaland..."</p>
-                                    <div class="d-flex align-items-center pt-2">
-                                        <img src="https://www.shikhar.com/images/profile.jpg" alt="Sheila Mahoney">
-                                        <div>
-                                            <h5 class="card-title fw-bold">Sheila Mahoney</h5>
+                                            <h5 class="card-title fw-bold">Claire Beaumont</h5>
                                         </div>
                                     </div>
                                 </div>
@@ -729,149 +626,115 @@
         </div>
     </div>
 
-    {{-- Quick Enquiry --}}
+    {{-- 10. Quick Enquiry --}}
     <div class="shi-addressform sec-slide-effect">
         <div class="container">
-            <div class="shi-headtxt colyellow">Quick Enquiry</div>
-            <form enctype="multipart/form-data" method="post" action="#" name="quickform" autocomplete="off" role="form" id="quickform">
-                <input type="hidden" name="reffer_url" value="{{ url()->current() }}">
-                <input type="hidden" value="shikhar.com" name="sitename">
-                <input type="hidden" value="quick-query" name="refva">
+            <div class="tt-enquiry-wrap">
+                <div class="text-center mb-4">
+                    <span class="badge badge-warning px-3 py-1 mb-2" style="background: #fef08a; color: #1e293b; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;">Plan Your Expedition</span>
+                    <h2 class="font-weight-bold mb-1" style="color: #1e293b; font-size: 28px;">Quick Enquiry</h2>
+                    <p class="text-muted mb-0" style="font-size: 14.5px;">Tell us your preferred Tibet route and travel dates. Our specialists reply within 12 hours.</p>
+                </div>
 
-                <ul class="shi-quickform">
-                    <li>
-                        <div class="shi-frm">
-                            <input type="text" name="fullname" id="fullname" pattern="[A-Za-z0-9 ]+" placeholder="Enter Your Name" class="form-control" value="" required="required" />
+                <form method="post" action="#" name="quickform" autocomplete="off" role="form" id="quickform" onsubmit="return false;">
+                    <div class="row">
+                        <div class="col-12 col-md-6 mb-3">
+                            <label class="small font-weight-bold text-dark mb-1">Full Name *</label>
+                            <input type="text" name="fullname" id="fullname" placeholder="Enter Your Name" class="form-control" required="required" />
                         </div>
-                        <div class="shi-frm">
-                            <input type="email" value="" pattern="[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{1,63}$" id="txtEmail" name="txtEmail" placeholder="Enter Your Email" class="form-control" autocomplete="off" required="required" />
+                        <div class="col-12 col-md-6 mb-3">
+                            <label class="small font-weight-bold text-dark mb-1">Email Address *</label>
+                            <input type="email" id="txtEmail" name="txtEmail" placeholder="Enter Your Email" class="form-control" autocomplete="off" required="required" />
                         </div>
-                    </li>
-                    <li>
-                        <div class="shi-frm">
-                            <input value="" pattern="[6789][0-9]{9}" minlength="10" maxlength="10" id="txtMobile" type="text" name="txtMobile" class="form-control" placeholder="Enter Your Mobile" onkeypress="return isNumber(event)" autocomplete="off" required="required" />
+                        <div class="col-12 col-md-6 mb-3">
+                            <label class="small font-weight-bold text-dark mb-1">Phone / WhatsApp *</label>
+                            <input minlength="7" maxlength="15" id="txtMobile" type="text" name="txtMobile" class="form-control" placeholder="Enter Your Phone / WhatsApp" onkeypress="return isNumber(event)" autocomplete="off" required="required" />
                         </div>
-                        <div class="shi-frm">
+                        <div class="col-12 col-md-6 mb-3">
+                            <label class="small font-weight-bold text-dark mb-1">Country *</label>
                             <select name="country" id="country" class="form-control" required="required">
                                 <option selected="" value="">Select Your Country</option>
-                                <option value="Afghanistan">Afghanistan</option>
                                 <option value="Australia">Australia</option>
-                                <option value="Bhutan">Bhutan</option>
-                                <option value="Brazil">Brazil</option>
                                 <option value="Canada">Canada</option>
-                                <option value="China">China</option>
                                 <option value="France">France</option>
                                 <option value="Germany">Germany</option>
                                 <option value="India">India</option>
-                                <option value="Indonesia">Indonesia</option>
-                                <option value="Italy">Italy</option>
                                 <option value="Japan">Japan</option>
-                                <option value="Malaysia">Malaysia</option>
                                 <option value="Nepal">Nepal</option>
-                                <option value="Netherlands">Netherlands</option>
-                                <option value="New Zealand">New Zealand</option>
-                                <option value="Russia">Russia</option>
                                 <option value="Singapore">Singapore</option>
-                                <option value="South Africa">South Africa</option>
-                                <option value="Spain">Spain</option>
-                                <option value="Sri Lanka">Sri Lanka</option>
-                                <option value="Switzerland">Switzerland</option>
-                                <option value="Thailand">Thailand</option>
-                                <option value="United Arab Emirates">United Arab Emirates</option>
                                 <option value="United Kingdom">United Kingdom</option>
                                 <option value="United States">United States</option>
-                                <option value="Vietnam">Vietnam</option>
                             </select>
                         </div>
-                    </li>
-                    <li>
-                        <textarea class="form-control" id="txt_box" pattern="[A-Za-z0-9 ]+" maxlength="60" rows="4" placeholder="Enter Your Query" name="txt_box" required="required"></textarea>
-                    </li>
-                    <li>
-                        <input type="submit" id="submit-btn" name="submit" class="shi-btn" />
-                    </li>
-                </ul>
-            </form>
+                        <div class="col-12 mb-4">
+                            <label class="small font-weight-bold text-dark mb-1">Trip Details &amp; Questions *</label>
+                            <textarea class="form-control" id="txt_box" maxlength="250" rows="3" placeholder="Share your preferred Tibet dates, group size, or route (e.g., Lhasa, Kailash, Everest)..." name="txt_box" required="required"></textarea>
+                        </div>
+                        <div class="col-12 text-center">
+                            <button type="submit" id="submit-btn" name="submit" class="tt-enquiry-submit">
+                                <i class="fa fa-paper-plane mr-2"></i> Send Enquiry
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
         </div>
     </div>
 
-    {{-- Contact & Social Strip --}}
+    {{-- 11. Contact & Social Strip --}}
     <div class="shi-addresscolor">
-        <div class="shi-addressicon"><i class="fa fa-map-marker fa-5x" aria-hidden="true"></i></div>
         <div class="container">
-            <ul class="shi-contactlist">
-                <li>
-                    <div class="imgicon"><img src="https://www.shikhar.com/images/icons/email.png" alt="Email" /></div>
-                    <div class="shi-contactdetail">
-                        <span>Email</span>
-                        <a href="mailto:tours@shikhar.com">tours@shikhar.com</a><br />
+            <div class="row mb-4">
+                <div class="col-12 col-md-4 mb-3 mb-md-0">
+                    <div class="tt-contact-card">
+                        <div class="tt-contact-icon"><i class="fa fa-envelope"></i></div>
+                        <h6>Email Us</h6>
+                        <a href="mailto:info@tibettrekkingtour.com">info@tibettrekkingtour.com</a>
                     </div>
-                </li>
-                <li>
-                    <div class="imgicon"><img src="https://www.shikhar.com/images/icons/mobile.png" alt="Call Us" /></div>
-                    <div class="shi-contactdetail">
-                        <span>Call Us</span>
-                        +91 9717891151
+                </div>
+                <div class="col-12 col-md-4 mb-3 mb-md-0">
+                    <div class="tt-contact-card">
+                        <div class="tt-contact-icon"><i class="fa fa-phone"></i></div>
+                        <h6>Call / WhatsApp</h6>
+                        <p>+977 1 555 0198</p>
                     </div>
-                </li>
-                <li>
-                    <div class="imgicon"><img src="https://www.shikhar.com/images/icons/maps.png" alt="Address" /></div>
-                    <div class="shi-contactdetail">
-                        <span>Address</span>
-                        Shikhar Travels India Pvt. Ltd.<br />
-                        M-66 Ground Floor, Lajpat Nagar-2,<br />
-                        New Delhi-110024, India
+                </div>
+                <div class="col-12 col-md-4">
+                    <div class="tt-contact-card">
+                        <div class="tt-contact-icon"><i class="fa fa-map-marker"></i></div>
+                        <h6>Operations Hubs</h6>
+                        <p>Barkhor East Road, Lhasa &bull; Thamel Marg, Kathmandu</p>
                     </div>
-                </li>
-            </ul>
+                </div>
+            </div>
 
             <div class="setblk">
-                <div class="rhead">Customer Review</div>
+                <div class="rhead">Guest Reviews</div>
                 <ul class="stbnlik">
-                    <li><a href="https://www.trustpilot.com/review/shikhar.com" target="_blank">Trustpilot</a></li>
+                    <li><a href="#">Trustpilot</a></li>
                     <li>|</li>
-                    <li><a href="https://www.tripadvisor.in/Attraction_Review-g304551-d6540395-Reviews-Shikhar_Travels-New_Delhi_National_Capital_Territory_of_Delhi.html" target="_blank">Tripadvisor</a></li>
+                    <li><a href="#">Tripadvisor</a></li>
                     <li>|</li>
-                    <li><a href="https://g.co/kgs/CyP1jQw" target="_blank">Google Reviews</a></li>
+                    <li><a href="#">Google Reviews</a></li>
                 </ul>
             </div>
         </div>
 
         <ul class="shi-btmsocal">
-            <li><a href="https://www.facebook.com/ShikharTravelsIndia" target="_blank"><i class="fa fa-facebook fa-lg" aria-hidden="true"></i></a></li>
-            <li><a href="https://www.linkedin.com/company/shikhar-travels-india" target="_blank"><i class="fa fa-linkedin fa-lg" aria-hidden="true"></i></a></li>
-            <li><a href="https://x.com/ShikharIndia/" target="_blank"><i class="fa fa-twitter fa-lg" aria-hidden="true"></i></a></li>
-            <li><a href="https://www.youtube.com/channel/UCklsLnhac-yrpNt5Wm_f3WQ?view_as=subscriber" target="_blank"><i class="fa fa-youtube fa-lg" aria-hidden="true"></i></a></li>
-            <li><a href="https://www.pinterest.com/shikhartravels/" target="_blank"><i class="fa fa-pinterest fa-lg" aria-hidden="true"></i></a></li>
-            <li><a href="#"><i class="fa fa-rss fa-lg" aria-hidden="true"></i></a></li>
-            <li><a href="https://www.instagram.com/shikhartravels/" target="_blank"><i class="fa fa-instagram fa-lg" aria-hidden="true"></i></a></li>
-            <li><a href="https://api.whatsapp.com/send?phone=9821088817&text=I%20would%20like%20to%20know%20more%21" target="_blank"><i class="fa fa-whatsapp fa-lg" aria-hidden="true"></i></a></li>
-            <li><a href="mailto:tours@shikhar.com"><i class="fa fa-envelope fa-lg" aria-hidden="true"></i></a></li>
+            <li><a href="#"><i class="fa fa-facebook fa-lg" aria-hidden="true"></i></a></li>
+            <li><a href="#"><i class="fa fa-instagram fa-lg" aria-hidden="true"></i></a></li>
+            <li><a href="#"><i class="fa fa-twitter fa-lg" aria-hidden="true"></i></a></li>
+            <li><a href="#"><i class="fa fa-youtube fa-lg" aria-hidden="true"></i></a></li>
+            <li><a href="#"><i class="fa fa-whatsapp fa-lg" aria-hidden="true"></i></a></li>
+            <li><a href="mailto:info@tibettrekkingtour.com"><i class="fa fa-envelope fa-lg" aria-hidden="true"></i></a></li>
         </ul>
     </div>
 
-    {{-- International And National Membership --}}
+    {{-- 12. Accreditations & Travel Standards --}}
     <div class="shi-white-bg">
         <div class="container">
-            <div class="shi-main-hdg">International And National Membership</div>
-            <p class="shi-txtpar">Recognised by Ministry of Tourism, Government of India as Inbound Tour Operator &amp; Adventure Tour Operator. Registered with Indian Mountaineering Foundation.</p>
-            <ul id="flexiselCompan">
-                <li><a href="#"><img src="https://www.shikhar.com/images/members/ISO.jpg" alt="ISO"></a></li>
-                <li><a href="#"><img src="https://www.shikhar.com/images/members/Iso%20Adventure.jpg" alt="ISO Adventure"></a></li>
-                <li><a rel="nofollow" href="https://www.toftigers.org/dmc/shikhar/" target="_blank"><img src="https://www.shikhar.com/images/members/toft.gif" alt="TOFTigers"></a></li>
-                <li><a href="https://www.iata.org/" target="_blank" rel="nofollow"><img src="https://www.shikhar.com/images/members/iata.jpg" alt="IATA"></a></li>
-                <li><a rel="nofollow" href="https://www.atoai.org/view-member/1804" target="_blank"><img src="https://www.shikhar.com/images/members/atoai1.jpg" alt="ATOAI"></a></li>
-                <li><a rel="nofollow" href="https://www.indmount.org/IMF/listMember"><img src="https://www.shikhar.com/images/members/imf-logo.jpg" alt="IMF"></a></li>
-                <li><a rel="nofollow" href="https://www.iato.in/" target="_blank"><img src="https://www.shikhar.com/images/members/iato.jpg" alt="IATO"></a></li>
-                <li><a href="https://www.travelagentsofindia.com/" target="_blank" rel="nofollow"><img src="https://www.shikhar.com/images/members/taai.jpg" alt="TAAI"></a></li>
-                <li><a rel="nofollow" href="https://www.adtoi.in/" target="_blank"><img src="https://www.shikhar.com/images/members/adtoi.jpg" alt="ADTOI"></a></li>
-                <li><a href="https://membership.adventuretravel.biz/directory/72487c56727ce57037719465dee832a6" target="_blank" rel="nofollow"><img src="https://www.shikhar.com/images/members/advtraval.jpg" alt="Adventure Travel"></a></li>
-                <li><a href="https://www.incredibleindia.gov.in/" target="_blank" rel="nofollow"><img src="https://www.shikhar.com/images/members/incredible%20india.jpg" alt="Incredible India"></a></li>
-                <li><a href="https://my.rotary.org/en/domui/profile/b52b50d7-0fb0-46bb-87f2-895e5a0bf20e" target="_blank" rel="nofollow"><img src="https://www.shikhar.com/images/members/rotary.jpg" alt="Rotary"></a></li>
-                <li><a href="https://www.ieia.in/front/associate_members/110" target="_blank" rel="nofollow"><img src="https://www.shikhar.com/images/members/ieia.jpg" alt="IEIA"></a></li>
-                <li><a href="#" target="_blank" rel="nofollow"><img src="https://www.shikhar.com/images/members/icpb.jpg" alt="ICPB"></a></li>
-                <li><a href="#" target="_blank" rel="nofollow"><img src="https://www.shikhar.com/images/members/OTOAI.jpg" alt="OTOAI"></a></li>
-            </ul>
+            <div class="shi-main-hdg">Licensed Tibet &amp; Himalayan Operations</div>
+            <p class="shi-txtpar">Authorized for Tibet Travel Permit processing, Mount Kailash overland expeditions, and high-altitude trekking logistics across the Tibetan plateau.</p>
             <div class="clr"></div>
         </div>
     </div>
