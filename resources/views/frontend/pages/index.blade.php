@@ -1,4 +1,4 @@
-@extends('frontend.layouts.app')
+﻿@extends('frontend.layouts.app')
 
 @section('hero')
     <div class="newslide">
@@ -10,7 +10,7 @@
                         <div class="head1">India's First Company to Offer Fully-Guided Mountaineering Expeditions</div>
                         <div class="subhead1">Pioneering Himalayan Adventures Since 1979</div>
                         <div class="ptxt">400+ Successful Expeditions | Unmatched Logistics | Legendary Leadership in the Indian Himalayas</div>
-                        <div class="sbtns"><a href="https://www.shikhar.com/climbing-expeditions" target="_blank">Plan Your Adventure</a></div>
+                        <div class="sbtns"><a href="#">Plan Your Adventure</a></div>
                     </div>
                 </div>
 
@@ -20,7 +20,7 @@
                         <div class="head1">From Gentle Trails to Rugged Summits</div>
                         <div class="subhead1">Trek the Unseen Side of India</div>
                         <div class="ptxt">Step Into the Wild &ndash; Discover India&rsquo;s Most Breathtaking Trails and Untamed Beauty</div>
-                        <div class="sbtns"><a href="https://www.shikhar.com/trekking-tours" target="_blank">Discover the Trails</a></div>
+                        <div class="sbtns"><a href="#">Discover the Trails</a></div>
                     </div>
                 </div>
 
@@ -30,7 +30,7 @@
                         <div class="head1">Seven Continents. Seven Legends. One Dream</div>
                         <div class="subhead1">Summit the highest peak on each continent and etch your name into mountaineering history</div>
                         <div class="ptxt">With over 46 years of expedition excellence, we guide elite climbers to the highest peak on every continent. Join the legends. Create your legacy.</div>
-                        <div class="sbtns"><a href="https://www.shikhar.com/climbing-the-seven-summits" target="_blank">Start Your Seven Summit Journey</a></div>
+                        <div class="sbtns"><a href="#">Start Your Seven Summit Journey</a></div>
                     </div>
                 </div>
 
@@ -40,7 +40,7 @@
                         <div class="head1">Dive Into Living Cultures &amp; Timeless Traditions</div>
                         <div class="subhead1">Experience the Soul of Incredible India</div>
                         <div class="ptxt">46 Years of Unmatched Expertise in Crafting Life-Changing Travel Experiences</div>
-                        <div class="sbtns"><a href="https://www.shikhar.com/holidays-ideas" target="_blank">Discover Your Style of Travel</a></div>
+                        <div class="sbtns"><a href="#">Discover Your Style of Travel</a></div>
                     </div>
                 </div>
 
@@ -50,7 +50,7 @@
                         <div class="head1">The Spiritual Heartbeat of India</div>
                         <div class="subhead1">Where Every Step Echoes Faith, Devotion &amp; Divine Energy</div>
                         <div class="ptxt"></div>
-                        <div class="sbtns"><a href="https://www.shikhar.com/religious-spiritual-tours" target="_blank">Start Your Spiritual Experience</a></div>
+                        <div class="sbtns"><a href="#">Start Your Spiritual Experience</a></div>
                     </div>
                 </div>
             </div>
@@ -66,7 +66,7 @@
     {{-- Find a Tour Search Bar --}}
     <div class="shi-searchbg sec-slide-effect">
         <div class="container">
-            <form enctype="multipart/form-data" name="formnewsearch" method="post" action="https://www.shikhar.com/results">
+            <form enctype="multipart/form-data" name="formnewsearch" method="post" action="#">
                 <ul class="shi-serblk">
                     <li class="shi-seahead">Find a Tour</li>
                     <li>
@@ -204,7 +204,7 @@
                         <div class="swiper-wrapper">
                             <div class="swiper-slide">
                                 <div class="edublk">
-                                    <a href="https://www.shikhar.com/tribal-tour-in-india" target="_blank" style="display: block; position: relative; z-index: 4;">
+                                    <a href="#" style="display: block; position: relative; z-index: 4;">
                                         <div class="overleynew">
                                             <div class="thhead">Tribal Tour In India</div>
                                         </div>
@@ -215,7 +215,7 @@
 
                             <div class="swiper-slide">
                                 <div class="edublk">
-                                    <a href="https://www.shikhar.com/international-climbing-expedition" target="_blank" style="display: block; position: relative; z-index: 4;">
+                                    <a href="#" style="display: block; position: relative; z-index: 4;">
                                         <div class="overleynew">
                                             <div class="thhead">International Climbing Expedition</div>
                                         </div>
@@ -226,7 +226,7 @@
 
                             <div class="swiper-slide">
                                 <div class="edublk">
-                                    <a href="https://www.shikhar.com/religious-spiritual-tours" target="_blank" style="display: block; position: relative; z-index: 4;">
+                                    <a href="#" style="display: block; position: relative; z-index: 4;">
                                         <div class="overleynew">
                                             <div class="thhead">Religious / Spiritual Tours</div>
                                         </div>
@@ -237,7 +237,7 @@
 
                             <div class="swiper-slide">
                                 <div class="edublk">
-                                    <a href="https://www.shikhar.com/climbing-the-seven-summits" target="_blank" style="display: block; position: relative; z-index: 4;">
+                                    <a href="#" style="display: block; position: relative; z-index: 4;">
                                         <div class="overleynew">
                                             <div class="thhead">Climbing The Seven Summits</div>
                                         </div>
@@ -248,7 +248,7 @@
 
                             <div class="swiper-slide">
                                 <div class="edublk">
-                                    <a href="https://www.shikhar.com/education-tours" target="_blank" style="display: block; position: relative; z-index: 4;">
+                                    <a href="#" style="display: block; position: relative; z-index: 4;">
                                         <div class="overleynew">
                                             <div class="thhead">Educational Tours</div>
                                         </div>
@@ -259,7 +259,7 @@
 
                             <div class="swiper-slide">
                                 <div class="edublk">
-                                    <a href="https://www.shikhar.com/luxury-holiday" target="_blank" style="display: block; position: relative; z-index: 4;">
+                                    <a href="#" style="display: block; position: relative; z-index: 4;">
                                         <div class="overleynew">
                                             <div class="thhead">Luxury Holiday &amp; Luxury Trains</div>
                                         </div>
@@ -270,7 +270,7 @@
 
                             <div class="swiper-slide">
                                 <div class="edublk">
-                                    <a href="https://www.shikhar.com/wildlife-tours" target="_blank" style="display: block; position: relative; z-index: 4;">
+                                    <a href="#" style="display: block; position: relative; z-index: 4;">
                                         <div class="overleynew">
                                             <div class="thhead">Wildlife Tour Packages In India</div>
                                         </div>
@@ -281,7 +281,7 @@
 
                             <div class="swiper-slide">
                                 <div class="edublk">
-                                    <a href="https://www.shikhar.com/experiential-tours" target="_blank" style="display: block; position: relative; z-index: 4;">
+                                    <a href="#" style="display: block; position: relative; z-index: 4;">
                                         <div class="overleynew">
                                             <div class="thhead">Experiential Tours</div>
                                         </div>
@@ -292,7 +292,7 @@
 
                             <div class="swiper-slide">
                                 <div class="edublk">
-                                    <a href="https://www.shikhar.com/culture-heritage" target="_blank" style="display: block; position: relative; z-index: 4;">
+                                    <a href="#" style="display: block; position: relative; z-index: 4;">
                                         <div class="overleynew">
                                             <div class="thhead">Culture &amp; Heritage</div>
                                         </div>
@@ -319,40 +319,40 @@
             <ul class="tourlist">
                 <li>
                     <div class="tourinner">
-                        <a href="https://www.shikhar.com/mount-aconcagua-expedition-sti571">
+                        <a href="#">
                             <img src="https://www.shikhar.com/images/tours/mount-aconcagua-expedition-intro.jpg" alt="Aconcagua Mountain Climbing Expedition" />
                         </a>
                         <div class="shi-tourcontentblk">
                             <div class="shi-durationinner">20 Days / 19 Nights</div>
-                            <div class="shi-theadinner"><a href="https://www.shikhar.com/mount-aconcagua-expedition-sti571">Aconcagua Mountain Climbing Expedition</a></div>
+                            <div class="shi-theadinner"><a href="#">Aconcagua Mountain Climbing Expedition</a></div>
                             <p class="shi-textinner">Mendoza - Penitentes - Plaza Argentina - Plaza de Mulas - Mendoza</p>
-                            <a href="https://www.shikhar.com/mount-aconcagua-expedition-sti571" class="shi-btn btncol">Book Now</a>
+                            <a href="#" class="shi-btn btncol">Book Now</a>
                         </div>
                     </div>
                 </li>
                 <li>
                     <div class="tourinner">
-                        <a href="https://www.shikhar.com/phu-quoc-island-tour-sti701">
+                        <a href="#">
                             <img src="https://www.shikhar.com/images/tours/phu-quoc-island-tour-intro.jpg" alt="Phu Quoc Island Tour" />
                         </a>
                         <div class="shi-tourcontentblk">
                             <div class="shi-durationinner">6 Days / 5 Nights</div>
-                            <div class="shi-theadinner"><a href="https://www.shikhar.com/phu-quoc-island-tour-sti701">Phu Quoc Island Tour - 6 Days And 5 Nights</a></div>
+                            <div class="shi-theadinner"><a href="#">Phu Quoc Island Tour - 6 Days And 5 Nights</a></div>
                             <p class="shi-textinner">Grand World &rarr; Vinpearl Safari &rarr; VinWonders &rarr; Sunset Town &amp; Kiss Bridge &rarr; 4 Island Speedboat Tour</p>
-                            <a href="https://www.shikhar.com/phu-quoc-island-tour-sti701" class="shi-btn btncol">Book Now</a>
+                            <a href="#" class="shi-btn btncol">Book Now</a>
                         </div>
                     </div>
                 </li>
                 <li>
                     <div class="tourinner">
-                        <a href="https://www.shikhar.com/hornbill-festival-nagaland-sti140">
+                        <a href="#">
                             <img src="https://www.shikhar.com/images/tours/hornbill-festival-nagaland-intro.jpg" alt="Hornbill Festival Tour Package - Nagaland" />
                         </a>
                         <div class="shi-tourcontentblk">
                             <div class="shi-durationinner">9 Days / 8 Nights</div>
-                            <div class="shi-theadinner"><a href="https://www.shikhar.com/hornbill-festival-nagaland-sti140">Hornbill Festival Tour Package - Nagaland</a></div>
+                            <div class="shi-theadinner"><a href="#">Hornbill Festival Tour Package - Nagaland</a></div>
                             <p class="shi-textinner">Kolkata - Dimapur - Kohima - Mokokchung - Mon - Dibrugarh - Kolkata</p>
-                            <a href="https://www.shikhar.com/hornbill-festival-nagaland-sti140" class="shi-btn btncol">Book Now</a>
+                            <a href="#" class="shi-btn btncol">Book Now</a>
                         </div>
                     </div>
                 </li>
@@ -369,47 +369,47 @@
             <ul class="tourlist">
                 <li>
                     <div class="tourinner">
-                        <a href="https://www.shikhar.com/mount-kun-expedition-7077m-sti130">
+                        <a href="#">
                             <img src="https://www.shikhar.com/images/tours/mount-kun-expedition-7077m-newhome.jpg" alt="Mount Kun Expedition" />
                         </a>
                         <div class="shi-tourcontentblk">
                             <div class="shi-durationinner">24 Days / 23 Nights</div>
-                            <div class="shi-theadinner"><a href="https://www.shikhar.com/mount-kun-expedition-7077m-sti130">Mount Kun Expedition (7077 M | 23218 Ft)</a></div>
+                            <div class="shi-theadinner"><a href="#">Mount Kun Expedition (7077 M | 23218 Ft)</a></div>
                             <p class="shi-textinner">Delhi - Leh - Kargil - Parkachik - Shafat Nala - Base Camp - Summit - Base Camp - Kargil - Leh - Delhi</p>
-                            <a href="https://www.shikhar.com/mount-kun-expedition-7077m-sti130" class="shi-btn btncol">Book Now</a>
+                            <a href="#" class="shi-btn btncol">Book Now</a>
                         </div>
                     </div>
                 </li>
                 <li class="applytri">
                     <div class="tourinner">
-                        <a href="https://www.shikhar.com/markha-valley-trek-sti613">
+                        <a href="#">
                             <img src="https://www.shikhar.com/images/tours/markha-valley-winter-trek-newhome.jpg" alt="Markha Valley Trek" />
                         </a>
                         <div class="shi-tourcontentblk">
                             <div class="shi-durationinner">7 Days / 6 Nights</div>
-                            <div class="shi-theadinner"><a href="https://www.shikhar.com/markha-valley-trek-sti613">Markha Valley Trek - Cost And Itinerary Of Markha Valley</a></div>
+                            <div class="shi-theadinner"><a href="#">Markha Valley Trek - Cost And Itinerary Of Markha Valley</a></div>
                             <p class="shi-textinner">Leh - Chilling - Skiu - Sara &ndash; Markha Village - Skiu &ndash; Chilling &ndash; Leh</p>
-                            <a href="https://www.shikhar.com/markha-valley-trek-sti613" class="shi-btn btncol">Book Now</a>
+                            <a href="#" class="shi-btn btncol">Book Now</a>
                         </div>
                     </div>
                 </li>
                 <li>
                     <div class="tourinner">
-                        <a href="https://www.shikhar.com/mount-nun-expedition-7135-m-sti114">
+                        <a href="#">
                             <img src="https://www.shikhar.com/images/tours/mount-nun-expedition-7135-m-newhome.jpg" alt="Mount Nun Climbing Expedition" />
                         </a>
                         <div class="shi-tourcontentblk">
                             <div class="shi-durationinner">24 Days / 23 Nights</div>
-                            <div class="shi-theadinner"><a href="https://www.shikhar.com/mount-nun-expedition-7135-m-sti114">Mount Nun Climbing Expedition (7135 M | 23409 Ft)</a></div>
+                            <div class="shi-theadinner"><a href="#">Mount Nun Climbing Expedition (7135 M | 23409 Ft)</a></div>
                             <p class="shi-textinner">Delhi - Leh - Kargil - Tangol - Base Camp - Summit Mt Nun - Base Camp - Tangol - Kargil - Leh - Delhi</p>
-                            <a href="https://www.shikhar.com/mount-nun-expedition-7135-m-sti114" class="shi-btn btncol">Book Now</a>
+                            <a href="#" class="shi-btn btncol">Book Now</a>
                         </div>
                     </div>
                 </li>
             </ul>
 
             <div class="viewallblk">
-                <a href="https://www.shikhar.com/climbing-expeditions" class="shi-btn btncol">Explore India</a>
+                <a href="#" class="shi-btn btncol">Explore India</a>
             </div>
         </div>
     </div>
@@ -423,47 +423,47 @@
             <ul class="tourlist">
                 <li>
                     <div class="tourinner">
-                        <a href="https://www.shikhar.com/kerala-the-treasure-land-sti105">
+                        <a href="#">
                             <img src="https://www.shikhar.com/images/tours/kerala-the-treasure-land-intro.jpg" alt="Splendour Of Kerala" />
                         </a>
                         <div class="shi-tourcontentblk">
                             <div class="shi-durationinner">7 Days / 6 Nights</div>
-                            <div class="shi-theadinner"><a href="https://www.shikhar.com/kerala-the-treasure-land-sti105">Splendour Of Kerala</a></div>
+                            <div class="shi-theadinner"><a href="#">Splendour Of Kerala</a></div>
                             <p class="shi-textinner">Cochin - Munnar - Periyar - Kovalam - Trivandrum</p>
-                            <a href="https://www.shikhar.com/kerala-the-treasure-land-sti105" class="shi-btn btncol">Book Now</a>
+                            <a href="#" class="shi-btn btncol">Book Now</a>
                         </div>
                     </div>
                 </li>
                 <li class="applytri">
                     <div class="tourinner">
-                        <a href="https://www.shikhar.com/rajasthan-camel-safari-tour-sti101">
+                        <a href="#">
                             <img src="https://www.shikhar.com/images/tours/rajasthan-camel-safari-tour-intro.jpg" alt="Rajasthan Camel Safari Tour" />
                         </a>
                         <div class="shi-tourcontentblk">
                             <div class="shi-durationinner">16 Days / 15 Nights</div>
-                            <div class="shi-theadinner"><a href="https://www.shikhar.com/rajasthan-camel-safari-tour-sti101">Rajasthan Camel Safari Tour</a></div>
+                            <div class="shi-theadinner"><a href="#">Rajasthan Camel Safari Tour</a></div>
                             <p class="shi-textinner">Delhi - Mandawa - Bikaner - Jaisalmer - Sand dunes - Kanoi - Masoordi - Deegasar - Amarsagar - Jaisalmer - Jodhpur - Jaipur</p>
-                            <a href="https://www.shikhar.com/rajasthan-camel-safari-tour-sti101" class="shi-btn btncol">Book Now</a>
+                            <a href="#" class="shi-btn btncol">Book Now</a>
                         </div>
                     </div>
                 </li>
                 <li>
                     <div class="tourinner">
-                        <a href="https://www.shikhar.com/meghalaya-tour-sti396">
+                        <a href="#">
                             <img src="https://www.shikhar.com/images/tours/meghalaya-tour-intro.jpg" alt="Meghalaya Tour" />
                         </a>
                         <div class="shi-tourcontentblk">
                             <div class="shi-durationinner">4 Days / 3 Nights</div>
-                            <div class="shi-theadinner"><a href="https://www.shikhar.com/meghalaya-tour-sti396">Meghalaya Tour</a></div>
+                            <div class="shi-theadinner"><a href="#">Meghalaya Tour</a></div>
                             <p class="shi-textinner">Guwahati - Cherrapunjee - Shillong - Dawki - Mawlynnong</p>
-                            <a href="https://www.shikhar.com/meghalaya-tour-sti396" class="shi-btn btncol">Book Now</a>
+                            <a href="#" class="shi-btn btncol">Book Now</a>
                         </div>
                     </div>
                 </li>
             </ul>
 
             <div class="viewallblk">
-                <a href="https://www.shikhar.com/experiential-tours" class="shi-btn btncol">Explore Packages</a>
+                <a href="#" class="shi-btn btncol">Explore Packages</a>
             </div>
         </div>
     </div>
@@ -486,7 +486,7 @@
                     </ul>
                     <ul class="shi-tlist"></ul>
                     <div class="shi-destibtnblk">
-                        <a href="https://www.shikhar.com/packages" class="shi-btn">View All Packages</a>
+                        <a href="#" class="shi-btn">View All Packages</a>
                     </div>
                 </div>
             </div>
@@ -503,55 +503,55 @@
                 <li>
                     <div class="shi-destiblk">
                         <div class="shi-destiheading">
-                            <a href="https://www.shikhar.com/kerala-tours">Kerala</a>
+                            <a href="#">Kerala</a>
                         </div>
                         <div class="imgblk">
-                            <a href="https://www.shikhar.com/kerala-tours">
+                            <a href="#">
                                 <img src="https://www.shikhar.com/images/destinations/kerala-tours-intro.jpg" alt="Kerala" />
                             </a>
                         </div>
                         <p>Kerala adores exclusive topographical features that have made it one of the most popular tourist destinations in Asia. An...</p>
                         <div class="shi-stip">
-                            <div class="blk"><a href="https://www.shikhar.com/kerala-tours">View All Packages</a></div>
+                            <div class="blk"><a href="#">View All Packages</a></div>
                         </div>
                     </div>
                 </li>
                 <li>
                     <div class="shi-destiblk">
                         <div class="shi-destiheading">
-                            <a href="https://www.shikhar.com/meghalaya-tours">Meghalaya</a>
+                            <a href="#">Meghalaya</a>
                         </div>
                         <div class="imgblk">
-                            <a href="https://www.shikhar.com/meghalaya-tours">
+                            <a href="#">
                                 <img src="https://www.shikhar.com/images/destinations/meghalaya-tours-intro.jpg" alt="Meghalaya" />
                             </a>
                         </div>
                         <p>Here's good news for monsoon lovers, avail great discounts on Meghalaya tour packages that will take you deep in the heart of...</p>
                         <div class="shi-stip">
-                            <div class="blk"><a href="https://www.shikhar.com/meghalaya-tours">View All Packages</a></div>
+                            <div class="blk"><a href="#">View All Packages</a></div>
                         </div>
                     </div>
                 </li>
                 <li>
                     <div class="shi-destiblk">
                         <div class="shi-destiheading">
-                            <a href="https://www.shikhar.com/karnataka-tours">Karnataka</a>
+                            <a href="#">Karnataka</a>
                         </div>
                         <div class="imgblk">
-                            <a href="https://www.shikhar.com/karnataka-tours">
+                            <a href="#">
                                 <img src="https://www.shikhar.com/images/destinations/karnataka-tours-intro.jpg" alt="Karnataka" />
                             </a>
                         </div>
                         <p>This state adorns the southwestern coastlines of India. The famous IT hub of India, Bangalore, a city also well known for its...</p>
                         <div class="shi-stip">
-                            <div class="blk"><a href="https://www.shikhar.com/karnataka-tours">View All Packages</a></div>
+                            <div class="blk"><a href="#">View All Packages</a></div>
                         </div>
                     </div>
                 </li>
             </ul>
 
             <div class="viewallblk">
-                <a href="https://www.shikhar.com/destinations" class="shi-btn btncol">View All Destinations</a>
+                <a href="#" class="shi-btn btncol">View All Destinations</a>
             </div>
         </div>
     </div>
@@ -733,7 +733,7 @@
     <div class="shi-addressform sec-slide-effect">
         <div class="container">
             <div class="shi-headtxt colyellow">Quick Enquiry</div>
-            <form enctype="multipart/form-data" method="post" action="https://www.shikhar.com/quickdbnew.php" name="quickform" autocomplete="off" role="form" id="quickform">
+            <form enctype="multipart/form-data" method="post" action="#" name="quickform" autocomplete="off" role="form" id="quickform">
                 <input type="hidden" name="reffer_url" value="{{ url()->current() }}">
                 <input type="hidden" value="shikhar.com" name="sitename">
                 <input type="hidden" value="quick-query" name="refva">
@@ -843,7 +843,7 @@
             <li><a href="https://x.com/ShikharIndia/" target="_blank"><i class="fa fa-twitter fa-lg" aria-hidden="true"></i></a></li>
             <li><a href="https://www.youtube.com/channel/UCklsLnhac-yrpNt5Wm_f3WQ?view_as=subscriber" target="_blank"><i class="fa fa-youtube fa-lg" aria-hidden="true"></i></a></li>
             <li><a href="https://www.pinterest.com/shikhartravels/" target="_blank"><i class="fa fa-pinterest fa-lg" aria-hidden="true"></i></a></li>
-            <li><a href="https://www.shikhar.com/blog/" target="_blank"><i class="fa fa-rss fa-lg" aria-hidden="true"></i></a></li>
+            <li><a href="#"><i class="fa fa-rss fa-lg" aria-hidden="true"></i></a></li>
             <li><a href="https://www.instagram.com/shikhartravels/" target="_blank"><i class="fa fa-instagram fa-lg" aria-hidden="true"></i></a></li>
             <li><a href="https://api.whatsapp.com/send?phone=9821088817&text=I%20would%20like%20to%20know%20more%21" target="_blank"><i class="fa fa-whatsapp fa-lg" aria-hidden="true"></i></a></li>
             <li><a href="mailto:tours@shikhar.com"><i class="fa fa-envelope fa-lg" aria-hidden="true"></i></a></li>
@@ -856,8 +856,8 @@
             <div class="shi-main-hdg">International And National Membership</div>
             <p class="shi-txtpar">Recognised by Ministry of Tourism, Government of India as Inbound Tour Operator &amp; Adventure Tour Operator. Registered with Indian Mountaineering Foundation.</p>
             <ul id="flexiselCompan">
-                <li><a href="https://www.shikhar.com/brochure/ISO%20Certificate.pdf" target="_blank"><img src="https://www.shikhar.com/images/members/ISO.jpg" alt="ISO"></a></li>
-                <li><a href="https://www.shikhar.com/brochure/ISO%20211012014.pdf" target="_blank"><img src="https://www.shikhar.com/images/members/Iso%20Adventure.jpg" alt="ISO Adventure"></a></li>
+                <li><a href="#"><img src="https://www.shikhar.com/images/members/ISO.jpg" alt="ISO"></a></li>
+                <li><a href="#"><img src="https://www.shikhar.com/images/members/Iso%20Adventure.jpg" alt="ISO Adventure"></a></li>
                 <li><a rel="nofollow" href="https://www.toftigers.org/dmc/shikhar/" target="_blank"><img src="https://www.shikhar.com/images/members/toft.gif" alt="TOFTigers"></a></li>
                 <li><a href="https://www.iata.org/" target="_blank" rel="nofollow"><img src="https://www.shikhar.com/images/members/iata.jpg" alt="IATA"></a></li>
                 <li><a rel="nofollow" href="https://www.atoai.org/view-member/1804" target="_blank"><img src="https://www.shikhar.com/images/members/atoai1.jpg" alt="ATOAI"></a></li>

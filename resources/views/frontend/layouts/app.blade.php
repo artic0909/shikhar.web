@@ -9,7 +9,7 @@
 
     <link rel="canonical" href="{{ url()->current() }}">
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
-    <link rel="stylesheet" href="https://www.shikhar.com/css/font-awesome.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     <link rel="stylesheet" href="https://www.shikhar.com/css/fonts.css">
     <link rel="stylesheet" href="https://www.shikhar.com/css/swiper.min.css">
     <link rel="stylesheet" href="https://www.shikhar.com/css/style.css?id=27.12">
@@ -53,6 +53,108 @@
         ul.shi-quickform li label.error {
             display: none !important;
         }
+        .headeblk {
+            height: auto;
+            min-height: 112px;
+            padding: 6px 0;
+        }
+        .header-split {
+            display: flex;
+            align-items: center;
+            width: 100%;
+        }
+        .header-main-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-right: 16px;
+        }
+        .header-main-logo img {
+            height: 112px;
+            width: auto;
+            object-fit: contain;
+            display: block;
+        }
+        .header-right-col {
+            flex: 1 1 auto;
+            min-width: 0;
+        }
+        .shi-top-b {
+            padding-top: 2px;
+            padding-bottom: 6px;
+            margin-bottom: 4px;
+        }
+        .shi-top-b .row {
+            align-items: center;
+        }
+        .shi-top-b ul.spi-topleft {
+            display: flex;
+            align-items: center;
+            flex-wrap: nowrap;
+            white-space: nowrap;
+            gap: 12px;
+        }
+        .shi-top-b ul.spi-topleft li {
+            margin-right: 0;
+            font-size: 14px;
+        }
+        .shi-top-b #searchInput.form-control {
+            height: 34px;
+            padding: 4px 12px;
+            font-size: 13px;
+        }
+        .shi-top-b ul.spi-topright {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            flex-wrap: nowrap;
+            white-space: nowrap;
+            gap: 10px;
+        }
+        .shi-top-b ul.spi-topright li {
+            margin-right: 0;
+            font-size: 14px;
+        }
+        .goog-te-gadget-simple {
+            padding: 4px 6px !important;
+            font-size: 12px !important;
+        }
+        .menubar .navbar {
+            padding: 2px 0 0 0;
+        }
+        .menubar .navbar-expand-lg .navbar-collapse {
+            padding-top: 4px !important;
+        }
+        .menubar .navbar-brand {
+            padding: 0;
+            margin-right: 12px;
+            display: flex;
+            align-items: center;
+        }
+        .menubar .navbar-brand img {
+            height: 60px;
+            width: auto;
+            object-fit: contain;
+        }
+        @media (min-width: 992px) {
+            .menubar .navbar-dark .navbar-nav {
+                width: 100%;
+                justify-content: flex-end;
+            }
+            .menubar .navbar-dark .navbar-nav .nav-link {
+                white-space: nowrap;
+                font-size: 12.5px;
+                padding-left: 6px;
+                padding-right: 6px;
+            }
+        }
+        .shi-btmstrip img.footer-logo {
+            max-height: 150px;
+            width: auto;
+            object-fit: contain;
+            margin-bottom: 12px;
+        }
     </style>
 
     @stack('styles')
@@ -61,8 +163,15 @@
     <div class="headerbgnew">
         <div class="headeblk">
             <div class="container">
-                @include('frontend.includes.topbar')
-                @include('frontend.includes.header')
+                <div class="header-split">
+                    <a class="header-main-logo d-none d-lg-flex" href="{{ route('home') }}">
+                        <img src="{{ asset('logo.png') }}" alt="Shikhar logo" />
+                    </a>
+                    <div class="header-right-col">
+                        @include('frontend.includes.topbar')
+                        @include('frontend.includes.header')
+                    </div>
+                </div>
             </div>
         </div>
         @yield('hero')
