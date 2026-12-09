@@ -316,9 +316,10 @@
             box-shadow: 0 0 0 3px rgba(249, 219, 84, 0.35);
         }
         .shi-tourpackages {
-            background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.94) 0%, rgba(248, 250, 252, 0.92) 100%), url('https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1800&q=80') !important;
-            background-size: cover !important;
-            background-position: center center !important;
+            background: #f8fafc !important;
+            background-image: none !important;
+            border-top: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e2e8f0;
             height: auto !important;
             padding: 72px 0 !important;
         }
@@ -368,7 +369,7 @@
         }
         .shi-addressform {
             position: relative;
-            background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.88) 0%, rgba(248, 250, 252, 0.84) 100%), url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1800&q=80') !important;
+            background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.38) 0%, rgba(248, 250, 252, 0.32) 100%), url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1800&q=80') !important;
             background-size: cover !important;
             background-position: center center !important;
             height: auto !important;
@@ -550,6 +551,7 @@
         }
         .shi-toppacknew {
             background: #f8fafc !important;
+            background-image: none !important;
         }
         .shi-destinationpkg {
             background: #f9db54 !important;
@@ -558,7 +560,9 @@
             background: #ffffff !important;
         }
         .shi-toppack {
-            background: #ffffff !important;
+            background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.42) 0%, rgba(248, 250, 252, 0.36) 100%), url('https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?auto=format&fit=crop&w=1800&q=80') !important;
+            background-size: cover !important;
+            background-position: center center !important;
             height: auto !important;
             padding: 64px 0 !important;
         }
@@ -578,11 +582,12 @@
             color: #ffffff !important;
         }
         .shi-bestservices {
-            background: #ffffff !important;
-            background-image: none !important;
+            background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.42) 0%, rgba(248, 250, 252, 0.36) 100%), url('https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=1800&q=80') !important;
+            background-size: cover !important;
+            background-position: center center !important;
         }
         .tt-service-card {
-            background: #f8fafc;
+            background: rgba(255, 255, 255, 0.96);
             border: 1px solid #e2e8f0;
             border-radius: 12px;
             padding: 20px;
@@ -638,25 +643,51 @@
             padding: 60px 0;
         }
         .tt-simple-section.bg-white-sec {
-            background: #ffffff;
+            background-color: #ffffff;
+            background-size: cover;
+            background-position: center center;
+        }
+        #our-story.bg-white-sec {
+            background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.45) 0%, rgba(248, 250, 252, 0.38) 100%), url('https://images.unsplash.com/photo-1589308078059-be1415eab4c3?auto=format&fit=crop&w=1800&q=80');
+        }
+        #altitude-safety.bg-white-sec {
+            background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.45) 0%, rgba(248, 250, 252, 0.38) 100%), url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1800&q=80');
         }
         .tt-simple-section.bg-light-sec {
-            background: #f8fafc;
+            background-image: linear-gradient(135deg, rgba(248, 250, 252, 0.45) 0%, rgba(255, 255, 255, 0.38) 100%), url('https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1800&q=80');
+            background-size: cover;
+            background-position: center center;
             border-top: 1px solid #e2e8f0;
             border-bottom: 1px solid #e2e8f0;
+        }
+        .shi-white-bg {
+            background: #ffffff !important;
+            background-image: none !important;
+        }
+        .tt-simple-section .shi-headtxt,
+        .tt-simple-section .shi-subheadtxt,
+        .shi-toppacknew .shi-headtxt,
+        .shi-toppacknew .shi-subheadtxt,
+        .shi-toppack .shi-headtxt,
+        .shi-toppack .shi-subheadtxt,
+        .shi-bestservices .shi-headtxt,
+        .shi-bestservices .shi-subheadtxt,
+        .shi-white-bg .shi-main-hdg,
+        .shi-white-bg .shi-txtpar {
+            text-shadow: 0 1px 10px rgba(255, 255, 255, 0.95);
         }
         .tt-simple-section.bg-yellow-sec {
             background: #f9db54;
         }
         .tt-simple-card {
-            background: #ffffff;
+            background: rgba(255, 255, 255, 0.96);
             border: 1px solid #e2e8f0;
             border-radius: 12px;
             padding: 22px;
             height: 100%;
         }
         .bg-white-sec .tt-simple-card {
-            background: #f8fafc;
+            background: rgba(255, 255, 255, 0.96);
         }
         .tt-simple-card-head {
             display: flex;
