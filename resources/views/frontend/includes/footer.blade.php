@@ -46,12 +46,12 @@
                     <div class="col-12 col-sm-4">
                         <div class="shi-ftrhead">Travel Info</div>
                         <ul class="shi-ftrlist">
-                            <li><a href="#">&rsaquo; Tibet Travel Permit</a></li>
-                            <li><a href="#">&rsaquo; Altitude Safety</a></li>
-                            <li><a href="#">&rsaquo; Packing Checklist</a></li>
+                            <li><a href="{{ route('home') }}#tibet-permit-guide" data-guide-link="tibet-permit-guide">&rsaquo; Tibet Travel Permit</a></li>
+                            <li><a href="{{ route('home') }}#altitude-safety" data-guide-link="altitude-safety">&rsaquo; Altitude Safety</a></li>
+                            <li><a href="{{ route('home') }}#our-story" data-guide-link="our-story">&rsaquo; Our Story</a></li>
+                            <li><a href="{{ route('home') }}#why-travel-with-us" data-guide-link="why-travel-with-us">&rsaquo; Why Travel With Us</a></li>
                             <li><a href="#">&rsaquo; Terms &amp; Conditions</a></li>
                             <li><a href="#">&rsaquo; Privacy Policy</a></li>
-                            <li><a href="#">&rsaquo; Contact Desk</a></li>
                         </ul>
                     </div>
                 </div>
@@ -59,14 +59,14 @@
 
             <div class="col-12 col-lg-3">
                 <div class="tt-footer-newsletter">
-                    <span class="badge badge-warning mb-2" style="background: #eab308; color: #1e293b; font-weight: 700; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase;">Tibet Dispatch</span>
-                    <h5 class="font-weight-bold text-white mb-2" style="font-size: 17px;">Join Our Newsletter</h5>
-                    <p class="small mb-3" style="color: #cbd5e1;">Get 2026&ndash;2027 Kailash departure dates, permit updates &amp; seasonal offers.</p>
+                    <span class="badge mb-2" style="background: #f9db54; color: #1e293b; font-weight: 700; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase;">Tibet Dispatch</span>
+                    <h5 class="font-weight-bold mb-2" style="color: #1e293b; font-size: 17px;">Join Our Newsletter</h5>
+                    <p class="small mb-3" style="color: #475569;">Get 2026&ndash;2027 Kailash departure dates, permit updates &amp; seasonal offers.</p>
                     <form method="POST" action="#" onsubmit="return false;">
                         <div class="mb-2">
                             <input type="email" class="form-control" placeholder="Enter your email" name="CONTACT_EMAIL" required>
                         </div>
-                        <button type="submit" class="btn btn-warning btn-block font-weight-bold" style="background: #eab308; border-color: #eab308; color: #1e293b; border-radius: 8px;">
+                        <button type="submit" class="btn btn-block font-weight-bold" style="background: #f9db54; border-color: #eab308; color: #1e293b; border-radius: 8px;">
                             Subscribe Now <i class="fa fa-paper-plane ml-1"></i>
                         </button>
                     </form>
@@ -79,6 +79,6 @@
 <div class="shi-copyback">
     <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center">
         <div>&copy; {{ date('Y') }} Tibet Trekking Tour. All Rights Reserved.</div>
-        <div class="small mt-1 mt-sm-0" style="color: #fbbf24;">Lhasa &bull; Kathmandu &bull; Mount Kailash</div>
+        <div class="small mt-1 mt-sm-0 font-weight-bold" style="color: #1e293b;">Lhasa &bull; Kathmandu &bull; Mount Kailash</div>
     </div>
 </div>

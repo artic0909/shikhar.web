@@ -60,8 +60,8 @@
                 <form name="formnewsearch" method="post" action="#" onsubmit="return false;">
                     <div class="row align-items-center">
                         <div class="col-12 col-lg-2 mb-3 mb-lg-0">
-                            <div class="small text-uppercase font-weight-bold" style="color: #fbbf24; letter-spacing: 0.08em;">Plan Your Route</div>
-                            <div class="font-weight-bold text-white" style="font-size: 20px; line-height: 1.2;">Find a Tour</div>
+                            <div class="small text-uppercase font-weight-bold" style="color: #b45309; letter-spacing: 0.08em;">Plan Your Route</div>
+                            <div class="font-weight-bold" style="color: #1e293b; font-size: 20px; line-height: 1.2;">Find a Tour</div>
                         </div>
                         <div class="col-12 col-sm-6 col-lg-3 mb-2 mb-lg-0">
                             <select class="form-control" name="theme_id" id="theme_id">
@@ -120,6 +120,57 @@
         </div>
     </div>
 
+    {{-- 1B. Our Story (from Our-Story.docx) --}}
+    <div id="our-story" class="tt-simple-section bg-white-sec sec-slide-effect">
+        <div class="container">
+            <div class="shi-headtxt" style="color: #1e293b;"><span style="font-size: 80%;">Our Story</span></div>
+            <div class="shi-subheadtxt mb-4" style="color: #475569;"><span style="font-size: 70%;">A local Lhasa-based Tibet travel company &mdash; direct service and authentic journeys</span></div>
+
+            <p class="text-center mx-auto mb-4" style="max-width: 820px; color: #475569; font-size: 15px; line-height: 1.7;">
+                We are a locally owned and operated Tibet travel company rooted in Lhasa, founded and managed by native Tibetan guides with years of professional experience serving international travellers. Unlike large overseas resellers and online platforms that outsource trips to unknown local suppliers, we are the direct service provider for every journey we arrange.
+            </p>
+
+            <div class="row">
+                <div class="col-12 col-md-6 mb-3">
+                    <div class="tt-simple-card">
+                        <div class="tt-simple-card-head">
+                            <div class="tt-simple-icon"><i class="fa fa-certificate"></i></div>
+                            <h5>Certified Native Tibetan Team</h5>
+                        </div>
+                        <p class="mb-0">Our team holds official tour guiding certificates and has travelled across every corner of Tibet: Lhasa, Lhoka, Shigatse, Nyingchi and the remote highlands of Ngari. We have built close, respectful connections with local monasteries, village communities, hotel owners and trusted drivers.</p>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 mb-3">
+                    <div class="tt-simple-card">
+                        <div class="tt-simple-card-head">
+                            <div class="tt-simple-icon"><i class="fa fa-compass"></i></div>
+                            <h5>Authentic Cultural &amp; Spiritual Routes</h5>
+                        </div>
+                        <p class="mb-0">We craft immersive experiences: quiet visits to ancient monasteries such as Samye, Mindrolling and Shadrubling, sunrise views over Yamdrok Lake, slow drives along the legendary G318 highway, photography tours of alpine lakes and glaciers, cycling adventures and Mount Kailash pilgrimage circuits.</p>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 mb-3 mb-md-0">
+                    <div class="tt-simple-card">
+                        <div class="tt-simple-card-head">
+                            <div class="tt-simple-icon"><i class="fa fa-sliders"></i></div>
+                            <h5>Tailored to Your Pace &amp; Style</h5>
+                        </div>
+                        <p class="mb-0">Every itinerary we design is built around care for our guests, respect for local traditions and protection of the fragile highland environment. Whether you are a solo cultural traveller, a couple, a photography enthusiast or a small pilgrimage group, we tailor each trip to your pace and interests.</p>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6">
+                    <div class="tt-simple-card">
+                        <div class="tt-simple-card-head">
+                            <div class="tt-simple-icon"><i class="fa fa-handshake-o"></i></div>
+                            <h5>End-to-End Local Care</h5>
+                        </div>
+                        <p class="mb-0">From your first enquiry until we see you safely depart from Lhasa airport or railway station, our local team stays with you &mdash; handling all paperwork, permits, transport, accommodation, monastery arrangements and on-trip support far from commercial tourist traps.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     {{-- 2. Featured Tibet & Himalayan Journeys --}}
     <div class="shi-onpack sec-slide-effect">
         <div class="container">
@@ -167,6 +218,188 @@
                     </div>
                 </li>
             </ul>
+        </div>
+    </div>
+
+    {{-- 2B. Why Travel With Us (from Why-Travel-With-Us.docx) --}}
+    <div id="why-travel-with-us" class="tt-simple-section bg-light-sec sec-slide-effect">
+        <div class="container">
+            <div class="shi-headtxt" style="color: #1e293b;"><span style="font-size: 80%;">Why Travel With Us</span></div>
+            <div class="shi-subheadtxt mb-4" style="color: #475569;"><span style="font-size: 70%;">Licensed local guides, transparent pricing and full support throughout your trip</span></div>
+
+            <div class="row">
+                <div class="col-12 col-md-6 col-lg-4 mb-3">
+                    <div class="tt-simple-card">
+                        <div class="tt-simple-card-head">
+                            <div class="tt-simple-icon"><i class="fa fa-building-o"></i></div>
+                            <h5>Direct Local Operator, No Middleman</h5>
+                        </div>
+                        <p class="mb-0">Based in Lhasa with no third-party subcontractors and no hidden markup. Every driver, guide and service is arranged directly by our team with transparent pricing and zero compulsory shopping stops.</p>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4 mb-3">
+                    <div class="tt-simple-card">
+                        <div class="tt-simple-card-head">
+                            <div class="tt-simple-icon"><i class="fa fa-id-badge"></i></div>
+                            <h5>Licensed Native Tibetan Guides</h5>
+                        </div>
+                        <p class="mb-0">Fluent English-speaking guides with official licences. Beyond Potala Palace and Jokhang Temple, we share Tibetan royal history, Buddhist philosophy, and lesser-known sites like Mindrolling, Shadrubling, and Lhoka hermitages.</p>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4 mb-3">
+                    <div class="tt-simple-card">
+                        <div class="tt-simple-card-head">
+                            <div class="tt-simple-icon"><i class="fa fa-map-signs"></i></div>
+                            <h5>Flexible, Customised Itineraries</h5>
+                        </div>
+                        <p class="mb-0">Lhasa tours, Lhoka pilgrimages, Yamdrok Lake, Everest Base Camp, Nyingchi forests, G318 overland, Mount Kailash circuits, photography, cycling, honeymoon soft adventures, and festivals adapted to your pace.</p>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4 mb-3 mb-lg-0">
+                    <div class="tt-simple-card">
+                        <div class="tt-simple-card-head">
+                            <div class="tt-simple-icon"><i class="fa fa-file-text-o"></i></div>
+                            <h5>Professional Permit Support</h5>
+                        </div>
+                        <p class="mb-0">Full handling of the Tibet Travel Permit and additional border permits required for Everest Base Camp and Ngari. We guide you clearly on every document and follow up closely until approval.</p>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4 mb-3 mb-md-0">
+                    <div class="tt-simple-card">
+                        <div class="tt-simple-card-head">
+                            <div class="tt-simple-icon"><i class="fa fa-heartbeat"></i></div>
+                            <h5>Safety &amp; Altitude Care</h5>
+                        </div>
+                        <p class="mb-0">Gradual altitude gain itineraries, well-stocked first-aid kits in every vehicle, daily guest monitoring, and experienced mountain drivers operating strictly maintained vehicles.</p>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="tt-simple-card">
+                        <div class="tt-simple-card-head">
+                            <div class="tt-simple-icon"><i class="fa fa-life-ring"></i></div>
+                            <h5>24-Hour Support &amp; Responsible Travel</h5>
+                        </div>
+                        <p class="mb-0">Reach our Lhasa team day or night for route adjustments, hotel changes, or medical help. Your travel spending directly supports local Tibetan families while protecting the plateau environment.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {{-- 2C. Tibet Travel Permit Guide (from Tibet-Permit-Guide.docx) --}}
+    <div id="tibet-permit-guide" class="tt-simple-section bg-yellow-sec sec-slide-effect">
+        <div class="container">
+            <div class="shi-headtxt" style="color: #1e293b;"><span style="font-size: 80%;">Tibet Travel Permit Guide</span></div>
+            <div class="shi-subheadtxt mb-4" style="color: #334155;"><span style="font-size: 70%;">Everything international travellers need to know before entering Tibet</span></div>
+
+            <div class="row">
+                <div class="col-12 col-md-6 mb-3">
+                    <div class="tt-simple-card">
+                        <div class="tt-simple-card-head">
+                            <div class="tt-simple-icon"><i class="fa fa-globe"></i></div>
+                            <h5>Who Needs a Tibet Travel Permit?</h5>
+                        </div>
+                        <p class="mb-0">All travellers holding non-Chinese passports must apply before arrival &mdash; whether flying into Lhasa, taking the train, or entering overland. Independent travel is not permitted; you must arrange your permit and tour through a registered local Tibet travel agency. You will show the original permit with your passport at check-in and roadside checkpoints.</p>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 mb-3">
+                    <div class="tt-simple-card">
+                        <div class="tt-simple-card-head">
+                            <div class="tt-simple-icon"><i class="fa fa-folder-open-o"></i></div>
+                            <h5>Documents We Need From You</h5>
+                        </div>
+                        <ul class="pl-3 mb-0">
+                            <li>Clear, full-page colour photo or scan of your passport information page (valid 6+ months after departure).</li>
+                            <li>Your occupation information.</li>
+                            <li>Your confirmed travel dates and full planned itinerary matching the places you will visit.</li>
+                            <li>Extra supporting paperwork if required for certain nationalities or visa types.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 mb-3 mb-md-0">
+                    <div class="tt-simple-card">
+                        <div class="tt-simple-card-head">
+                            <div class="tt-simple-icon"><i class="fa fa-clock-o"></i></div>
+                            <h5>Timeline (15&ndash;20 Days) &amp; Border Permits</h5>
+                        </div>
+                        <p class="mb-2">Send all documents <strong>15 to 20 working days</strong> before arrival in Lhasa. Once approved, we hand the original permit to you on arrival or send it to your arrival point.</p>
+                        <p class="mb-0">The basic permit covers Lhasa, central Lhoka, and Shigatse city. For Everest Base Camp, Mount Kailash, Lake Manasarovar, and most of Ngari, we also process your <strong>Alien&rsquo;s Travel Permit</strong> together in one step.</p>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6">
+                    <div class="tt-simple-card">
+                        <div class="tt-simple-card-head">
+                            <div class="tt-simple-icon"><i class="fa fa-check-square-o"></i></div>
+                            <h5>Important Rules to Remember</h5>
+                        </div>
+                        <ul class="pl-3 mb-0">
+                            <li>Carry the <strong>original paper permit</strong> at all times (digital copies are not accepted at checkpoints).</li>
+                            <li>Visit only the locations listed on your approved itinerary; route changes may require re-applying.</li>
+                            <li>Valid strictly for the travel dates stated on the document; cannot be sold, lent, or altered.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {{-- 2D. Altitude & Safety Guide (from Altitude-and-Safety.docx) --}}
+    <div id="altitude-safety" class="tt-simple-section bg-white-sec sec-slide-effect">
+        <div class="container">
+            <div class="shi-headtxt" style="color: #1e293b;"><span style="font-size: 80%;">Altitude &amp; Safety Guide</span></div>
+            <div class="shi-subheadtxt mb-4" style="color: #475569;"><span style="font-size: 70%;">How to prepare for high elevation and travel safely on the Tibetan plateau</span></div>
+
+            <div class="row mb-3">
+                <div class="col-6 col-md-4 col-lg-2 mb-2"><div class="tt-elevation-pill"><strong>Tsedang</strong><br>~3,500m</div></div>
+                <div class="col-6 col-md-4 col-lg-2 mb-2"><div class="tt-elevation-pill"><strong>Lhasa</strong><br>~3,650m</div></div>
+                <div class="col-6 col-md-4 col-lg-2 mb-2"><div class="tt-elevation-pill"><strong>Shigatse</strong><br>~3,800m</div></div>
+                <div class="col-6 col-md-4 col-lg-2 mb-2"><div class="tt-elevation-pill"><strong>Yamdrok Lake</strong><br>4,400&ndash;4,700m</div></div>
+                <div class="col-6 col-md-4 col-lg-2 mb-2"><div class="tt-elevation-pill"><strong>Everest Base Camp</strong><br>~5,200m</div></div>
+                <div class="col-6 col-md-4 col-lg-2 mb-2"><div class="tt-elevation-pill"><strong>Ngari &amp; Kailash</strong><br>4,500m+ (passes &gt;5,000m)</div></div>
+            </div>
+
+            <div class="row">
+                <div class="col-12 col-md-6 mb-3">
+                    <div class="tt-simple-card">
+                        <div class="tt-simple-card-head">
+                            <div class="tt-simple-icon"><i class="fa fa-tint"></i></div>
+                            <h5>Recommended Acclimatisation Rules</h5>
+                        </div>
+                        <ul class="pl-3 mb-0">
+                            <li>Take it extremely slow on days 1&ndash;2 in Lhasa (no running, rushing stairs, or heavy exercise).</li>
+                            <li>Drink plenty of clean water daily, eat light regular meals, and avoid alcohol for the first 2&ndash;3 days.</li>
+                            <li>Do not smoke at high altitude; carry warm layers, lip balm, and sunscreen for strong plateau UV.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 mb-3">
+                    <div class="tt-simple-card">
+                        <div class="tt-simple-card-head">
+                            <div class="tt-simple-icon"><i class="fa fa-medkit"></i></div>
+                            <h5>What We Do to Keep You Safe</h5>
+                        </div>
+                        <p class="mb-0">We design every itinerary with gradual altitude gain. Our guides monitor guests daily, and every tour vehicle carries a <strong>first-aid kit, pulse oximeter, and emergency oxygen</strong>, along with hospital contacts across all travel zones. Experienced plateau drivers slow down in rain, snow, fog, or ice and avoid risky night driving.</p>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 mb-3 mb-md-0">
+                    <div class="tt-simple-card">
+                        <div class="tt-simple-card-head">
+                            <div class="tt-simple-icon"><i class="fa fa-ambulance"></i></div>
+                            <h5>When You Need Urgent Medical Help</h5>
+                        </div>
+                        <p class="mb-0">Tell your guide immediately if you experience a severe unrelenting headache, repeated vomiting, difficulty breathing while resting, chest tightness, confusion, or a persistent cough. Our team will arrange immediate transport to lower elevation and medical support.</p>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6">
+                    <div class="tt-simple-card">
+                        <div class="tt-simple-card-head">
+                            <div class="tt-simple-icon"><i class="fa fa-user-md"></i></div>
+                            <h5>Who Should Take Extra Care</h5>
+                        </div>
+                        <p class="mb-0">Travellers with serious heart disease, chronic lung disease, uncontrolled high blood pressure, severe anaemia, recent major surgery, or pregnant guests should consult a doctor for a medical check before booking a high-altitude Tibet tour.</p>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -380,52 +613,52 @@
                     <div class="tt-why-photo-wrap">
                         <img src="https://images.unsplash.com/photo-1526772662000-3f88f10405ff?auto=format&fit=crop&w=1000&q=80" alt="Tibet Trekking Tour Expedition" />
                         <div class="tt-why-badge">
-                            <div class="font-weight-bold" style="color: #fbbf24; font-size: 14px;">100% Official Tibet Permits</div>
-                            <div class="small text-white-50">Direct Lhasa &amp; Kathmandu Ground Operations</div>
+                            <div class="font-weight-bold" style="color: #b45309; font-size: 14px;">100% Official Tibet Permits</div>
+                            <div class="small" style="color: #475569;">Direct Lhasa &amp; Kathmandu Ground Operations</div>
                         </div>
                     </div>
                 </div>
                 <div class="col-12 col-lg-6 pl-lg-5">
-                    <div class="shi-tourheadtxt mb-2" style="color: #fbbf24; font-size: 30px; line-height: 1.25;">Why Travelers Choose Tibet Trekking Tour</div>
-                    <div class="shi-subtourheadtxt mb-4" style="color: #cbd5e1; font-size: 15px;">Acclimatization-first itineraries, native Tibetan scholars, and reliable high-altitude logistics across the plateau.</div>
+                    <div class="shi-tourheadtxt mb-2" style="color: #1e293b; font-size: 30px; line-height: 1.25;">Why Travelers Choose Tibet Trekking Tour</div>
+                    <div class="shi-subtourheadtxt mb-4" style="color: #475569; font-size: 15px;">Acclimatization-first itineraries, native Tibetan scholars, and reliable high-altitude logistics across the plateau.</div>
 
                     <div class="tt-why-item">
                         <div class="tt-why-icon"><i class="fa fa-id-card-o"></i></div>
                         <div>
-                            <strong class="text-white d-block">Direct Permit &amp; Visa Handling</strong>
-                            <span class="small" style="color: #cbd5e1;">Tibet Entry Permits, Alien&rsquo;s Permits, and border clearances processed in-house without delays.</span>
+                            <strong class="d-block" style="color: #1e293b;">Direct Permit &amp; Visa Handling</strong>
+                            <span class="small" style="color: #475569;">Tibet Entry Permits, Alien&rsquo;s Permits, and border clearances processed in-house without delays.</span>
                         </div>
                     </div>
 
                     <div class="tt-why-item">
                         <div class="tt-why-icon"><i class="fa fa-heartbeat"></i></div>
                         <div>
-                            <strong class="text-white d-block">Altitude-Smart Safety Protocol</strong>
-                            <span class="small" style="color: #cbd5e1;">Medical oxygen cylinders, pulse oximeters, and gradual elevation pacing on every trek.</span>
+                            <strong class="d-block" style="color: #1e293b;">Altitude-Smart Safety Protocol</strong>
+                            <span class="small" style="color: #475569;">Medical oxygen cylinders, pulse oximeters, and gradual elevation pacing on every trek.</span>
                         </div>
                     </div>
 
                     <div class="tt-why-item">
                         <div class="tt-why-icon"><i class="fa fa-users"></i></div>
                         <div>
-                            <strong class="text-white d-block">Native Tibetan Guides &amp; Crews</strong>
-                            <span class="small" style="color: #cbd5e1;">Fluent English-speaking local historians and mountain-certified 4x4 drivers.</span>
+                            <strong class="d-block" style="color: #1e293b;">Native Tibetan Guides &amp; Crews</strong>
+                            <span class="small" style="color: #475569;">Fluent English-speaking local historians and mountain-certified 4x4 drivers.</span>
                         </div>
                     </div>
 
                     <div class="tt-why-item">
                         <div class="tt-why-icon"><i class="fa fa-car"></i></div>
                         <div>
-                            <strong class="text-white d-block">Modern Overland 4WD Fleet</strong>
-                            <span class="small" style="color: #cbd5e1;">Licensed Land Cruisers and tourist coaches maintained for high Himalayan passes.</span>
+                            <strong class="d-block" style="color: #1e293b;">Modern Overland 4WD Fleet</strong>
+                            <span class="small" style="color: #475569;">Licensed Land Cruisers and tourist coaches maintained for high Himalayan passes.</span>
                         </div>
                     </div>
 
                     <div class="tt-why-item">
                         <div class="tt-why-icon"><i class="fa fa-shield"></i></div>
                         <div>
-                            <strong class="text-white d-block">Transparent, All-Inclusive Pricing</strong>
-                            <span class="small" style="color: #cbd5e1;">Clear inclusions with boutique Lhasa stays and zero hidden surcharges.</span>
+                            <strong class="d-block" style="color: #1e293b;">Transparent, All-Inclusive Pricing</strong>
+                            <span class="small" style="color: #475569;">Clear inclusions with boutique Lhasa stays and zero hidden surcharges.</span>
                         </div>
                     </div>
 
@@ -491,62 +724,65 @@
         </div>
     </div>
 
-    {{-- 8. Core Travel & Permit Services --}}
+    {{-- 8. Core Travel & Permit Services (Aligned with Provided Documents) --}}
     <div class="shi-bestservices sec-slide-effect">
         <div class="container sec-slide-effect">
-            <div class="shi-headtxt colyellow">Our Core Travel &amp; Permit Services</div>
-            <div class="shi-subheadtxt colwhite">Seamless Ground Operations Across Tibet &amp; Nepal</div>
+            <div class="shi-headtxt">Our Core Travel &amp; Permit Services</div>
+            <div class="shi-subheadtxt mb-4">Direct Lhasa Operations, Official Permits &amp; High-Altitude Care</div>
             <div class="row">
-                <div class="col-sm-12 col-md-6 col-lg-6">
-                    <ul class="shi-servicelist">
-                        <li>
-                            <div class="shi-imgiconblk"><i class="fa fa-file-text-o fa-4x" aria-hidden="true"></i></div>
-                            <div class="shi-txtrightblk">
-                                <div class="htxt">Official Tibet Travel Permits</div>
-                                <p>End-to-end processing of Tibet Entry Permits, Alien&rsquo;s Travel Permits, and Military Permits for restricted Ngari and Everest zones.</p>
-                            </div>
-                        </li>
-                        <li>
-                            <div class="shi-imgiconblk"><i class="fa fa-car fa-4x" aria-hidden="true"></i></div>
-                            <div class="shi-txtrightblk">
-                                <div class="htxt">Private 4x4 Overland Fleet</div>
-                                <p>Comfortable, high-altitude-ready Land Cruisers and tourist vans with licensed Tibetan drivers for smooth mountain crossings.</p>
-                            </div>
-                        </li>
-                        <li>
-                            <div class="shi-imgiconblk"><i class="fa fa-users fa-4x" aria-hidden="true"></i></div>
-                            <div class="shi-txtrightblk">
-                                <div class="htxt">Custom Group &amp; B2B Departures</div>
-                                <p>Tailored private tours and white-label ground handling for international travel agencies, spiritual groups, and clubs.</p>
-                            </div>
-                        </li>
-                    </ul>
+                <div class="col-12 col-md-6 mb-3">
+                    <div class="tt-service-card">
+                        <div class="tt-service-icon"><i class="fa fa-building-o" aria-hidden="true"></i></div>
+                        <div>
+                            <h5>Direct Local Lhasa Operator</h5>
+                            <p>Locally owned and operated in Lhasa with no third-party middlemen, clear communication, and transparent pricing with zero hidden fees.</p>
+                        </div>
+                    </div>
                 </div>
-
-                <div class="col-sm-12 col-md-6 col-lg-6">
-                    <ul class="shi-servicelist">
-                        <li>
-                            <div class="shi-imgiconblk"><i class="fa fa-train fa-4x" aria-hidden="true"></i></div>
-                            <div class="shi-txtrightblk">
-                                <div class="htxt">Qinghai-Tibet Sky Train</div>
-                                <p>Confirmed soft-sleeper rail tickets from Xining, Chengdu, or Beijing into Lhasa along the world&rsquo;s highest railway.</p>
-                            </div>
-                        </li>
-                        <li>
-                            <div class="shi-imgiconblk"><i class="fa fa-medkit fa-4x" aria-hidden="true"></i></div>
-                            <div class="shi-txtrightblk">
-                                <div class="htxt">High-Altitude Camp Support</div>
-                                <p>Four-season tents, yak porters, hot meals, and supplemental oxygen for Kailash Kora and remote Himalayan treks.</p>
-                            </div>
-                        </li>
-                        <li>
-                            <div class="shi-imgiconblk"><i class="fa fa-bed fa-4x" aria-hidden="true"></i></div>
-                            <div class="shi-txtrightblk">
-                                <div class="htxt">Handpicked Tibetan Stays</div>
-                                <p>Oxygen-equipped boutique heritage hotels in Lhasa and clean, vetted guesthouses along the Everest and Kailash routes.</p>
-                            </div>
-                        </li>
-                    </ul>
+                <div class="col-12 col-md-6 mb-3">
+                    <div class="tt-service-card">
+                        <div class="tt-service-icon"><i class="fa fa-id-badge" aria-hidden="true"></i></div>
+                        <div>
+                            <h5>Licensed Native Tibetan Guides</h5>
+                            <p>Fluent English-speaking local professionals with official guiding licences and deep knowledge of monasteries, rituals, and hidden valley trails.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 mb-3">
+                    <div class="tt-service-card">
+                        <div class="tt-service-icon"><i class="fa fa-file-text-o" aria-hidden="true"></i></div>
+                        <div>
+                            <h5>Tibet &amp; Border Permit Processing</h5>
+                            <p>Complete handling of Tibet Travel Permits and Alien&rsquo;s Travel Permits for Everest Base Camp, Mount Kailash, and Ngari (15&ndash;20 working days).</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 mb-3">
+                    <div class="tt-service-card">
+                        <div class="tt-service-icon"><i class="fa fa-medkit" aria-hidden="true"></i></div>
+                        <div>
+                            <h5>Altitude &amp; Oxygen Safety Protocol</h5>
+                            <p>Gradual acclimatisation itineraries, daily guide monitoring, first-aid kits, pulse oximeters, and emergency oxygen carried in every vehicle.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 mb-3 mb-md-0">
+                    <div class="tt-service-card">
+                        <div class="tt-service-icon"><i class="fa fa-car" aria-hidden="true"></i></div>
+                        <div>
+                            <h5>Experienced Highland Drivers &amp; Fleet</h5>
+                            <p>Careful mountain drivers operating strictly maintained vehicles across Lhasa, Shigatse, Nyingchi, G318, Everest, and Ngari routes.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6">
+                    <div class="tt-service-card">
+                        <div class="tt-service-icon"><i class="fa fa-phone" aria-hidden="true"></i></div>
+                        <div>
+                            <h5>24-Hour Local Emergency Support</h5>
+                            <p>Round-the-clock assistance from our Lhasa team for route adjustments, hotel support, or urgent medical descent at any time.</p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -631,7 +867,7 @@
         <div class="container">
             <div class="tt-enquiry-wrap">
                 <div class="text-center mb-4">
-                    <span class="badge badge-warning px-3 py-1 mb-2" style="background: #fef08a; color: #1e293b; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;">Plan Your Expedition</span>
+                    <span class="badge px-3 py-1 mb-2" style="background: #f9db54; color: #1e293b; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;">Plan Your Expedition</span>
                     <h2 class="font-weight-bold mb-1" style="color: #1e293b; font-size: 28px;">Quick Enquiry</h2>
                     <p class="text-muted mb-0" style="font-size: 14.5px;">Tell us your preferred Tibet route and travel dates. Our specialists reply within 12 hours.</p>
                 </div>
@@ -770,18 +1006,12 @@
 
         var mySwiperPopup = new Swiper('.popupsliderblk .swiper-container', {
             slidesPerView: 1,
-            spaceBetween: 10,
+            spaceBetween: 18,
             loop: true,
             autoplay: {
-                delay: 2500,
-                speed: 1200,
-                disableOnInteraction: false,
-                watchSlidesProgress: true,
-                watchVisibility: true
-            },
-            pagination: {
-                el: '.popupsliderblk .swiper-pagination',
-                clickable: true
+                delay: 3000,
+                speed: 1000,
+                disableOnInteraction: false
             },
             navigation: {
                 nextEl: '.popupsliderblk .swiper-button-next',
@@ -792,17 +1022,17 @@
                 onlyInViewport: false
             },
             breakpoints: {
-                640: {
-                    slidesPerView: 1,
-                    spaceBetween: 15
+                576: {
+                    slidesPerView: 2,
+                    spaceBetween: 16
                 },
                 768: {
                     slidesPerView: 3,
-                    spaceBetween: 40
+                    spaceBetween: 20
                 },
                 1024: {
-                    slidesPerView: 5,
-                    spaceBetween: 10
+                    slidesPerView: 4,
+                    spaceBetween: 20
                 }
             }
         });
@@ -836,5 +1066,17 @@
                 $(multipleItemCarousel).addClass("slide");
             }
         }
+
+        document.querySelectorAll('[data-guide-link]').forEach(function(link) {
+            link.addEventListener('click', function(e) {
+                var targetId = this.getAttribute('data-guide-link');
+                var targetEl = document.getElementById(targetId);
+                if (targetEl) {
+                    e.preventDefault();
+                    targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    history.replaceState(null, '', '#' + targetId);
+                }
+            });
+        });
     </script>
 @endpush

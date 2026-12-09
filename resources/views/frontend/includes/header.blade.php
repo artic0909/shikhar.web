@@ -14,10 +14,10 @@
                             About Us
                         </a>
                         <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownAbout">
-                            <a class="dropdown-item" href="#"><span>Our Story</span></a>
-                            <a class="dropdown-item" href="#"><span>Why Travel With Us</span></a>
-                            <a class="dropdown-item" href="#"><span>Tibet Permit Guide</span></a>
-                            <a class="dropdown-item" href="#"><span>Altitude &amp; Safety</span></a>
+                            <a class="dropdown-item" href="{{ route('home') }}#our-story" data-guide-link="our-story"><span>Our Story</span></a>
+                            <a class="dropdown-item" href="{{ route('home') }}#why-travel-with-us" data-guide-link="why-travel-with-us"><span>Why Travel With Us</span></a>
+                            <a class="dropdown-item" href="{{ route('home') }}#tibet-permit-guide" data-guide-link="tibet-permit-guide"><span>Tibet Permit Guide</span></a>
+                            <a class="dropdown-item" href="{{ route('home') }}#altitude-safety" data-guide-link="altitude-safety"><span>Altitude &amp; Safety</span></a>
                         </div>
                     </li>
                     <li class="nav-item">
