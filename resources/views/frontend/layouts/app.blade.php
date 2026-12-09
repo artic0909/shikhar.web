@@ -162,12 +162,17 @@
             color: #1e293b;
         }
         .headeblk {
-            background: #ffffff !important;
-            border-bottom: 3px solid #f9db54;
+            background: #f9db54 !important;
+            border-bottom: 1px solid rgba(30, 41, 59, 0.14);
             box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
         }
         .shi-top-b {
-            border-bottom: 1px solid #e2e8f0 !important;
+            border-bottom: 1px solid rgba(30, 41, 59, 0.18) !important;
+        }
+        .shi-top-b #searchInput.form-control {
+            background: #ffffff;
+            border: 1px solid rgba(30, 41, 59, 0.18);
+            border-radius: 6px;
         }
         ul.spi-topleft li a,
         ul.spi-topright li a,
@@ -966,6 +971,20 @@
             border-radius: 6px;
             transition: all 0.25s ease;
         }
+        @media (max-width: 1199.98px) and (min-width: 992px) {
+            .header-main-logo img {
+                height: 92px;
+            }
+            .shi-top-b ul.spi-topleft li,
+            .shi-top-b ul.spi-topright li {
+                font-size: 13px;
+            }
+            .menubar .navbar-dark .navbar-nav .nav-link {
+                font-size: 11.5px;
+                padding-left: 5px;
+                padding-right: 5px;
+            }
+        }
         @media (max-width: 991.98px) {
             .headerbgnew {
                 height: auto !important;
@@ -973,6 +992,23 @@
             .headeblk {
                 position: relative !important;
                 height: auto !important;
+                padding: 8px 0;
+            }
+            .menubar .navbar-collapse {
+                background: #ffffff;
+                border: 1px solid rgba(30, 41, 59, 0.12);
+                border-radius: 10px;
+                padding: 10px 14px;
+                margin-top: 10px;
+            }
+            .menubar .navbar-dark .navbar-nav .nav-link {
+                padding: 8px 4px;
+                border-bottom: 1px solid #f1f5f9;
+            }
+            .menubar .navbar-dark .navbar-nav .dropdown-menu {
+                border: none;
+                background: #f8fafc;
+                padding-left: 10px;
             }
             .newslide,
             .newslide .swiper-container,
@@ -980,7 +1016,8 @@
                 height: 440px !important;
             }
             .offerslidernew {
-                width: 100% !important;
+                width: 92% !important;
+                max-width: 92% !important;
                 padding: 20px 18px !important;
             }
             .offerslidernew .head1 {
@@ -1007,6 +1044,9 @@
                 flex-wrap: wrap;
                 gap: 8px;
             }
+            .shi-top-b .topmody {
+                margin: 6px 0;
+            }
             .shi-searchbg {
                 height: auto !important;
                 padding: 20px 0 26px !important;
@@ -1017,6 +1057,9 @@
             .shi-padleft {
                 padding-left: 15px !important;
             }
+            .tt-simple-section {
+                padding: 48px 0;
+            }
         }
         @media (max-width: 575.98px) {
             .newslide,
@@ -1024,12 +1067,16 @@
             .newslide .swiper-slide {
                 height: 360px !important;
             }
+            .offerslidernew {
+                padding: 14px 12px !important;
+            }
             .tt-enquiry-wrap {
                 padding: 24px 16px !important;
             }
             .tt-why-photo-wrap img {
                 height: 240px !important;
             }
+            .tt-simple-section,
             .shi-toppack,
             .shi-toppackother,
             .shi-onpack,
@@ -1040,7 +1087,30 @@
             .shi-customersreview,
             .shi-addressform,
             .shi-addresscolor {
-                padding: 44px 0 !important;
+                padding: 40px 0 !important;
+            }
+            .tt-simple-card,
+            .tt-service-card {
+                padding: 16px;
+            }
+            .tt-service-icon {
+                width: 42px;
+                height: 42px;
+                font-size: 18px;
+            }
+            .tt-contact-card a,
+            .tt-contact-card p {
+                word-break: break-word;
+            }
+            .popupsliderblk .swiper-button-next,
+            .popupsliderblk .swiper-button-prev,
+            .shi-customersreview .carousel-control-prev,
+            .shi-customersreview .carousel-control-next {
+                width: 34px !important;
+                height: 34px !important;
+            }
+            .shi-btmstrip {
+                padding: 40px 0 32px !important;
             }
         }
     </style>
