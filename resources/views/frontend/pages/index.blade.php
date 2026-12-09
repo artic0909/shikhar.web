@@ -971,6 +971,28 @@
         <div class="container">
             <div class="shi-main-hdg">Licensed Tibet &amp; Himalayan Operations</div>
             <p class="shi-txtpar">Authorized for Tibet Travel Permit processing, Mount Kailash overland expeditions, and high-altitude trekking logistics across the Tibetan plateau.</p>
+
+            @php
+                $partnerImages = \Illuminate\Support\Facades\File::exists(public_path('partner'))
+                    ? collect(\Illuminate\Support\Facades\File::files(public_path('partner')))
+                        ->filter(fn ($file) => in_array(strtolower($file->getExtension()), ['jpg', 'jpeg', 'png', 'gif', 'webp', 'svg']))
+                        ->sortBy(fn ($file) => $file->getFilename())
+                        ->values()
+                    : collect();
+            @endphp
+
+            @if($partnerImages->isNotEmpty())
+                <div class="tt-partner-swiper swiper-container">
+                    <div class="swiper-wrapper align-items-center">
+                        @foreach($partnerImages as $partner)
+                            <div class="swiper-slide">
+                                <img src="{{ asset('partner/' . $partner->getFilename()) }}" alt="{{ pathinfo($partner->getFilename(), PATHINFO_FILENAME) }}" loading="lazy" />
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+            @endif
+
             <div class="clr"></div>
         </div>
     </div>
@@ -1066,6 +1088,31 @@
                 $(multipleItemCarousel).addClass("slide");
             }
         }
+
+        var partnerSwiper = new Swiper('.tt-partner-swiper', {
+            slidesPerView: 2,
+            spaceBetween: 20,
+            loop: true,
+            speed: 900,
+            autoplay: {
+                delay: 1800,
+                disableOnInteraction: false
+            },
+            breakpoints: {
+                576: {
+                    slidesPerView: 3,
+                    spaceBetween: 24
+                },
+                768: {
+                    slidesPerView: 4,
+                    spaceBetween: 28
+                },
+                1024: {
+                    slidesPerView: 6,
+                    spaceBetween: 32
+                }
+            }
+        });
 
         document.querySelectorAll('[data-guide-link]').forEach(function(link) {
             link.addEventListener('click', function(e) {

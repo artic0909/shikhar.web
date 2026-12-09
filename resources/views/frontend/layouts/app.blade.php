@@ -663,6 +663,28 @@
         .shi-white-bg {
             background: #ffffff !important;
             background-image: none !important;
+            height: auto !important;
+            padding: 52px 0 48px !important;
+        }
+        .tt-partner-swiper {
+            width: 100%;
+            overflow: hidden;
+            margin-top: 28px;
+        }
+        .tt-partner-swiper .swiper-slide {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 86px;
+            padding: 8px 12px;
+        }
+        .tt-partner-swiper .swiper-slide img {
+            max-height: 68px;
+            max-width: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            display: block;
         }
         .tt-simple-section .shi-headtxt,
         .tt-simple-section .shi-subheadtxt,
