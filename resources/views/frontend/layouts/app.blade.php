@@ -338,10 +338,53 @@
             color: #1e293b !important;
             font-weight: 700;
         }
+        .headerbgnew.headerbgnew-inner {
+            height: auto !important;
+            min-height: 0 !important;
+            background: none !important;
+            background-image: none !important;
+        }
+        .headerbgnew.headerbgnew-inner .headeblk {
+            position: relative !important;
+        }
         .shi-white-bg {
             background: #ffffff !important;
             height: auto !important;
             padding: 52px 0 48px !important;
+        }
+        /* Inner Page (About / Guides) #FAD216 Accents */
+        .staicblk {
+            padding: 36px 0 48px;
+        }
+        .staicblk .frmblkleft h1 {
+            color: #1e293b;
+            border-bottom: 3px solid #FAD216;
+            padding-bottom: 8px;
+            margin-bottom: 18px;
+        }
+        .staicblk .frmblkleft p {
+            line-height: 1.7;
+            color: #334155;
+            margin-bottom: 14px;
+        }
+        .staicblk .frmblkleft ul {
+            padding-left: 20px;
+            margin-bottom: 18px;
+            list-style: disc;
+        }
+        .staicblk .frmblkleft ul li {
+            color: #334155;
+            line-height: 1.65;
+            margin-bottom: 6px;
+        }
+        .shileft-head {
+            background: #FAD216 !important;
+            color: #1e293b !important;
+            font-weight: 700;
+        }
+        ul.shi-destilist li i {
+            color: #d97706;
+            margin-right: 6px;
         }
         .tourinner img,
         .shi-destiblk .imgblk img,
@@ -422,7 +465,7 @@
     @stack('styles')
 </head>
 <body>
-    <div class="headerbgnew">
+    <div class="headerbgnew @unless(View::hasSection('hero')) headerbgnew-inner @endunless">
         <div class="headeblk">
             <div class="container">
                 <div class="header-split">

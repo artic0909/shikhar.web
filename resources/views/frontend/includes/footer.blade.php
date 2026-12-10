@@ -48,10 +48,10 @@
                     <div class="col-12 col-sm-4">
                         <div class="shi-ftrhead">Travel Info</div>
                         <ul class="shi-ftrlist">
-                            <li><a href="{{ route('home') }}#tibet-permit-guide" data-guide-link="tibet-permit-guide">&rsaquo; Tibet Travel Permit</a></li>
-                            <li><a href="{{ route('home') }}#altitude-safety" data-guide-link="altitude-safety">&rsaquo; Altitude Safety</a></li>
-                            <li><a href="{{ route('home') }}#our-story" data-guide-link="our-story">&rsaquo; Our Story</a></li>
-                            <li><a href="{{ route('home') }}#why-travel-with-us" data-guide-link="why-travel-with-us">&rsaquo; Why Travel With Us</a></li>
+                            <li><a href="{{ route('about.tibet-permit-guide') }}">&rsaquo; Tibet Travel Permit</a></li>
+                            <li><a href="{{ route('about.altitude-safety') }}">&rsaquo; Altitude Safety</a></li>
+                            <li><a href="{{ route('about.our-story') }}">&rsaquo; Our Story</a></li>
+                            <li><a href="{{ route('about.why-travel-with-us') }}">&rsaquo; Why Travel With Us</a></li>
                             <li><a href="#">&rsaquo; Terms &amp; Conditions</a></li>
                             <li><a href="#">&rsaquo; Privacy Policy</a></li>
                         </ul>

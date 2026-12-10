@@ -7,7 +7,7 @@
                         <i class="fa fa-whatsapp fa-lg" aria-hidden="true"></i> Tibet Helpdesk
                     </a>
                 </li>
-                <li><a href="{{ route('home') }}#our-story" data-guide-link="our-story">Travel Guide</a></li>
+                <li><a href="{{ route('about') }}">Travel Guide</a></li>
                 <li><a href="#">Contact Us</a></li>
             </ul>
         </div>
@@ -24,8 +24,8 @@
                         <i class="fa fa-angle-down"></i>
                     </a>
                     <ul class="pay-submenu">
-                        <li><a href="{{ route('home') }}#tibet-permit-guide" data-guide-link="tibet-permit-guide">Tibet Travel Permit</a></li>
-                        <li><a href="{{ route('home') }}#altitude-safety" data-guide-link="altitude-safety">Altitude &amp; Safety</a></li>
+                        <li><a href="{{ route('about.tibet-permit-guide') }}">Tibet Travel Permit</a></li>
+                        <li><a href="{{ route('about.altitude-safety') }}">Altitude &amp; Safety</a></li>
                     </ul>
                 </li>
                 <li><a href="#"><i class="fa fa-compass" aria-hidden="true"></i> Plan Trip</a></li>
