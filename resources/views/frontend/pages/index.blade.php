@@ -4,7 +4,7 @@
     <div class="newslide">
         <div class="swiper-container">
             <div class="swiper-wrapper">
-                <div class="swiper-slide" style="background-image:url(https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1800&q=80);">
+                <div class="swiper-slide" style="background-image:url({{ asset('img/hero1.jpeg') }});">
                     <div class="backoverlay"></div>
                     <div class="offerslidernew">
                         <div class="head1">Journey Across the Roof of the World</div>
@@ -14,7 +14,7 @@
                     </div>
                 </div>
 
-                <div class="swiper-slide" style="background-image:url(https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1800&q=80);">
+                <div class="swiper-slide" style="background-image:url({{ asset('img/hero2.jpeg') }});">
                     <div class="backoverlay"></div>
                     <div class="offerslidernew">
                         <div class="head1">Mount Kailash &amp; Lake Manasarovar Yatra</div>
@@ -24,7 +24,7 @@
                     </div>
                 </div>
 
-                <div class="swiper-slide" style="background-image:url(https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1800&q=80);">
+                <div class="swiper-slide" style="background-image:url({{ asset('img/hero3.jpeg') }});">
                     <div class="backoverlay"></div>
                     <div class="offerslidernew">
                         <div class="head1">Everest North Face &amp; Rongbuk Valley</div>
@@ -34,13 +34,33 @@
                     </div>
                 </div>
 
-                <div class="swiper-slide" style="background-image:url(https://images.unsplash.com/photo-1589308078059-be1415eab4c3?auto=format&fit=crop&w=1800&q=80);">
+                <div class="swiper-slide" style="background-image:url({{ asset('img/hero4.jpeg') }});">
                     <div class="backoverlay"></div>
                     <div class="offerslidernew">
                         <div class="head1">Timeless Monasteries &amp; Living Traditions</div>
                         <div class="subhead1">Discover Potala Palace, Jokhang &amp; Sera Monastic Debates</div>
                         <div class="ptxt">Native Tibetan Guides &amp; Acclimatization-First Itineraries Tailored to Your Pace</div>
                         <div class="sbtns"><a href="#">Discover Cultural Tours</a></div>
+                    </div>
+                </div>
+
+                <div class="swiper-slide" style="background-image:url({{ asset('img/hero5.jpeg') }});">
+                    <div class="backoverlay"></div>
+                    <div class="offerslidernew">
+                        <div class="head1">Sacred Alpine Lakes &amp; Mountain Passes</div>
+                        <div class="subhead1">Namtso Heavenly Lake &amp; Yamdrok Turquoise Waters</div>
+                        <div class="ptxt">Private 4WD Overland Journeys Through Tibet&rsquo;s Most Scenic High-Altitude Valleys</div>
+                        <div class="sbtns"><a href="#">Explore Lake Routes</a></div>
+                    </div>
+                </div>
+
+                <div class="swiper-slide" style="background-image:url({{ asset('img/hero6.jpeg') }});">
+                    <div class="backoverlay"></div>
+                    <div class="offerslidernew">
+                        <div class="head1">Ganden to Samye &amp; Himalayan Treks</div>
+                        <div class="subhead1">Walk Ancient Pilgrim Trails Across the Tibetan Plateau</div>
+                        <div class="ptxt">Full Camp Logistics, Yak Support &amp; Acclimatization-Smart Trekking Routes</div>
+                        <div class="sbtns"><a href="#">View Trekking Tours</a></div>
                     </div>
                 </div>
             </div>
