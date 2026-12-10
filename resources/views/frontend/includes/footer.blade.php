@@ -1,4 +1,6 @@
-<div class="shi-bacbg"></div>
+<div class="shi-bacbg">
+    <img src="{{ asset('footerbg2.png') }}" alt="Tibet Skyline" class="tt-footer-skyline" />
+</div>
 
 <div class="shi-btmstrip">
     <div class="container">
@@ -59,14 +61,14 @@
 
             <div class="col-12 col-lg-3">
                 <div class="tt-footer-newsletter">
-                    <span class="badge mb-2" style="background: #f9db54; color: #1e293b; font-weight: 700; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase;">Tibet Dispatch</span>
+                    <span class="badge mb-2" style="background: #FAD216; color: #1e293b; font-weight: 700; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase;">Tibet Dispatch</span>
                     <h5 class="font-weight-bold mb-2" style="color: #1e293b; font-size: 17px;">Join Our Newsletter</h5>
                     <p class="small mb-3" style="color: #475569;">Get 2026&ndash;2027 Kailash departure dates, permit updates &amp; seasonal offers.</p>
                     <form method="POST" action="#" onsubmit="return false;">
                         <div class="mb-2">
                             <input type="email" class="form-control" placeholder="Enter your email" name="CONTACT_EMAIL" required>
                         </div>
-                        <button type="submit" class="btn btn-block font-weight-bold" style="background: #f9db54; border-color: #eab308; color: #1e293b; border-radius: 8px;">
+                        <button type="submit" class="btn btn-block font-weight-bold" style="background: #FAD216; border-color: #FAD216; color: #1e293b; border-radius: 8px;">
                             Subscribe Now <i class="fa fa-paper-plane ml-1"></i>
                         </button>
                     </form>
