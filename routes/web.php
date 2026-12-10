@@ -10,6 +10,18 @@ Route::get('/why-travel-with-us', [IndexController::class, 'whyTravelWithUs'])->
 Route::get('/tibet-permit-guide', [IndexController::class, 'tibetPermitGuide'])->name('about.tibet-permit-guide');
 Route::get('/altitude-and-safety', [IndexController::class, 'altitudeSafety'])->name('about.altitude-safety');
 
+Route::get('/trip-themes', [IndexController::class, 'themes'])->name('themes.index');
+Route::get('/destinations', [IndexController::class, 'destinations'])->name('destinations.index');
+Route::get('/tibet-tours', [IndexController::class, 'tours'])->name('tours.index');
+Route::get('/trekking', [IndexController::class, 'tours'])->defaults('category', 'trekking')->name('tours.trekking');
+Route::get('/kailash-yatra', [IndexController::class, 'tours'])->defaults('category', 'kailash')->name('tours.kailash');
+Route::get('/special-tours', [IndexController::class, 'tours'])->defaults('category', 'special')->name('tours.special');
+Route::get('/overland', [IndexController::class, 'tours'])->defaults('category', 'overland')->name('tours.overland');
+Route::get('/tours/{slug}', [IndexController::class, 'showTour'])->name('tours.show');
+
+Route::get('/brochures', [IndexController::class, 'brochures'])->name('brochures.index');
+Route::get('/contact', [IndexController::class, 'contact'])->name('contact');
+
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::view('dashboard', 'dashboard')->name('dashboard');
 });

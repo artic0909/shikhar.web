@@ -203,25 +203,4 @@
         </div>
     </div>
 
-    @include('frontend.includes.partners')
 @endsection
-
-@push('scripts')
-    <script>
-        var partnerSwiper = new Swiper('.tt-partner-swiper', {
-            slidesPerView: 2,
-            spaceBetween: 20,
-            loop: true,
-            speed: 900,
-            autoplay: {
-                delay: 1800,
-                disableOnInteraction: false
-            },
-            breakpoints: {
-                576: { slidesPerView: 3, spaceBetween: 24 },
-                768: { slidesPerView: 4, spaceBetween: 28 },
-                1024: { slidesPerView: 6, spaceBetween: 32 }
-            }
-        });
-    </script>
-@endpush

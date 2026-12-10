@@ -21,57 +21,57 @@
                         </div>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#">Trip Themes</a>
+                        <a class="nav-link" href="{{ route('themes.index') }}">Trip Themes</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#">Destinations</a>
+                        <a class="nav-link" href="{{ route('destinations.index') }}">Destinations</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#">Tibet Tours</a>
+                        <a class="nav-link" href="{{ route('tours.index') }}">Tibet Tours</a>
                     </li>
                     <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownKailash" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        <a class="nav-link dropdown-toggle" href="{{ route('tours.kailash') }}" id="navbarDropdownKailash" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                             Kailash Yatra
                         </a>
                         <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownKailash">
-                            <a class="dropdown-item" href="#"><span>Mount Kailash Kora</span></a>
-                            <a class="dropdown-item" href="#"><span>Lake Manasarovar</span></a>
-                            <a class="dropdown-item" href="#"><span>Saga Dawa Departures</span></a>
-                            <a class="dropdown-item" href="#"><span>Overland Kailash Route</span></a>
+                            <a class="dropdown-item" href="{{ route('tours.show', 'mount-kailash-kora-pilgrimage-trek') }}"><span>Mount Kailash Kora (T-007)</span></a>
+                            <a class="dropdown-item" href="{{ route('tours.kailash') }}"><span>All Kailash Routes</span></a>
                         </div>
                     </li>
                     <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownSpecial" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        <a class="nav-link dropdown-toggle" href="{{ route('tours.special') }}" id="navbarDropdownSpecial" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                             Special Tours
                         </a>
                         <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownSpecial">
-                            <a class="dropdown-item" href="#"><span>Monastery Retreats</span></a>
-                            <a class="dropdown-item" href="#"><span>Wildlife &amp; Alpine Lakes</span></a>
-                            <a class="dropdown-item" href="#"><span>Festival Tours</span></a>
-                            <a class="dropdown-item" href="#"><span>Photography Trips</span></a>
+                            <a class="dropdown-item" href="{{ route('tours.show', 'yamdrok-lake-circuit-walk') }}"><span>Yamdrok Lake Circuit (T-003)</span></a>
+                            <a class="dropdown-item" href="{{ route('tours.show', 'namtso-lake-trek') }}"><span>Namtso Lake Trek (T-004)</span></a>
+                            <a class="dropdown-item" href="{{ route('tours.show', 'yarlung-tsangpo-canyon-hike') }}"><span>Yarlung Tsangpo Canyon (T-008)</span></a>
+                            <a class="dropdown-item" href="{{ route('tours.special') }}"><span>All Special Tours</span></a>
                         </div>
                     </li>
                     <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownTrekking" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        <a class="nav-link dropdown-toggle" href="{{ route('tours.trekking') }}" id="navbarDropdownTrekking" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                             Trekking
                         </a>
                         <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownTrekking">
-                            <a class="dropdown-item" href="#"><span>Ganden to Samye Trek</span></a>
-                            <a class="dropdown-item" href="#"><span>Everest North Base Camp</span></a>
-                            <a class="dropdown-item" href="#"><span>Shalu to Nartang Trail</span></a>
+                            <a class="dropdown-item" href="{{ route('tours.show', 'lhasa-easy-hikes') }}"><span>Lhasa Easy Hikes (T-001)</span></a>
+                            <a class="dropdown-item" href="{{ route('tours.show', 'ganden-to-samye-valley-trek') }}"><span>Ganden to Samye Trek (T-006)</span></a>
+                            <a class="dropdown-item" href="{{ route('tours.show', 'everest-base-camp-shigatse-loop') }}"><span>Everest Base Camp (T-005)</span></a>
+                            <a class="dropdown-item" href="{{ route('tours.show', 'grand-tibet-trekking-circuit') }}"><span>Grand Tibet Circuit (T-009)</span></a>
+                            <a class="dropdown-item" href="{{ route('tours.trekking') }}"><span>All Trekking Routes</span></a>
                         </div>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#">Overland</a>
+                        <a class="nav-link" href="{{ route('tours.overland') }}">Overland</a>
                     </li>
                     <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownBrochures" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        <a class="nav-link dropdown-toggle" href="{{ route('brochures.index') }}" id="navbarDropdownBrochures" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                             Brochures
                         </a>
                         <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownBrochures">
-                            <a class="dropdown-item" href="#"><span>Tibet Travel Guide</span></a>
-                            <a class="dropdown-item" href="#"><span>Kailash Preparation</span></a>
-                            <a class="dropdown-item" href="#"><span>Expedition Checklist</span></a>
+                            <a class="dropdown-item" href="{{ route('brochures.index') }}"><span>Tibet Travel Guide</span></a>
+                            <a class="dropdown-item" href="{{ route('about.tibet-permit-guide') }}"><span>Permit Preparation</span></a>
+                            <a class="dropdown-item" href="{{ route('about.altitude-safety') }}"><span>Altitude &amp; Safety Checklist</span></a>
                         </div>
                     </li>
                 </ul>

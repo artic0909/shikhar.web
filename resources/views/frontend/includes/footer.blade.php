@@ -1,3 +1,5 @@
+@include('frontend.includes.partners')
+
 <div class="shi-bacbg">
     <img src="{{ asset('footerbg2.png') }}" alt="Tibet Skyline" class="tt-footer-skyline" />
 </div>
@@ -24,24 +26,24 @@
                     <div class="col-6 col-sm-4 mb-3 mb-sm-0">
                         <div class="shi-ftrhead">Tibet Regions</div>
                         <ul class="shi-ftrlist">
-                            <li><a href="#">&rsaquo; Lhasa &amp; Potala</a></li>
-                            <li><a href="#">&rsaquo; Mount Kailash</a></li>
-                            <li><a href="#">&rsaquo; Everest North Camp</a></li>
-                            <li><a href="#">&rsaquo; Shigatse &amp; Gyantse</a></li>
-                            <li><a href="#">&rsaquo; Namtso Lake</a></li>
-                            <li><a href="#">&rsaquo; Nyingchi Valley</a></li>
+                            <li><a href="{{ route('tours.index', ['destination' => 'lhasa']) }}">&rsaquo; Lhasa &amp; Potala</a></li>
+                            <li><a href="{{ route('tours.index', ['destination' => 'mount-kailash']) }}">&rsaquo; Mount Kailash</a></li>
+                            <li><a href="{{ route('tours.index', ['destination' => 'everest-shigatse']) }}">&rsaquo; Everest North Camp</a></li>
+                            <li><a href="{{ route('tours.index', ['destination' => 'yamdrok-gyantse']) }}">&rsaquo; Yamdrok &amp; Gyantse</a></li>
+                            <li><a href="{{ route('tours.index', ['destination' => 'namtso-lake']) }}">&rsaquo; Namtso Lake</a></li>
+                            <li><a href="{{ route('tours.index', ['destination' => 'nyingchi']) }}">&rsaquo; Nyingchi Valley</a></li>
                         </ul>
                     </div>
 
                     <div class="col-6 col-sm-4 mb-3 mb-sm-0">
                         <div class="shi-ftrhead">Expeditions</div>
                         <ul class="shi-ftrlist">
-                            <li><a href="#">&rsaquo; Kailash Yatra</a></li>
-                            <li><a href="#">&rsaquo; Ganden Samye Trek</a></li>
-                            <li><a href="#">&rsaquo; Overland 4x4 Tours</a></li>
-                            <li><a href="#">&rsaquo; Saga Dawa Festival</a></li>
-                            <li><a href="#">&rsaquo; Monastery Retreats</a></li>
-                            <li><a href="#">&rsaquo; Sky Train Routes</a></li>
+                            <li><a href="{{ route('tours.kailash') }}">&rsaquo; Kailash Yatra</a></li>
+                            <li><a href="{{ route('tours.show', 'ganden-to-samye-valley-trek') }}">&rsaquo; Ganden Samye Trek</a></li>
+                            <li><a href="{{ route('tours.overland') }}">&rsaquo; Overland 4x4 Tours</a></li>
+                            <li><a href="{{ route('tours.trekking') }}">&rsaquo; Tibet Trekking</a></li>
+                            <li><a href="{{ route('tours.special') }}">&rsaquo; Special Tours</a></li>
+                            <li><a href="{{ route('tours.show', 'grand-tibet-trekking-circuit') }}">&rsaquo; Grand Tibet Circuit</a></li>
                         </ul>
                     </div>
 

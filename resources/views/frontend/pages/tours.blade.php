@@ -1,0 +1,193 @@
+@extends('frontend.layouts.app')
+
+@section('title', $pageTitle . ' | Tibet Trekking Tour')
+
+@section('content')
+    <div class="bradcum">
+        <div class="container">
+            <div class="row">
+                <ul id="breadcrumbs-one">
+                    <li><a href="{{ route('home') }}">Home</a></li>
+                    <li><a href="{{ route('destinations.index') }}">Destinations</a></li>
+                    <li><a href="{{ route('tours.index') }}" class="current">{{ $pageTitle }}</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="shi-searchbg sec-slide-effect">
+        <div class="container">
+            <form name="formnewsearch" method="GET" action="{{ route('tours.index') }}">
+                <ul class="shi-serblk">
+                    <li class="shi-seahead">Find a Tour</li>
+                    <li>
+                        <select class="form-control" name="theme" id="theme_id">
+                            <option value="">Select Theme</option>
+                            @foreach($themes as $theme)
+                                <option value="{{ $theme['slug'] }}" @selected(request('theme') === $theme['slug'])>{{ $theme['title'] }}</option>
+                            @endforeach
+                        </select>
+                    </li>
+                    <li>
+                        <select class="form-control" name="destination" id="page_id">
+                            <option value="">Select Destination</option>
+                            @foreach($destinations as $dest)
+                                <option value="{{ $dest['slug'] }}" @selected(request('destination') === $dest['slug'])>{{ $dest['title'] }}</option>
+                            @endforeach
+                        </select>
+                    </li>
+                    <li>
+                        <select class="form-control" id="days" name="days">
+                            <option value="">Select Days / Nights</option>
+                            <option value="1-4" @selected(request('days') === '1-4')>Upto 4 Days Packages</option>
+                            <option value="5-7" @selected(request('days') === '5-7')>5&ndash;7 Days Packages</option>
+                            <option value="8-15" @selected(request('days') === '8-15')>8&ndash;15 Days Packages</option>
+                        </select>
+                    </li>
+                    <li>
+                        <select class="form-control" name="month" id="destination_of_month_id">
+                            <option value="">Select Month</option>
+                            @foreach(['May', 'June', 'July', 'August', 'September', 'October'] as $month)
+                                <option value="{{ strtolower($month) }}" @selected(request('month') === strtolower($month))>{{ $month }}</option>
+                            @endforeach
+                        </select>
+                    </li>
+                    <li>
+                        <input type="submit" value="Submit" class="shi-btn">
+                    </li>
+                </ul>
+            </form>
+        </div>
+    </div>
+
+    <div class="backimg">
+        <div class="overley">
+            <div class="bgt">
+                <h1>{{ $pageTitle }}</h1>
+                <p>{{ $pageIntro }}</p>
+                <p class="moretext">
+                    Most routes are walking trails rather than technical mountaineering; the main challenges come from altitude and weather. A slow pace, enough rest and local support are essential. Our local guides know the trails and acclimatization needs of the plateau, and arrange the required permits, private vehicle, accommodation and any porter or horse-yak help needed along the route. Best hiking season runs from May to October.
+                </p>
+                <a class="moreless-button" href="#">Read more</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="shi-maincontent">
+        <div class="container">
+            <div class="shi-mainblk">
+                <div class="shi-bleft">
+                    <div class="shi-backleft">
+                        <div class="shileft-head">Ask our Experts</div>
+                        <ul class="shi-destilist">
+                            <li><i class="fa fa-phone-square fa-lg"></i><a href="tel:+97715550198">+977 1 555 0198</a></li>
+                            <li><i class="fa fa-whatsapp fa-lg"></i><a href="{{ route('contact') }}">WhatsApp</a></li>
+                            <li><i class="fa fa-envelope fa-lg"></i><a href="mailto:info@tibettrekkingtour.com">E-mail Us</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="shi-backleft">
+                        <div class="shileft-head">Popular Trip Themes</div>
+                        <ul class="shi-destilist">
+                            @foreach($themes as $theme)
+                                <li>
+                                    <i class="fa fa-angle-double-right" aria-hidden="true"></i>
+                                    <a href="{{ route('tours.index', ['theme' => $theme['slug']]) }}">{{ $theme['title'] }}</a>
+                                </li>
+                            @endforeach
+                        </ul>
+                    </div>
+
+                    <div class="shi-backleft">
+                        <div class="shileft-head">Top Tibet Destinations</div>
+                        <ul class="shi-destilist">
+                            @foreach($destinations as $dest)
+                                <li>
+                                    <i class="fa fa-angle-double-right" aria-hidden="true"></i>
+                                    <a href="{{ route('tours.index', ['destination' => $dest['slug']]) }}">{{ $dest['title'] }}</a>
+                                </li>
+                            @endforeach
+                        </ul>
+                    </div>
+
+                    <div class="shi-backleft">
+                        <div class="shileft-head">Why book with us ?</div>
+                        <ul class="shi-destilist">
+                            <li><i class="fa fa-check-square fa-lg"></i> Direct Local Lhasa Operator</li>
+                            <li><i class="fa fa-check-square fa-lg"></i> Licensed Native Tibetan Guides</li>
+                            <li><i class="fa fa-check-square fa-lg"></i> Transparent Pricing, No Middlemen</li>
+                            <li><i class="fa fa-check-square fa-lg"></i> In-House Tibet &amp; Border Permits</li>
+                            <li><i class="fa fa-check-square fa-lg"></i> Gradual Acclimatisation Routes</li>
+                            <li><i class="fa fa-check-square fa-lg"></i> Medical Oxygen &amp; Pulse Oximeters</li>
+                            <li><i class="fa fa-check-square fa-lg"></i> 24-Hour Local Emergency Support</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="shi-bright">
+                    <h2>List of {{ $pageTitle }}</h2>
+
+                    @include('frontend.includes.pagination', ['paginator' => $paginator])
+
+                    <div class="total-number-box">
+                        <h2 class="total-number">
+                            @if($paginator->total() > 0)
+                                Showing {{ $paginator->firstItem() }} to {{ $paginator->lastItem() }} of {{ $paginator->total() }} Tibet Tour Packages
+                            @else
+                                No Tibet Tour Packages matched your filter.
+                            @endif
+                        </h2>
+                    </div>
+
+                    @forelse($paginator as $tour)
+                        <div class="shi-showblk">
+                            <div class="imgblk">
+                                <a href="{{ route('tours.show', $tour['slug']) }}">
+                                    <img alt="{{ $tour['short_title'] }}" src="{{ $tour['image'] }}">
+                                </a>
+                                <div class="dayshow">Duration: <span>{{ $tour['duration'] }} <i class="fa fa-sun-o" aria-hidden="true"></i></span></div>
+                                <div class="prics">Tour Code: <span>{{ $tour['code'] }}</span></div>
+                            </div>
+
+                            <div class="contentblk">
+                                <h3 class="shi-shead">
+                                    <a href="{{ route('tours.show', $tour['slug']) }}">{{ $tour['title'] }}</a>
+                                </h3>
+                                <span class="divlin1"></span>
+                                <span class="divlin2"></span>
+
+                                <div class="shi-stxt"><span>Best For :</span> {{ $tour['best_for'] }}</div>
+                                <div class="shi-stxt"><span>Holidays Theme :</span> {{ $tour['theme'] }}</div>
+                                <div class="shi-stxt"><span>Highlights :</span> {{ $tour['highlights'] }}</div>
+                                <div class="shi-stxt"><span>Places Covered:</span> {{ $tour['route'] }}</div>
+
+                                <ul class="btnall">
+                                    <li><a href="{{ route('contact') }}">Book Now</a></li>
+                                    <li><a href="{{ route('tours.show', $tour['slug']) }}">View Itinerary</a></li>
+                                    <li><a href="mailto:info@tibettrekkingtour.com?Subject={{ rawurlencode($tour['title']) }}">Send E-mail <span class="hideb">Enquiry</span></a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    @empty
+                        <div class="p-4 bg-light border rounded text-center mb-4">
+                            <p class="mb-3">No packages matched your selected filters.</p>
+                            <a href="{{ route('tours.index') }}" class="shi-btn btncol d-inline-block">Show All Tibet Tours</a>
+                        </div>
+                    @endforelse
+
+                    @include('frontend.includes.pagination', ['paginator' => $paginator])
+                </div>
+            </div>
+        </div>
+    </div>
+@endsection
+
+@push('scripts')
+    <script>
+        $('.moreless-button').on('click', function(e) {
+            e.preventDefault();
+            $('.moretext').slideToggle();
+            $(this).text($(this).text() === 'Read more' ? 'Read less' : 'Read more');
+        });
+    </script>
+@endpush

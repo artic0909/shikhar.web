@@ -368,9 +368,9 @@
             margin-bottom: 14px;
         }
         .staicblk .frmblkleft ul {
-            padding-left: 20px;
+            padding-left: 0;
             margin-bottom: 18px;
-            list-style: disc;
+            list-style: none;
         }
         .staicblk .frmblkleft ul li {
             color: #334155;
@@ -385,6 +385,150 @@
         ul.shi-destilist li i {
             color: #d97706;
             margin-right: 6px;
+        }
+        /* Trip Themes (.view-fifth) & Destinations (.view-tenth) #FAD216 Accents */
+        .bgt {
+            max-width: 1160px !important;
+            width: 100% !important;
+            padding-left: 15px !important;
+            padding-right: 15px !important;
+        }
+        .view.view-fifth img,
+        .view.view-tenth img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+        }
+        .shi-hname {
+            background: rgba(30, 41, 59, 0.85);
+        }
+        .shi-hname a {
+            color: #FAD216 !important;
+        }
+        .view a.info,
+        .moreless-button {
+            background: #FAD216 !important;
+            color: #1e293b !important;
+            font-weight: 700;
+        }
+        .staicblk .frmblkleft h2 {
+            color: #1e293b;
+            font-size: 22px;
+            margin-top: 24px;
+            margin-bottom: 12px;
+        }
+        /* Tour Packages (.shi-showblk) & Pagination #FAD216 Accents + Responsive */
+        .shi-showblk .imgblk img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+        .shi-showblk .contentblk {
+            width: calc(100% - 250px);
+        }
+        .shi-showblk .dayshow {
+            background: #FAD216 !important;
+            color: #1e293b !important;
+            border-top: 2px solid #49452c;
+        }
+        .shi-showblk .prics {
+            background: #49452c !important;
+            color: #FAD216 !important;
+        }
+        .shi-showblk .divlin1,
+        .shi-showblk .divlin2 {
+            background: #FAD216 !important;
+        }
+        .shi-showblk .btnall li {
+            background: #FAD216 !important;
+        }
+        .shi-showblk .btnall li a {
+            background: transparent !important;
+            color: #1e293b !important;
+            font-weight: 700;
+        }
+        .shi-showblk .btnall li:nth-child(2n) {
+            background: #49452c !important;
+        }
+        .shi-showblk .btnall li:nth-child(2n) a {
+            color: #FAD216 !important;
+        }
+        .shi-showblk .btnall li:hover {
+            background: #1e293b !important;
+        }
+        .shi-showblk .btnall li:hover a {
+            color: #FAD216 !important;
+        }
+        ul.pagination {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 16px 0;
+            padding: 0;
+            list-style: none;
+        }
+        ul.pagination li a {
+            display: inline-block;
+            padding: 6px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            color: #1e293b;
+            background: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        ul.pagination li a.current,
+        ul.pagination li a:hover {
+            background: #FAD216 !important;
+            border-color: #FAD216 !important;
+            color: #1e293b !important;
+        }
+        @media (max-width: 991.98px) {
+            .frmblkleft,
+            .frmblkright {
+                width: 100% !important;
+                float: none !important;
+                margin-right: 0 !important;
+                margin-bottom: 24px;
+            }
+            .shi-mainblk {
+                display: flex;
+                flex-direction: column-reverse;
+                gap: 24px;
+            }
+            .shi-bleft,
+            .shi-bright {
+                width: 100% !important;
+                float: none !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            .shi-showblk {
+                display: flex;
+                flex-direction: column;
+                height: auto !important;
+            }
+            .shi-showblk .imgblk,
+            .shi-showblk .contentblk {
+                width: 100% !important;
+                float: none !important;
+                height: auto !important;
+                padding-left: 0 !important;
+                margin-top: 12px;
+            }
+            .shi-showblk .imgblk {
+                margin-top: 0;
+            }
+            .shi-showblk .btnall {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+            .shi-showblk .btnall li {
+                width: auto !important;
+                margin: 0 !important;
+            }
         }
         .tourinner img,
         .shi-destiblk .imgblk img,
@@ -600,6 +744,24 @@
                 parent.classList.toggle("active");
             }
         });
+
+        if (document.querySelector('.tt-partner-swiper')) {
+            new Swiper('.tt-partner-swiper', {
+                slidesPerView: 2,
+                spaceBetween: 20,
+                loop: true,
+                speed: 900,
+                autoplay: {
+                    delay: 1800,
+                    disableOnInteraction: false
+                },
+                breakpoints: {
+                    576: { slidesPerView: 3, spaceBetween: 24 },
+                    768: { slidesPerView: 4, spaceBetween: 28 },
+                    1024: { slidesPerView: 6, spaceBetween: 32 }
+                }
+            });
+        }
     </script>
 
     <script type="text/javascript">

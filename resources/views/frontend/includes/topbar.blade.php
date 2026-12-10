@@ -8,7 +8,7 @@
                     </a>
                 </li>
                 <li><a href="{{ route('about') }}">Travel Guide</a></li>
-                <li><a href="#">Contact Us</a></li>
+                <li><a href="{{ route('contact') }}">Contact Us</a></li>
             </ul>
         </div>
         <div class="col-12 col-md-3 topmody">
@@ -28,7 +28,7 @@
                         <li><a href="{{ route('about.altitude-safety') }}">Altitude &amp; Safety</a></li>
                     </ul>
                 </li>
-                <li><a href="#"><i class="fa fa-compass" aria-hidden="true"></i> Plan Trip</a></li>
+                <li><a href="{{ route('contact') }}"><i class="fa fa-compass" aria-hidden="true"></i> Plan Trip</a></li>
                 <li><div id="google_translate_element"></div></li>
             </ul>
         </div>
