@@ -184,7 +184,7 @@
                                         <div class="overleynew">
                                             <div class="thhead">Alpine Lakes &amp; Passes</div>
                                         </div>
-                                        <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=600&q=80" alt="Alpine Lakes & Passes" />
+                                        <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=600&q=80" alt="Alpine Lakes & Passes" />
                                     </a>
                                 </div>
                             </div>
@@ -284,7 +284,7 @@
                 <li>
                     <div class="tourinner">
                         <a href="#">
-                            <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=800&q=80" alt="Everest Kangshung Face" />
+                            <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=800&q=80" alt="Everest Kangshung Face" />
                         </a>
                         <div class="shi-tourcontentblk">
                             <div class="shi-durationinner">18 Days / 17 Nights</div>
@@ -428,7 +428,7 @@
                         </div>
                         <div class="imgblk">
                             <a href="#">
-                                <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=700&q=80" alt="Everest North Camp" />
+                                <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=700&q=80" alt="Everest North Camp" />
                             </a>
                         </div>
                         <p>Drive across sweeping Himalayan passes to Rongbuk Monastery and witness sunrise over the towering north face of Everest...</p>
@@ -588,13 +588,15 @@
                 <ul class="shi-quickform">
                     <li>
                         <div class="shi-frm">
-                            <input type="text" name="fullname" id="fullname" placeholder="Enter Your Name" class="form-control" required="required" />
+                            <input type="text" name="fullname" id="fullname" placeholder="Enter Your Name" class="form-control" value="" required="required" />
                         </div>
                         <div class="shi-frm">
-                            <input type="email" id="txtEmail" name="txtEmail" placeholder="Enter Your Email" class="form-control" autocomplete="off" required="required" />
+                            <input type="email" value="" id="txtEmail" name="txtEmail" placeholder="Enter Your Email" class="form-control" autocomplete="off" required="required" />
                         </div>
+                    </li>
+                    <li>
                         <div class="shi-frm">
-                            <input minlength="7" maxlength="15" id="txtMobile" type="text" name="txtMobile" class="form-control" placeholder="Enter Your Phone" onkeypress="return isNumber(event)" autocomplete="off" required="required" />
+                            <input minlength="7" maxlength="15" id="txtMobile" type="text" name="txtMobile" class="form-control" placeholder="Enter Your Mobile" onkeypress="return isNumber(event)" autocomplete="off" required="required" />
                         </div>
                         <div class="shi-frm">
                             <select name="country" id="country" class="form-control" required="required">
@@ -613,14 +615,10 @@
                         </div>
                     </li>
                     <li>
-                        <div class="shi-frm">
-                            <textarea class="form-control" id="txt_box" maxlength="250" placeholder="Enter Your Query..." name="txt_box" required="required"></textarea>
-                        </div>
+                        <textarea class="form-control" id="txt_box" maxlength="250" rows="4" placeholder="Enter Your Query" name="txt_box" required="required"></textarea>
                     </li>
                     <li>
-                        <div class="shi-frm">
-                            <button type="submit" id="submit-btn" name="submit" class="btn btn-primary">Send</button>
-                        </div>
+                        <input type="submit" id="submit-btn" name="submit" value="Submit" class="shi-btn" />
                     </li>
                 </ul>
             </form>
@@ -634,15 +632,15 @@
         <div class="container">
             <ul class="shi-contactlist">
                 <li>
-                    <div class="imgicon"><i class="fa fa-envelope fa-2x" aria-hidden="true"></i></div>
+                    <div class="imgicon"><img src="https://www.shikhar.com/images/icons/email.png" alt="Email" /></div>
                     <div class="shi-contactdetail">
                         <span>Email</span>
-                        <a href="mailto:info@tibettrekkingtour.com">info@tibettrekkingtour.com</a>
+                        <a href="mailto:info@tibettrekkingtour.com">info@tibettrekkingtour.com</a><br />
                     </div>
                 </li>
 
                 <li>
-                    <div class="imgicon"><i class="fa fa-phone fa-2x" aria-hidden="true"></i></div>
+                    <div class="imgicon"><img src="https://www.shikhar.com/images/icons/mobile.png" alt="Call Us" /></div>
                     <div class="shi-contactdetail">
                         <span>Call Us</span>
                         +977 1 555 0198
@@ -650,7 +648,7 @@
                 </li>
 
                 <li>
-                    <div class="imgicon"><i class="fa fa-map-marker fa-2x" aria-hidden="true"></i></div>
+                    <div class="imgicon"><img src="https://www.shikhar.com/images/icons/maps.png" alt="Address" /></div>
                     <div class="shi-contactdetail">
                         <span>Address</span>
                         Barkhor East Road, Lhasa &bull; Thamel Marg, Kathmandu
@@ -742,12 +740,18 @@
 
         var mySwiperPopup = new Swiper('.popupsliderblk .swiper-container', {
             slidesPerView: 1,
-            spaceBetween: 18,
+            spaceBetween: 10,
             loop: true,
             autoplay: {
-                delay: 3000,
-                speed: 1000,
-                disableOnInteraction: false
+                delay: 2500,
+                speed: 1200,
+                disableOnInteraction: false,
+                watchSlidesProgress: true,
+                watchVisibility: true
+            },
+            pagination: {
+                el: '.popupsliderblk .swiper-pagination',
+                clickable: true
             },
             navigation: {
                 nextEl: '.popupsliderblk .swiper-button-next',
@@ -758,17 +762,17 @@
                 onlyInViewport: false
             },
             breakpoints: {
-                576: {
-                    slidesPerView: 2,
-                    spaceBetween: 16
+                640: {
+                    slidesPerView: 1,
+                    spaceBetween: 15
                 },
                 768: {
                     slidesPerView: 3,
-                    spaceBetween: 20
+                    spaceBetween: 40
                 },
                 1024: {
-                    slidesPerView: 4,
-                    spaceBetween: 20
+                    slidesPerView: 5,
+                    spaceBetween: 10
                 }
             }
         });

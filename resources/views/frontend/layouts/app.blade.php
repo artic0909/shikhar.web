@@ -288,25 +288,24 @@
             font-size: 13.5px;
             font-weight: 500;
         }
-        /* #FAD216 Theme Accents on shikhar.com UI Sections */
+        /* #FAD216 Theme Accents on shikhar.com UI Sections (native style.css layout & responsive preserved) */
         .shi-onpack {
             background: #FAD216 !important;
-            height: auto !important;
-            padding: 60px 0 !important;
         }
         .shi-btn.btncol {
-            background: #FAD216 !important;
+            background-color: #FAD216 !important;
             color: #1e293b !important;
-            font-weight: 700;
         }
         .shi-btn.btncol:hover {
-            background: #1e293b !important;
+            background-color: #49452c !important;
             color: #FAD216 !important;
         }
-        .shi-searchbg {
-            border-top: 3px solid #FAD216;
-            height: auto !important;
-            padding: 24px 0 !important;
+        .shi-btn {
+            color: #FAD216 !important;
+        }
+        .shi-btn:hover {
+            background-color: #FAD216 !important;
+            color: #49452c !important;
         }
         .shi-searchbg .shi-btn {
             background: #FAD216 !important;
@@ -316,52 +315,41 @@
         .colyellow {
             color: #FAD216 !important;
         }
-        .shi-addresscolor {
-            background: #FAD216 !important;
-            height: auto !important;
-            padding: 50px 0 40px !important;
+        .shi-addresscolor .shi-addressicon .fa-map-marker {
+            color: #FAD216 !important;
         }
-        .shi-addresscolor .shi-addressicon {
+        .shi-addresscolor .setblk .rhead {
             background: #FAD216 !important;
             color: #1e293b !important;
         }
-        .shi-addresscolor .setblk .rhead {
-            background: #1e293b !important;
-            color: #FAD216 !important;
+        .shi-addresscolor .shi-btmsocal li {
+            border-color: #FAD216 !important;
         }
-        .shi-tourpackages {
-            height: auto !important;
-            padding: 64px 0 !important;
+        .shi-addresscolor .shi-btmsocal li .fa {
+            color: #FAD216 !important;
         }
         .shi-tourpackages .shi-btn {
             background: #FAD216 !important;
             color: #1e293b !important;
             font-weight: 700;
         }
-        .shi-addressform {
-            height: auto !important;
-            padding: 64px 0 !important;
-        }
-        .shi-addressform .btn {
+        .shi-addressform .shi-btn {
             background: #FAD216 !important;
-            border-color: #FAD216 !important;
             color: #1e293b !important;
             font-weight: 700;
         }
-        .shi-toppack,
-        .shi-toppackother,
-        .shi-toppacknew,
-        .shi-destinationpkg,
-        .shi-bestservices,
-        .shi-customersreview {
-            height: auto !important;
-            padding: 56px 0 !important;
-        }
         .shi-white-bg {
             background: #ffffff !important;
-            background-image: none !important;
             height: auto !important;
             padding: 52px 0 48px !important;
+        }
+        .tourinner img,
+        .shi-destiblk .imgblk img,
+        .edublk img {
+            width: 100% !important;
+            height: 225px !important;
+            object-fit: cover !important;
+            display: block;
         }
         .tt-partner-swiper {
             width: 100%;
@@ -382,175 +370,6 @@
             height: auto;
             object-fit: contain;
             display: block;
-        }
-        /* Responsive Grids & Carousels */
-        ul.tourlist {
-            display: grid !important;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 24px;
-            margin: 30px 0 0 0 !important;
-            padding: 0 !important;
-        }
-        ul.tourlist li {
-            width: 100% !important;
-            height: auto !important;
-            min-height: 0 !important;
-            float: none !important;
-            margin: 0 !important;
-            padding: 0 !important;
-            background: transparent !important;
-            box-shadow: none !important;
-            display: flex !important;
-        }
-        ul.tourlist li.applytri::before,
-        ul.tourlist li.applytri::after {
-            display: none !important;
-        }
-        .tourinner {
-            width: 100%;
-            display: flex;
-            flex-direction: column;
-            height: 100%;
-            background: #ffffff;
-            border-radius: 8px;
-            overflow: hidden;
-        }
-        .shi-tourcontentblk {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            flex: 1;
-            padding: 22px 18px 26px !important;
-            text-align: center !important;
-            height: auto !important;
-        }
-        .shi-tourcontentblk .shi-textinner {
-            margin-bottom: 18px !important;
-            flex: 1;
-            min-height: 0 !important;
-        }
-        .shi-tourcontentblk .shi-btn.btncol {
-            display: inline-block;
-            width: auto;
-            margin-top: auto;
-            padding: 9px 26px;
-        }
-        ul.shi-destinationlist {
-            display: grid !important;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 24px;
-            margin: 30px 0 0 0 !important;
-            padding: 0 !important;
-        }
-        ul.shi-destinationlist li {
-            width: 100% !important;
-            float: none !important;
-            margin: 0 !important;
-            height: auto !important;
-        }
-        .tourinner img, .shi-destiblk .imgblk img {
-            width: 100%;
-            height: 220px;
-            object-fit: cover;
-        }
-        .popupsliderblk {
-            width: 100% !important;
-            overflow: hidden !important;
-            position: relative !important;
-            padding: 4px 0 !important;
-        }
-        .popupsliderblk .swiper-container {
-            width: 100% !important;
-            overflow: hidden !important;
-            padding: 4px 0 !important;
-        }
-        .popupsliderblk .swiper-slide {
-            height: auto !important;
-            transform: none !important;
-            opacity: 1 !important;
-        }
-        .popupsliderblk .edublk {
-            width: 100% !important;
-            height: 260px !important;
-            position: relative !important;
-            border-radius: 10px !important;
-            overflow: hidden !important;
-        }
-        .popupsliderblk .edublk a {
-            display: block !important;
-            width: 100% !important;
-            height: 100% !important;
-            position: relative !important;
-        }
-        .popupsliderblk .edublk img {
-            width: 100% !important;
-            height: 260px !important;
-            object-fit: cover !important;
-            display: block !important;
-        }
-        .popupsliderblk .edublk .overleynew {
-            position: absolute !important;
-            inset: 0 !important;
-            width: 100% !important;
-            height: 100% !important;
-            background: linear-gradient(180deg, rgba(15, 23, 42, 0.05) 35%, rgba(15, 23, 42, 0.78) 100%) !important;
-            display: flex !important;
-            align-items: flex-end !important;
-            justify-content: center !important;
-            padding: 18px 14px !important;
-            z-index: 2 !important;
-        }
-        .popupsliderblk .edublk .overleynew .thhead {
-            position: static !important;
-            transform: none !important;
-            color: #ffffff !important;
-            font-size: 15.5px !important;
-            font-weight: 700 !important;
-            line-height: 1.35 !important;
-            text-align: center !important;
-        }
-        .popupsliderblk .swiper-button-next,
-        .popupsliderblk .swiper-button-prev {
-            width: 40px !important;
-            height: 40px !important;
-            margin-top: -20px !important;
-            border-radius: 50% !important;
-            background-color: #ffffff !important;
-            background-image: none !important;
-            border: 1px solid #cbd5e1 !important;
-            display: flex !important;
-            align-items: center !important;
-            justify-content: center !important;
-            z-index: 10 !important;
-        }
-        .popupsliderblk .swiper-button-next::after,
-        .popupsliderblk .swiper-button-prev::after {
-            content: '' !important;
-            display: inline-block;
-            width: 10px;
-            height: 10px;
-            border-top: 2.5px solid #1e293b;
-            border-right: 2.5px solid #1e293b;
-        }
-        .popupsliderblk .swiper-button-next::after {
-            transform: rotate(45deg);
-            margin-left: -3px;
-        }
-        .popupsliderblk .swiper-button-prev::after {
-            transform: rotate(-135deg);
-            margin-right: -3px;
-        }
-        .popupsliderblk .swiper-button-next:hover,
-        .popupsliderblk .swiper-button-prev:hover {
-            background-color: #FAD216 !important;
-            border-color: #FAD216 !important;
-        }
-        ul.shi-btmsocal {
-            display: flex !important;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 10px;
-            padding: 0 15px !important;
         }
         @media (max-width: 1199.98px) and (min-width: 992px) {
             .header-main-logo img {
@@ -591,54 +410,11 @@
                 background: #f8fafc;
                 padding-left: 10px;
             }
-            .newslide,
-            .newslide .swiper-container,
-            .newslide .swiper-slide {
-                height: 440px !important;
-            }
-            .offerslidernew {
-                width: 92% !important;
-                max-width: 92% !important;
-                padding: 20px 18px !important;
-            }
-            .offerslidernew .head1 {
-                font-size: clamp(1.45rem, 4vw, 2.2rem) !important;
-                line-height: 1.25 !important;
-            }
-            .offerslidernew .subhead1 {
-                font-size: clamp(1rem, 2.5vw, 1.3rem) !important;
-            }
             .shi-top-b ul.spi-topleft,
             .shi-top-b ul.spi-topright {
                 justify-content: center;
                 flex-wrap: wrap;
                 gap: 8px;
-            }
-            ul.tourlist,
-            ul.shi-destinationlist {
-                grid-template-columns: repeat(2, 1fr) !important;
-            }
-            .shi-padleft {
-                padding-left: 15px !important;
-            }
-        }
-        @media (max-width: 575.98px) {
-            .newslide,
-            .newslide .swiper-container,
-            .newslide .swiper-slide {
-                height: 360px !important;
-            }
-            ul.tourlist,
-            ul.shi-destinationlist {
-                grid-template-columns: 1fr !important;
-            }
-            .popupsliderblk .swiper-button-next,
-            .popupsliderblk .swiper-button-prev {
-                width: 34px !important;
-                height: 34px !important;
-            }
-            .shi-btmstrip {
-                padding: 40px 0 32px !important;
             }
         }
     </style>
