@@ -79,7 +79,7 @@ return [
             'title' => 'Lhasa',
             'subtitle' => '3,650m • Potala Palace, Jokhang & Monastery Paths',
             'description' => 'Explore the spiritual capital of Tibet with Potala Palace hillside walks, Barkhor kora, and Sera & Drepung monastery trails.',
-            'image' => 'https://images.unsplash.com/photo-1589308078059-be1415eab4c3?auto=format&fit=crop&w=800&q=80',
+            'image' => 'img/Potala.webp',
             'tour_codes' => ['T-001', 'T-006', 'T-009'],
         ],
         [
@@ -87,7 +87,7 @@ return [
             'title' => 'Nyingchi & Yarlung Canyon',
             'subtitle' => '3,100m • Basongcuo Lake & Great Cypress Reserve',
             'description' => 'Lush forested valleys, riverside village walks, and Namcha Barwa viewpoints in Tibet’s green south-east.',
-            'image' => 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=800&q=80',
+            'image' => 'img/Nyingchi.webp',
             'tour_codes' => ['T-002', 'T-008', 'T-009'],
         ],
         [
@@ -95,7 +95,7 @@ return [
             'title' => 'Yamdrok Lake & Gyantse',
             'subtitle' => '4,400–4,700m • Holy Turquoise Lake & Pelkor Chode',
             'description' => 'Shoreline trails and hillside ridge viewpoints over Yamdrok Yumtso, paired with Gyantse’s historic Kumbum Stupa.',
-            'image' => 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=800&q=80',
+            'image' => 'img/Yamdorklake.webp',
             'tour_codes' => ['T-003', 'T-005', 'T-009'],
         ],
         [
@@ -103,7 +103,7 @@ return [
             'title' => 'Namtso Lake',
             'subtitle' => '4,718m • Damxung Meadows & Tashi Dor Peninsula',
             'description' => 'Moderate-to-challenging sacred-lake trek across Damxung meadows and high-pass trails to Tashi Dor peninsula.',
-            'image' => 'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=800&q=80',
+            'image' => 'img/Namtsolake.webp',
             'tour_codes' => ['T-004', 'T-009'],
         ],
         [
@@ -111,7 +111,7 @@ return [
             'title' => 'Everest Base Camp & Shigatse',
             'subtitle' => '5,200m • Rongbuk Monastery & Tashilhunpo',
             'description' => 'Combine gentle high-altitude walks near Everest North Base Camp with Shigatse’s Tashilhunpo Monastery.',
-            'image' => 'https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=800&q=80',
+            'image' => 'img/mteverest%20.webp',
             'tour_codes' => ['T-005', 'T-009'],
         ],
         [
@@ -119,7 +119,7 @@ return [
             'title' => 'Mount Kailash & Ngari',
             'subtitle' => '4,500m+ • Darchen, Drirapuk & Dolma La Pass',
             'description' => 'The sacred 3-day kora pilgrimage around Mount Kailash across Dolma La pass via Drirapuk and Zutrulpu.',
-            'image' => 'https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?auto=format&fit=crop&w=800&q=80',
+            'image' => 'img/Tibetannomad%20.webp',
             'tour_codes' => ['T-007'],
         ],
     ],

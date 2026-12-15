@@ -36,7 +36,7 @@
 
                 @foreach($destinations as $destination)
                     <div class="view view-tenth">
-                        <img src="{{ $destination['image'] }}" alt="{{ $destination['title'] }}" title="{{ $destination['title'] }}" />
+                        <img src="{{ str_starts_with($destination['image'], 'http') ? $destination['image'] : asset($destination['image']) }}" alt="{{ $destination['title'] }}" title="{{ $destination['title'] }}" />
                         <div class="shi-hname">
                             <a href="{{ route('tours.index', ['destination' => $destination['slug']]) }}">{{ $destination['title'] }}</a>
                         </div>
