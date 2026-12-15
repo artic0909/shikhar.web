@@ -60,7 +60,87 @@
                         <div class="head1">Ganden to Samye &amp; Himalayan Treks</div>
                         <div class="subhead1">Walk Ancient Pilgrim Trails Across the Tibetan Plateau</div>
                         <div class="ptxt">Full Camp Logistics, Yak Support &amp; Acclimatization-Smart Trekking Routes</div>
-                        <div class="sbtns"><a href="#">View Trekking Tours</a></div>
+                        <div class="sbtns"><a href="{{ route('tours.trekking') }}">View Trekking Tours</a></div>
+                    </div>
+                </div>
+
+                <div class="swiper-slide" style="background-image:url({{ asset('img/Potala.webp') }});">
+                    <div class="backoverlay"></div>
+                    <div class="offerslidernew">
+                        <div class="head1">Potala Palace &amp; Lhasa Heritage</div>
+                        <div class="subhead1">Heart of Tibetan Culture &amp; Spiritual History</div>
+                        <div class="ptxt">Gentle Acclimatization Walks &bull; Jokhang Temple &bull; Barkhor Kora</div>
+                        <div class="sbtns"><a href="{{ route('tours.show', 'lhasa-easy-hikes') }}">View Lhasa Tours</a></div>
+                    </div>
+                </div>
+
+                <div class="swiper-slide" style="background-image:url({{ asset('img/' . rawurlencode('mteverest .webp')) }});">
+                    <div class="backoverlay"></div>
+                    <div class="offerslidernew">
+                        <div class="head1">Mount Everest North Base Camp</div>
+                        <div class="subhead1">Rongbuk Monastery &amp; High Himalayan Panoramas</div>
+                        <div class="ptxt">7-Day Shigatse Loop &amp; Overland Crossings to 5,200m</div>
+                        <div class="sbtns"><a href="{{ route('tours.show', 'everest-base-camp-shigatse-loop') }}">View Everest Tour</a></div>
+                    </div>
+                </div>
+
+                <div class="swiper-slide" style="background-image:url({{ asset('img/Yamdorklake.webp') }});">
+                    <div class="backoverlay"></div>
+                    <div class="offerslidernew">
+                        <div class="head1">Yamdrok Yumtso Holy Lake</div>
+                        <div class="subhead1">Turquoise Waters &amp; Scenic Ridge Viewpoints</div>
+                        <div class="ptxt">4-Day Lakeside Circuit Walk &amp; Gyantse Pelkor Chode</div>
+                        <div class="sbtns"><a href="{{ route('tours.show', 'yamdrok-lake-circuit-walk') }}">View Yamdrok Walk</a></div>
+                    </div>
+                </div>
+
+                <div class="swiper-slide" style="background-image:url({{ asset('img/Namtsolake.webp') }});">
+                    <div class="backoverlay"></div>
+                    <div class="offerslidernew">
+                        <div class="head1">Namtso Heavenly Lake Trek</div>
+                        <div class="subhead1">Damxung Alpine Meadows &amp; Tashi Dor Peninsula</div>
+                        <div class="ptxt">6-Day High-Altitude Sacred Lake Expedition</div>
+                        <div class="sbtns"><a href="{{ route('tours.show', 'namtso-lake-trek') }}">View Namtso Trek</a></div>
+                    </div>
+                </div>
+
+                <div class="swiper-slide" style="background-image:url({{ asset('img/Nyingchi.webp') }});">
+                    <div class="backoverlay"></div>
+                    <div class="offerslidernew">
+                        <div class="head1">Nyingchi Forest &amp; Lake Trails</div>
+                        <div class="subhead1">Basongcuo Lake &amp; Great Cypress Reserve</div>
+                        <div class="ptxt">Mild-Altitude Green Valleys &amp; Yarlung Tsangpo Canyon</div>
+                        <div class="sbtns"><a href="{{ route('tours.show', 'nyingchi-forest-lake-trails') }}">View Nyingchi Trails</a></div>
+                    </div>
+                </div>
+
+                <div class="swiper-slide" style="background-image:url({{ asset('img/TashiLhunpomonastery.webp') }});">
+                    <div class="backoverlay"></div>
+                    <div class="offerslidernew">
+                        <div class="head1">Tashilhunpo &amp; Yarlung Heritage</div>
+                        <div class="subhead1">Ancient Monasteries &amp; Canyon Trails</div>
+                        <div class="ptxt">Curated Cultural Routes Across Shigatse, Gyantse &amp; Tsedang</div>
+                        <div class="sbtns"><a href="{{ route('tours.special') }}">View Cultural Routes</a></div>
+                    </div>
+                </div>
+
+                <div class="swiper-slide" style="background-image:url({{ asset('img/labrang-monastey.webp') }});">
+                    <div class="backoverlay"></div>
+                    <div class="offerslidernew">
+                        <div class="head1">Monastery Circuits &amp; Pilgrimages</div>
+                        <div class="subhead1">Walk Ancient Pilgrim Paths with Local Tibetan Guides</div>
+                        <div class="ptxt">Authentic Encounters &bull; All Tibet Travel Permits Included</div>
+                        <div class="sbtns"><a href="{{ route('tours.index') }}">Explore All Tours</a></div>
+                    </div>
+                </div>
+
+                <div class="swiper-slide" style="background-image:url({{ asset('img/' . rawurlencode('Tibetannomad .webp')) }});">
+                    <div class="backoverlay"></div>
+                    <div class="offerslidernew">
+                        <div class="head1">Highland Nomads &amp; Grand Circuits</div>
+                        <div class="subhead1">12-Day Grand Tibet Trekking &amp; Overland Journey</div>
+                        <div class="ptxt">Ganden&ndash;Samye &bull; Namtso &bull; Yamdrok &bull; Everest &bull; Nyingchi</div>
+                        <div class="sbtns"><a href="{{ route('tours.show', 'grand-tibet-trekking-circuit') }}">View Grand Circuit</a></div>
                     </div>
                 </div>
             </div>
