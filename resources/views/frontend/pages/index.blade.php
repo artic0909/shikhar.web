@@ -4,7 +4,7 @@
     <div class="newslide">
         <div class="swiper-container">
             <div class="swiper-wrapper">
-                <div class="swiper-slide" style="background-image:url({{ asset('img/hero1.jpeg') }});">
+                <div class="swiper-slide" style="background-image:url({{ asset('img/hero1.webp') }});">
                     <div class="backoverlay"></div>
                     <div class="offerslidernew">
                         <div class="head1">Journey Across the Roof of the World</div>
@@ -14,7 +14,7 @@
                     </div>
                 </div>
 
-                <div class="swiper-slide" style="background-image:url({{ asset('img/hero2.jpeg') }});">
+                <div class="swiper-slide" style="background-image:url({{ asset('img/hero2.webp') }});">
                     <div class="backoverlay"></div>
                     <div class="offerslidernew">
                         <div class="head1">Mount Kailash &amp; Lake Manasarovar Yatra</div>
@@ -24,7 +24,7 @@
                     </div>
                 </div>
 
-                <div class="swiper-slide" style="background-image:url({{ asset('img/hero3.jpeg') }});">
+                <div class="swiper-slide" style="background-image:url({{ asset('img/hero3.webp') }});">
                     <div class="backoverlay"></div>
                     <div class="offerslidernew">
                         <div class="head1">Everest North Face &amp; Rongbuk Valley</div>
@@ -34,7 +34,7 @@
                     </div>
                 </div>
 
-                <div class="swiper-slide" style="background-image:url({{ asset('img/hero4.jpeg') }});">
+                <div class="swiper-slide" style="background-image:url({{ asset('img/hero4.webp') }});">
                     <div class="backoverlay"></div>
                     <div class="offerslidernew">
                         <div class="head1">Timeless Monasteries &amp; Living Traditions</div>
@@ -44,7 +44,7 @@
                     </div>
                 </div>
 
-                <div class="swiper-slide" style="background-image:url({{ asset('img/hero5.jpeg') }});">
+                <div class="swiper-slide" style="background-image:url({{ asset('img/hero5.webp') }});">
                     <div class="backoverlay"></div>
                     <div class="offerslidernew">
                         <div class="head1">Sacred Alpine Lakes &amp; Mountain Passes</div>
@@ -54,7 +54,7 @@
                     </div>
                 </div>
 
-                <div class="swiper-slide" style="background-image:url({{ asset('img/hero6.jpeg') }});">
+                <div class="swiper-slide" style="background-image:url({{ asset('img/hero6.webp') }});">
                     <div class="backoverlay"></div>
                     <div class="offerslidernew">
                         <div class="head1">Ganden to Samye &amp; Himalayan Treks</div>
@@ -145,66 +145,66 @@
                         <div class="swiper-wrapper">
                             <div class="swiper-slide">
                                 <div class="edublk">
-                                    <a href="#">
+                                    <a href="{{ route('tours.kailash') }}">
                                         <div class="overleynew">
                                             <div class="thhead">Sacred Kailash Kora</div>
                                         </div>
-                                        <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=600&q=80" alt="Sacred Kailash Kora" />
+                                        <img src="{{ asset('img/' . rawurlencode('mteverest .webp')) }}" alt="Sacred Kailash Kora" />
                                     </a>
                                 </div>
                             </div>
 
                             <div class="swiper-slide">
                                 <div class="edublk">
-                                    <a href="#">
+                                    <a href="{{ route('tours.special') }}">
                                         <div class="overleynew">
                                             <div class="thhead">Monastery &amp; Heritage</div>
                                         </div>
-                                        <img src="https://images.unsplash.com/photo-1589308078059-be1415eab4c3?auto=format&fit=crop&w=600&q=80" alt="Monastery & Heritage" />
+                                        <img src="{{ asset('img/Potala.webp') }}" alt="Monastery & Heritage" />
                                     </a>
                                 </div>
                             </div>
 
                             <div class="swiper-slide">
                                 <div class="edublk">
-                                    <a href="#">
+                                    <a href="{{ route('tours.overland') }}">
                                         <div class="overleynew">
                                             <div class="thhead">Overland 4x4 Routes</div>
                                         </div>
-                                        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=600&q=80" alt="Overland 4x4 Routes" />
+                                        <img src="{{ asset('img/' . rawurlencode('Tibetannomad .webp')) }}" alt="Overland 4x4 Routes" />
                                     </a>
                                 </div>
                             </div>
 
                             <div class="swiper-slide">
                                 <div class="edublk">
-                                    <a href="#">
+                                    <a href="{{ route('tours.trekking') }}">
                                         <div class="overleynew">
                                             <div class="thhead">High-Altitude Treks</div>
                                         </div>
-                                        <img src="https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=600&q=80" alt="High-Altitude Treks" />
+                                        <img src="{{ asset('img/TashiLhunpomonastery.webp') }}" alt="High-Altitude Treks" />
                                     </a>
                                 </div>
                             </div>
 
                             <div class="swiper-slide">
                                 <div class="edublk">
-                                    <a href="#">
+                                    <a href="{{ route('themes.index') }}">
                                         <div class="overleynew">
                                             <div class="thhead">Photography Expeditions</div>
                                         </div>
-                                        <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=600&q=80" alt="Photography Expeditions" />
+                                        <img src="{{ asset('img/Nyingchi.webp') }}" alt="Photography Expeditions" />
                                     </a>
                                 </div>
                             </div>
 
                             <div class="swiper-slide">
                                 <div class="edublk">
-                                    <a href="#">
+                                    <a href="{{ route('tours.index', ['destination' => 'yamdrok-gyantse']) }}">
                                         <div class="overleynew">
                                             <div class="thhead">Alpine Lakes &amp; Passes</div>
                                         </div>
-                                        <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=600&q=80" alt="Alpine Lakes & Passes" />
+                                        <img src="{{ asset('img/Yamdorklake.webp') }}" alt="Alpine Lakes & Passes" />
                                     </a>
                                 </div>
                             </div>
@@ -227,40 +227,40 @@
             <ul class="tourlist">
                 <li>
                     <div class="tourinner">
-                        <a href="#">
-                            <img src="https://images.unsplash.com/photo-1589308078059-be1415eab4c3?auto=format&fit=crop&w=800&q=80" alt="Lhasa Heritage & Yamdrok Explorer" />
+                        <a href="{{ route('tours.show', 'lhasa-easy-hikes') }}">
+                            <img src="{{ asset('img/Potala.webp') }}" alt="Lhasa Heritage & Yamdrok Explorer" />
                         </a>
                         <div class="shi-tourcontentblk">
                             <div class="shi-durationinner">6 Days / 5 Nights</div>
-                            <div class="shi-theadinner"><a href="#">Lhasa Heritage &amp; Yamdrok Explorer</a></div>
+                            <div class="shi-theadinner"><a href="{{ route('tours.show', 'lhasa-easy-hikes') }}">Lhasa Heritage &amp; Yamdrok Explorer</a></div>
                             <p class="shi-textinner">Potala Palace &rarr; Jokhang Temple &rarr; Sera Monastery &rarr; Yamdrok Turquoise Lake &rarr; Karola Glacier</p>
-                            <a href="#" class="shi-btn btncol">Book Now</a>
+                            <a href="{{ route('tours.show', 'lhasa-easy-hikes') }}" class="shi-btn btncol">Book Now</a>
                         </div>
                     </div>
                 </li>
                 <li>
                     <div class="tourinner">
-                        <a href="#">
-                            <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=800&q=80" alt="Trans-Himalayan Kathmandu to Lhasa" />
+                        <a href="{{ route('tours.show', 'everest-base-camp-shigatse-loop') }}">
+                            <img src="{{ asset('img/' . rawurlencode('mteverest .webp')) }}" alt="Trans-Himalayan Kathmandu to Lhasa" />
                         </a>
                         <div class="shi-tourcontentblk">
                             <div class="shi-durationinner">9 Days / 8 Nights</div>
-                            <div class="shi-theadinner"><a href="#">Trans-Himalayan Kathmandu to Lhasa</a></div>
+                            <div class="shi-theadinner"><a href="{{ route('tours.show', 'everest-base-camp-shigatse-loop') }}">Trans-Himalayan Kathmandu to Lhasa</a></div>
                             <p class="shi-textinner">Kathmandu &rarr; Gyirong Valley &rarr; Tingri &rarr; Everest Base Camp &rarr; Shigatse &rarr; Lhasa</p>
-                            <a href="#" class="shi-btn btncol">Book Now</a>
+                            <a href="{{ route('tours.show', 'everest-base-camp-shigatse-loop') }}" class="shi-btn btncol">Book Now</a>
                         </div>
                     </div>
                 </li>
                 <li>
                     <div class="tourinner">
-                        <a href="#">
-                            <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=800&q=80" alt="Namtso Lake & Ganden Trail" />
+                        <a href="{{ route('tours.show', 'namtso-lake-trek') }}">
+                            <img src="{{ asset('img/Namtsolake.webp') }}" alt="Namtso Lake & Ganden Trail" />
                         </a>
                         <div class="shi-tourcontentblk">
                             <div class="shi-durationinner">7 Days / 6 Nights</div>
-                            <div class="shi-theadinner"><a href="#">Namtso Heavenly Lake &amp; Ganden Trail</a></div>
+                            <div class="shi-theadinner"><a href="{{ route('tours.show', 'namtso-lake-trek') }}">Namtso Heavenly Lake &amp; Ganden Trail</a></div>
                             <p class="shi-textinner">Lhasa &rarr; Ganden Monastery Kora &rarr; Yangpachen Hot Springs &rarr; Namtso Lake Shore</p>
-                            <a href="#" class="shi-btn btncol">Book Now</a>
+                            <a href="{{ route('tours.show', 'namtso-lake-trek') }}" class="shi-btn btncol">Book Now</a>
                         </div>
                     </div>
                 </li>
@@ -277,40 +277,40 @@
             <ul class="tourlist">
                 <li>
                     <div class="tourinner">
-                        <a href="#">
-                            <img src="https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?auto=format&fit=crop&w=800&q=80" alt="Mount Kailash Kora" />
+                        <a href="{{ route('tours.show', 'mount-kailash-kora-pilgrimage-trek') }}">
+                            <img src="{{ asset('img/' . rawurlencode('Tibetannomad .webp')) }}" alt="Mount Kailash Kora" />
                         </a>
                         <div class="shi-tourcontentblk">
-                            <div class="shi-durationinner">15 Days / 14 Nights</div>
-                            <div class="shi-theadinner"><a href="#">Mount Kailash &amp; Manasarovar Kora</a></div>
+                            <div class="shi-durationinner">9 Days / 8 Nights</div>
+                            <div class="shi-theadinner"><a href="{{ route('tours.show', 'mount-kailash-kora-pilgrimage-trek') }}">Mount Kailash &amp; Manasarovar Kora</a></div>
                             <p class="shi-textinner">Lhasa &rarr; Shigatse &rarr; Saga &rarr; Lake Manasarovar &rarr; Darchen &rarr; 3-Day Kailash Parikrama</p>
-                            <a href="#" class="shi-btn btncol">Book Now</a>
+                            <a href="{{ route('tours.show', 'mount-kailash-kora-pilgrimage-trek') }}" class="shi-btn btncol">Book Now</a>
                         </div>
                     </div>
                 </li>
                 <li class="applytri">
                     <div class="tourinner">
-                        <a href="#">
-                            <img src="https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=800&q=80" alt="Ganden to Samye Trek" />
+                        <a href="{{ route('tours.show', 'ganden-to-samye-valley-trek') }}">
+                            <img src="{{ asset('img/labrang-monastey.webp') }}" alt="Ganden to Samye Trek" />
                         </a>
                         <div class="shi-tourcontentblk">
-                            <div class="shi-durationinner">10 Days / 9 Nights</div>
-                            <div class="shi-theadinner"><a href="#">Ganden to Samye Monastery Trek</a></div>
-                            <p class="shi-textinner">Lhasa &rarr; Ganden Monastery &rarr; Chitu La Pass (5,100m) &rarr; Samye &rarr; Tsedang</p>
-                            <a href="#" class="shi-btn btncol">Book Now</a>
+                            <div class="shi-durationinner">5 Days / 4 Nights</div>
+                            <div class="shi-theadinner"><a href="{{ route('tours.show', 'ganden-to-samye-valley-trek') }}">Ganden to Samye Monastery Trek</a></div>
+                            <p class="shi-textinner">Lhasa &rarr; Ganden Monastery &rarr; High Pass &rarr; Samye &rarr; Tsedang</p>
+                            <a href="{{ route('tours.show', 'ganden-to-samye-valley-trek') }}" class="shi-btn btncol">Book Now</a>
                         </div>
                     </div>
                 </li>
                 <li>
                     <div class="tourinner">
-                        <a href="#">
-                            <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=800&q=80" alt="Everest Kangshung Face" />
+                        <a href="{{ route('tours.show', 'grand-tibet-trekking-circuit') }}">
+                            <img src="{{ asset('img/' . rawurlencode('mteverest .webp')) }}" alt="Grand Tibet Trekking Circuit" />
                         </a>
                         <div class="shi-tourcontentblk">
-                            <div class="shi-durationinner">18 Days / 17 Nights</div>
-                            <div class="shi-theadinner"><a href="#">Everest Kangshung East Face Trek</a></div>
-                            <p class="shi-textinner">Lhasa &rarr; Kharta Valley &rarr; Shao La &rarr; Pethang Ringmo &rarr; Kangshung Base</p>
-                            <a href="#" class="shi-btn btncol">Book Now</a>
+                            <div class="shi-durationinner">12 Days / 11 Nights</div>
+                            <div class="shi-theadinner"><a href="{{ route('tours.show', 'grand-tibet-trekking-circuit') }}">Grand Tibet Trekking Circuit</a></div>
+                            <p class="shi-textinner">Lhasa &rarr; Ganden&ndash;Samye &rarr; Namtso &rarr; Yamdrok &rarr; Shigatse &rarr; EBC &rarr; Nyingchi</p>
+                            <a href="{{ route('tours.show', 'grand-tibet-trekking-circuit') }}" class="shi-btn btncol">Book Now</a>
                         </div>
                     </div>
                 </li>
@@ -331,40 +331,40 @@
             <ul class="tourlist">
                 <li>
                     <div class="tourinner">
-                        <a href="#">
-                            <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=800&q=80" alt="Nyingchi & Basum Tso" />
+                        <a href="{{ route('tours.show', 'nyingchi-forest-lake-trails') }}">
+                            <img src="{{ asset('img/Nyingchi.webp') }}" alt="Nyingchi & Basum Tso" />
                         </a>
                         <div class="shi-tourcontentblk">
-                            <div class="shi-durationinner">7 Days / 6 Nights</div>
-                            <div class="shi-theadinner"><a href="#">Nyingchi Forests &amp; Basum Tso Lake</a></div>
-                            <p class="shi-textinner">Lhasa &rarr; Basum Tso &rarr; Lulang Forest &rarr; Yarlung Tsangpo Grand Canyon</p>
-                            <a href="#" class="shi-btn btncol">Book Now</a>
+                            <div class="shi-durationinner">5 Days / 4 Nights</div>
+                            <div class="shi-theadinner"><a href="{{ route('tours.show', 'nyingchi-forest-lake-trails') }}">Nyingchi Forests &amp; Basongcuo Lake</a></div>
+                            <p class="shi-textinner">Lhasa &rarr; Nyingchi &rarr; Basongcuo Lake &rarr; Great Cypress Reserve &rarr; Lhasa</p>
+                            <a href="{{ route('tours.show', 'nyingchi-forest-lake-trails') }}" class="shi-btn btncol">Book Now</a>
                         </div>
                     </div>
                 </li>
                 <li class="applytri">
                     <div class="tourinner">
-                        <a href="#">
-                            <img src="https://images.unsplash.com/photo-1526772662000-3f88f10405ff?auto=format&fit=crop&w=800&q=80" alt="Tsedang & Yarlung Valley" />
+                        <a href="{{ route('tours.show', 'yarlung-tsangpo-canyon-hike') }}">
+                            <img src="{{ asset('img/TashiLhunpomonastery.webp') }}" alt="Yarlung Tsangpo Canyon Hike" />
                         </a>
                         <div class="shi-tourcontentblk">
                             <div class="shi-durationinner">6 Days / 5 Nights</div>
-                            <div class="shi-theadinner"><a href="#">Yarlung Valley &amp; Samye Heritage</a></div>
-                            <p class="shi-textinner">Lhasa &rarr; Yumbulagang Palace &rarr; Samye Monastery &rarr; Yamdrok Lake</p>
-                            <a href="#" class="shi-btn btncol">Book Now</a>
+                            <div class="shi-theadinner"><a href="{{ route('tours.show', 'yarlung-tsangpo-canyon-hike') }}">Yarlung Tsangpo Canyon &amp; Samye</a></div>
+                            <p class="shi-textinner">Lhasa &rarr; Nyingchi &rarr; Yarlung Tsangpo Canyon &rarr; Gyatsa &rarr; Tsedang</p>
+                            <a href="{{ route('tours.show', 'yarlung-tsangpo-canyon-hike') }}" class="shi-btn btncol">Book Now</a>
                         </div>
                     </div>
                 </li>
                 <li>
                     <div class="tourinner">
-                        <a href="#">
-                            <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80" alt="Saga Dawa Festival" />
+                        <a href="{{ route('tours.show', 'yamdrok-lake-circuit-walk') }}">
+                            <img src="{{ asset('img/Yamdorklake.webp') }}" alt="Yamdrok Lake Circuit Walk" />
                         </a>
                         <div class="shi-tourcontentblk">
-                            <div class="shi-durationinner">14 Days / 13 Nights</div>
-                            <div class="shi-theadinner"><a href="#">Saga Dawa Festival &amp; Kailash Tour</a></div>
-                            <p class="shi-textinner">Lhasa &rarr; Gyantse &rarr; Tarboche Flagpole Ceremony &rarr; Kailash Kora</p>
-                            <a href="#" class="shi-btn btncol">Book Now</a>
+                            <div class="shi-durationinner">4 Days / 3 Nights</div>
+                            <div class="shi-theadinner"><a href="{{ route('tours.show', 'yamdrok-lake-circuit-walk') }}">Yamdrok Lake Circuit &amp; Gyantse</a></div>
+                            <p class="shi-textinner">Lhasa &rarr; Yamdrok Lake &rarr; Pelkor Chode Monastery &rarr; Lhasa</p>
+                            <a href="{{ route('tours.show', 'yamdrok-lake-circuit-walk') }}" class="shi-btn btncol">Book Now</a>
                         </div>
                     </div>
                 </li>
@@ -412,48 +412,48 @@
                 <li>
                     <div class="shi-destiblk">
                         <div class="shi-destiheading">
-                            <a href="#">Lhasa &amp; Potala</a>
+                            <a href="{{ route('tours.index', ['destination' => 'lhasa']) }}">Lhasa &amp; Potala</a>
                         </div>
                         <div class="imgblk">
-                            <a href="#">
-                                <img src="https://images.unsplash.com/photo-1589308078059-be1415eab4c3?auto=format&fit=crop&w=700&q=80" alt="Lhasa & Potala" />
+                            <a href="{{ route('tours.index', ['destination' => 'lhasa']) }}">
+                                <img src="{{ asset('img/Potala.webp') }}" alt="Lhasa & Potala" />
                             </a>
                         </div>
                         <p>Explore the iconic Potala Palace, Jokhang Temple, and vibrant Barkhor pilgrim circuit in the cultural heart of Tibet...</p>
                         <div class="shi-stip">
-                            <div class="blk"><a href="#">View All Packages</a></div>
+                            <div class="blk"><a href="{{ route('tours.index', ['destination' => 'lhasa']) }}">View All Packages</a></div>
                         </div>
                     </div>
                 </li>
                 <li>
                     <div class="shi-destiblk">
                         <div class="shi-destiheading">
-                            <a href="#">Mount Kailash</a>
+                            <a href="{{ route('tours.index', ['destination' => 'mount-kailash']) }}">Mount Kailash</a>
                         </div>
                         <div class="imgblk">
-                            <a href="#">
-                                <img src="https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?auto=format&fit=crop&w=700&q=80" alt="Mount Kailash" />
+                            <a href="{{ route('tours.index', ['destination' => 'mount-kailash']) }}">
+                                <img src="{{ asset('img/Namtsolake.webp') }}" alt="Mount Kailash" />
                             </a>
                         </div>
                         <p>Embark on the sacred 52-km parikrama around Mount Kailash and reflect beside the tranquil shores of Lake Manasarovar...</p>
                         <div class="shi-stip">
-                            <div class="blk"><a href="#">View All Packages</a></div>
+                            <div class="blk"><a href="{{ route('tours.index', ['destination' => 'mount-kailash']) }}">View All Packages</a></div>
                         </div>
                     </div>
                 </li>
                 <li>
                     <div class="shi-destiblk">
                         <div class="shi-destiheading">
-                            <a href="#">Everest North Camp</a>
+                            <a href="{{ route('tours.index', ['destination' => 'everest-shigatse']) }}">Everest North Camp</a>
                         </div>
                         <div class="imgblk">
-                            <a href="#">
-                                <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=700&q=80" alt="Everest North Camp" />
+                            <a href="{{ route('tours.index', ['destination' => 'everest-shigatse']) }}">
+                                <img src="{{ asset('img/' . rawurlencode('mteverest .webp')) }}" alt="Everest North Camp" />
                             </a>
                         </div>
                         <p>Drive across sweeping Himalayan passes to Rongbuk Monastery and witness sunrise over the towering north face of Everest...</p>
                         <div class="shi-stip">
-                            <div class="blk"><a href="#">View All Packages</a></div>
+                            <div class="blk"><a href="{{ route('tours.index', ['destination' => 'everest-shigatse']) }}">View All Packages</a></div>
                         </div>
                     </div>
                 </li>
