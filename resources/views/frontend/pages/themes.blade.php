@@ -37,8 +37,9 @@
                 @foreach($themes as $theme)
                     <div class="view view-fifth">
                         <img src="{{ asset($theme['image']) }}" alt="{{ $theme['title'] }}" title="{{ $theme['title'] }}" />
-                        <div class="shi-hname">
+                        <div class="shi-hname" style="display: flex; align-items: center; justify-content: space-between; padding: 8px 12px;">
                             <a href="{{ route('themes.show', $theme['slug']) }}">{{ $theme['title'] }}</a>
+                            <span class="badge" style="background: #FAD216; color: #1e293b; font-weight: 700; font-size: 11px;">{{ $theme['tour_count'] ?? 0 }} Tours</span>
                         </div>
                         <div class="mask">
                             <h2 title="{{ $theme['title'] }}">
