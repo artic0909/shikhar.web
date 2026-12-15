@@ -6,9 +6,53 @@ use App\Http\Controllers\Controller;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Collection;
 
 class IndexController extends Controller
 {
+    /**
+     * Load the parsed theme & tour catalog from storage/app/tibet_themes.json.
+     *
+     * @return array{themes: Collection, tours: Collection}
+     */
+    private function loadThemeCatalog(): array
+    {
+        $path = storage_path('app/tibet_themes.json');
+        $data = file_exists($path) ? json_decode((string) file_get_contents($path), true) : [];
+
+        $themes = collect($data['themes'] ?? []);
+        $tours = collect($data['tours'] ?? []);
+
+        if ($tours->isEmpty()) {
+            $tours = collect(config('tibet_tours.tours', []));
+        }
+        if ($themes->isEmpty()) {
+            $themes = collect(config('tibet_tours.themes', []));
+        }
+
+        return ['themes' => $themes, 'tours' => $tours];
+    }
+
+    /**
+     * Paginate a collection of tours cleanly for shikhar.com-style listing views.
+     */
+    private function paginateTours(Collection $items, Request $request, int $perPage = 6): LengthAwarePaginator
+    {
+        $currentPage = LengthAwarePaginator::resolveCurrentPage();
+        $values = $items->values();
+
+        return new LengthAwarePaginator(
+            $values->forPage($currentPage, $perPage)->values(),
+            $values->count(),
+            $perPage,
+            $currentPage,
+            [
+                'path' => $request->url(),
+                'query' => $request->query(),
+            ]
+        );
+    }
+
     /**
      * Display the frontend home page.
      */
@@ -62,8 +106,32 @@ class IndexController extends Controller
      */
     public function themes(): View
     {
+        $catalog = $this->loadThemeCatalog();
+
         return view('frontend.pages.themes', [
-            'themes' => config('tibet_tours.themes'),
+            'themes' => $catalog['themes']->all(),
+        ]);
+    }
+
+    /**
+     * Display a single Trip Theme page (shikhar.com/tribal-tour-in-india UI).
+     */
+    public function themeDetail(Request $request, string $slug): View
+    {
+        $catalog = $this->loadThemeCatalog();
+        $theme = $catalog['themes']->firstWhere('slug', $slug);
+        abort_if(! $theme, 404);
+
+        $tours = $catalog['tours']->where('theme_slug', $slug);
+
+        return view('frontend.pages.tours', [
+            'paginator' => $this->paginateTours($tours, $request, 6),
+            'pageTitle' => $theme['title'],
+            'pageIntro' => $theme['intro'] ?? $theme['description'],
+            'pageMoreIntro' => $theme['moretext'] ?? '',
+            'breadcrumbParent' => ['label' => 'Trip Themes', 'url' => route('themes.index')],
+            'themes' => $catalog['themes']->all(),
+            'destinations' => config('tibet_tours.destinations'),
         ]);
     }
 
@@ -82,34 +150,38 @@ class IndexController extends Controller
      */
     public function tours(Request $request, ?string $category = null): View
     {
-        $allTours = collect(config('tibet_tours.tours'));
-        $pageTitle = 'Tibet Tours & Trekking Packages';
-        $pageIntro = 'Tibet offers trekking and hiking for every level, from gentle monastery and lakeside walks to classic valley pass treks and multi-day sacred mountain circuits.';
+        $catalog = $this->loadThemeCatalog();
+        $allTours = $catalog['tours'];
+        $pageTitle = 'Tibet Tours & Packages';
+        $pageIntro = 'Tibet offers journeys for every traveler, from gentle monastery and lakeside walks to classic valley pass treks, cycling routes, festival tours, and sacred mountain circuits.';
 
         if ($category) {
-            $allTours = $allTours->filter(fn ($tour) => in_array($category, $tour['categories'], true));
-            $titles = [
-                'trekking' => 'Tibet Trekking & Hiking',
-                'kailash' => 'Mount Kailash Yatra & Pilgrimage',
-                'special' => 'Special Cultural & Lake Tours',
-                'overland' => 'Overland Tibet Expeditions',
+            $categoryMap = [
+                'trekking' => ['title' => 'Tibet Trekking & Hiking', 'theme_slug' => 'trekking-and-hiking'],
+                'kailash' => ['title' => 'Mount Kailash Yatra & Pilgrimage', 'theme_slug' => 'religious-spiritual-tours'],
+                'special' => ['title' => 'Special Cultural & Festival Tours', 'theme_slug' => 'fairs-and-festivals'],
+                'overland' => ['title' => 'China National Highway 318 & Overland', 'theme_slug' => 'china-national-highway-318'],
             ];
-            $pageTitle = $titles[$category] ?? $pageTitle;
+            if (isset($categoryMap[$category])) {
+                $pageTitle = $categoryMap[$category]['title'];
+                $allTours = $allTours->filter(fn ($tour) => ($tour['theme_slug'] ?? '') === $categoryMap[$category]['theme_slug'] || stripos($tour['title'] . ' ' . $tour['route'], $category) !== false);
+            }
         }
 
         if ($themeSlug = $request->query('theme')) {
-            $theme = collect(config('tibet_tours.themes'))->firstWhere('slug', $themeSlug);
+            $theme = $catalog['themes']->firstWhere('slug', $themeSlug);
             if ($theme) {
-                $allTours = $allTours->whereIn('code', $theme['tour_codes']);
+                $allTours = $allTours->where('theme_slug', $themeSlug);
                 $pageTitle = $theme['title'];
-                $pageIntro = $theme['description'];
+                $pageIntro = $theme['intro'] ?? $theme['description'];
             }
         }
 
         if ($destSlug = $request->query('destination')) {
             $dest = collect(config('tibet_tours.destinations'))->firstWhere('slug', $destSlug);
             if ($dest) {
-                $allTours = $allTours->whereIn('code', $dest['tour_codes']);
+                $keyword = strtolower(explode(' ', $dest['title'])[0]);
+                $allTours = $allTours->filter(fn ($t) => str_contains(strtolower($t['title'] . ' ' . $t['route'] . ' ' . $t['highlights']), $keyword));
                 $pageTitle = $dest['title'] . ' Tours';
                 $pageIntro = $dest['description'];
             }
@@ -117,7 +189,7 @@ class IndexController extends Controller
 
         if ($daysRange = $request->query('days')) {
             $allTours = $allTours->filter(function ($tour) use ($daysRange) {
-                preg_match('/(\d+)\s*Days/i', $tour['duration'], $m);
+                preg_match('/(\d+)\s*Days?/i', $tour['duration'], $m);
                 $days = isset($m[1]) ? (int) $m[1] : 0;
 
                 return match ($daysRange) {
@@ -129,25 +201,13 @@ class IndexController extends Controller
             });
         }
 
-        $perPage = 5;
-        $currentPage = LengthAwarePaginator::resolveCurrentPage();
-        $items = $allTours->values();
-        $paginator = new LengthAwarePaginator(
-            $items->forPage($currentPage, $perPage)->values(),
-            $items->count(),
-            $perPage,
-            $currentPage,
-            [
-                'path' => $request->url(),
-                'query' => $request->query(),
-            ]
-        );
-
         return view('frontend.pages.tours', [
-            'paginator' => $paginator,
+            'paginator' => $this->paginateTours($allTours, $request, 6),
             'pageTitle' => $pageTitle,
             'pageIntro' => $pageIntro,
-            'themes' => config('tibet_tours.themes'),
+            'pageMoreIntro' => '',
+            'breadcrumbParent' => ['label' => 'Destinations', 'url' => route('destinations.index')],
+            'themes' => $catalog['themes']->all(),
             'destinations' => config('tibet_tours.destinations'),
         ]);
     }
@@ -157,16 +217,17 @@ class IndexController extends Controller
      */
     public function showTour(string $slug): View
     {
-        $allTours = collect(config('tibet_tours.tours'));
-        $tour = $allTours->firstWhere('slug', $slug);
+        $catalog = $this->loadThemeCatalog();
+        $tour = $catalog['tours']->firstWhere('slug', $slug)
+            ?? collect(config('tibet_tours.tours'))->firstWhere('slug', $slug);
         abort_if(! $tour, 404);
 
         return view('frontend.pages.tour-detail', [
             'tour' => $tour,
-            'included' => config('tibet_tours.included'),
-            'excluded' => config('tibet_tours.excluded'),
-            'remarks' => config('tibet_tours.remarks'),
-            'otherTours' => $allTours->where('slug', '!=', $slug)->take(5)->values()->all(),
+            'included' => ! empty($tour['included']) ? $tour['included'] : config('tibet_tours.included'),
+            'excluded' => ! empty($tour['excluded']) ? $tour['excluded'] : config('tibet_tours.excluded'),
+            'remarks' => ! empty($tour['remarks']) ? $tour['remarks'] : config('tibet_tours.remarks'),
+            'otherTours' => $catalog['tours']->where('slug', '!=', $slug)->take(6)->values()->all(),
         ]);
     }
 
@@ -175,8 +236,10 @@ class IndexController extends Controller
      */
     public function brochures(): View
     {
+        $catalog = $this->loadThemeCatalog();
+
         return view('frontend.pages.brochures', [
-            'tours' => config('tibet_tours.tours'),
+            'tours' => $catalog['tours']->take(20)->all(),
         ]);
     }
 
@@ -185,8 +248,10 @@ class IndexController extends Controller
      */
     public function contact(): View
     {
+        $catalog = $this->loadThemeCatalog();
+
         return view('frontend.pages.contact', [
-            'tours' => config('tibet_tours.tours'),
+            'tours' => $catalog['tours']->take(25)->all(),
         ]);
     }
 }

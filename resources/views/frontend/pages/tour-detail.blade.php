@@ -22,7 +22,7 @@
                 <p><em>{{ $tour['tagline'] }}</em></p>
 
                 <div class="mb-4">
-                    <img src="{{ $tour['image'] }}" alt="{{ $tour['title'] }}" style="width: 100%; max-height: 360px; object-fit: cover; border-radius: 6px;" />
+                    <img src="{{ str_starts_with($tour['image'], 'http') ? $tour['image'] : asset($tour['image']) }}" alt="{{ $tour['title'] }}" style="width: 100%; max-height: 360px; object-fit: cover; border-radius: 6px;" />
                 </div>
 
                 <h2>Tour Overview</h2>

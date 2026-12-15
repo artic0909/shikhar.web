@@ -8,8 +8,8 @@
             <div class="row">
                 <ul id="breadcrumbs-one">
                     <li><a href="{{ route('home') }}">Home</a></li>
-                    <li><a href="{{ route('destinations.index') }}">Destinations</a></li>
-                    <li><a href="{{ route('tours.index') }}" class="current">{{ $pageTitle }}</a></li>
+                    <li><a href="{{ $breadcrumbParent['url'] ?? route('destinations.index') }}">{{ $breadcrumbParent['label'] ?? 'Destinations' }}</a></li>
+                    <li><a href="#" class="current">{{ $pageTitle }}</a></li>
                 </ul>
             </div>
         </div>
@@ -66,7 +66,11 @@
                 <h1>{{ $pageTitle }}</h1>
                 <p>{{ $pageIntro }}</p>
                 <p class="moretext">
-                    Most routes are walking trails rather than technical mountaineering; the main challenges come from altitude and weather. A slow pace, enough rest and local support are essential. Our local guides know the trails and acclimatization needs of the plateau, and arrange the required permits, private vehicle, accommodation and any porter or horse-yak help needed along the route. Best hiking season runs from May to October.
+                    @if(!empty($pageMoreIntro))
+                        {!! $pageMoreIntro !!}
+                    @else
+                        Most routes are paced with gradual altitude gain and full local support. Our Lhasa-based guides arrange the required Tibet Travel Permits, private vehicle, accommodation and experienced crews along the route. Best travel season runs from April to October.
+                    @endif
                 </p>
                 <a class="moreless-button" href="#">Read more</a>
             </div>
@@ -92,7 +96,7 @@
                             @foreach($themes as $theme)
                                 <li>
                                     <i class="fa fa-angle-double-right" aria-hidden="true"></i>
-                                    <a href="{{ route('tours.index', ['theme' => $theme['slug']]) }}">{{ $theme['title'] }}</a>
+                                    <a href="{{ route('themes.show', $theme['slug']) }}">{{ $theme['title'] }}</a>
                                 </li>
                             @endforeach
                         </ul>
@@ -143,7 +147,7 @@
                         <div class="shi-showblk">
                             <div class="imgblk">
                                 <a href="{{ route('tours.show', $tour['slug']) }}">
-                                    <img alt="{{ $tour['short_title'] }}" src="{{ $tour['image'] }}">
+                                    <img alt="{{ $tour['short_title'] }}" src="{{ str_starts_with($tour['image'], 'http') ? $tour['image'] : asset($tour['image']) }}">
                                 </a>
                                 <div class="dayshow">Duration: <span>{{ $tour['duration'] }} <i class="fa fa-sun-o" aria-hidden="true"></i></span></div>
                                 <div class="prics">Tour Code: <span>{{ $tour['code'] }}</span></div>

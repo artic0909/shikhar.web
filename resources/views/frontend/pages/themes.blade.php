@@ -8,7 +8,7 @@
             <div class="row">
                 <ul id="breadcrumbs-one">
                     <li><a href="{{ route('home') }}">Home</a></li>
-                    <li><a href="{{ route('themes.index') }}" class="current">Trip Themes</a></li>
+                    <li><a href="{{ route('themes.index') }}" class="current">Holidays By Ideas</a></li>
                 </ul>
             </div>
         </div>
@@ -17,13 +17,12 @@
     <div class="backimg">
         <div class="overley">
             <div class="bgt">
-                <h1>Tibet Trip Themes</h1>
+                <h1>Holidays By Ideas</h1>
                 <p>
-                    Tibet offers trekking and hiking for every level, from gentle monastery and lakeside walks to classic valley pass treks and multi-day sacred mountain circuits. Trails cross grasslands, river valleys, alpine meadows and prayer-flag ridges, with views of holy lakes, sacred peaks, monasteries and nomad camps.
+                    We love to travel to new places and explore the bounty of the high plateau. New and refreshing holidays by ideas are always delightful in Tibet for its extreme richness in natural beauty and ancient culture. You will get everything in Tibet starting from snow-capped towering peaks to crystal blue alpine lakes, vast open grasslands to age-old monasteries, the holy pilgrimage lanes of Lhasa to the remote quiet villages across the plateau.
                 </p>
                 <p class="moretext">
-                    Most routes are walking trails rather than technical mountaineering; the main challenges come from altitude and weather. A slow pace, enough rest and local support are essential. Our local guides know the trails and acclimatization needs of the plateau, and arrange the required permits, private vehicle, accommodation and any porter or horse-yak help needed along the route.<br><br>
-                    The best hiking season runs from May to October; high trails and passes may be snowy or closed outside this window. Each tour is matched to your fitness level and available time, to show the original, quiet and peaceful beauty of Tibet through local eyes.
+                    Different places have different tastes, different feel, new customs, and new sensations. Everything new will excite your senses to delve deep into the region&rsquo;s richness and variety. If it seems overwhelming, worry not, for we will help you to explore amazing places in Tibet with grand holiday destination ideas &mdash; from Qinghai-Xizang Railway train journeys and G318 overland adventures to sacred Kailash pilgrimages, photography tours, cycling routes, and trekking trails.
                 </p>
                 <a class="moreless-button" href="#">Read more</a>
             </div>
@@ -33,21 +32,21 @@
     <div class="shi-maincontent">
         <div class="container">
             <div class="main">
-                <h2>List of Tibet Trip Themes</h2>
+                <h2>List of Holidays By Ideas</h2>
 
                 @foreach($themes as $theme)
                     <div class="view view-fifth">
-                        <img src="{{ $theme['image'] }}" alt="{{ $theme['title'] }}" title="{{ $theme['title'] }}" />
+                        <img src="{{ asset($theme['image']) }}" alt="{{ $theme['title'] }}" title="{{ $theme['title'] }}" />
                         <div class="shi-hname">
-                            <a href="{{ route('tours.index', ['theme' => $theme['slug']]) }}">{{ $theme['title'] }}</a>
+                            <a href="{{ route('themes.show', $theme['slug']) }}">{{ $theme['title'] }}</a>
                         </div>
                         <div class="mask">
                             <h2 title="{{ $theme['title'] }}">
-                                <a href="{{ route('tours.index', ['theme' => $theme['slug']]) }}">{{ $theme['title'] }}</a>
+                                <a href="{{ route('themes.show', $theme['slug']) }}">{{ $theme['title'] }}</a>
                             </h2>
                             <p>{{ $theme['description'] }}</p>
-                            <a href="{{ route('tours.index', ['theme' => $theme['slug']]) }}" class="info">
-                                View All Tours ({{ count($theme['tour_codes']) }})
+                            <a href="{{ route('themes.show', $theme['slug']) }}" class="info">
+                                View All Tours ({{ $theme['tour_count'] ?? 0 }})
                             </a>
                         </div>
                     </div>
@@ -55,7 +54,6 @@
             </div>
         </div>
     </div>
-
 @endsection
 
 @push('scripts')

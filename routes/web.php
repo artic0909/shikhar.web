@@ -11,6 +11,7 @@ Route::get('/tibet-permit-guide', [IndexController::class, 'tibetPermitGuide'])-
 Route::get('/altitude-and-safety', [IndexController::class, 'altitudeSafety'])->name('about.altitude-safety');
 
 Route::get('/trip-themes', [IndexController::class, 'themes'])->name('themes.index');
+Route::get('/trip-themes/{slug}', [IndexController::class, 'themeDetail'])->name('themes.show');
 Route::get('/destinations', [IndexController::class, 'destinations'])->name('destinations.index');
 Route::get('/tibet-tours', [IndexController::class, 'tours'])->name('tours.index');
 Route::get('/trekking', [IndexController::class, 'tours'])->defaults('category', 'trekking')->name('tours.trekking');
