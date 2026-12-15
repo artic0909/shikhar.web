@@ -185,7 +185,7 @@
         ul.spi-topright li a,
         .menubar .navbar-dark .navbar-nav .nav-link {
             color: #1e293b !important;
-            font-weight: 600;
+            font-weight: 400 !important;
         }
         .menubar .navbar-dark .navbar-nav .nav-link:hover {
             color: #7c1d26 !important;

@@ -20,23 +20,8 @@
                             <a class="dropdown-item" href="{{ route('about.altitude-safety') }}"><span>Altitude &amp; Safety</span></a>
                         </div>
                     </li>
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="{{ route('themes.index') }}" id="navbarDropdownThemes" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                            Trip Themes
-                        </a>
-                        <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownThemes">
-                            <a class="dropdown-item" href="{{ route('themes.index') }}"><span>All Trip Themes (Holidays By Ideas)</span></a>
-                            <a class="dropdown-item" href="{{ route('themes.show', 'culture-and-heritage') }}"><span>Culture &amp; Heritage</span></a>
-                            <a class="dropdown-item" href="{{ route('themes.show', 'trekking-and-hiking') }}"><span>Trekking and Hiking</span></a>
-                            <a class="dropdown-item" href="{{ route('themes.show', 'tibet-train-tour') }}"><span>Tibet Train Tour</span></a>
-                            <a class="dropdown-item" href="{{ route('themes.show', 'china-national-highway-318') }}"><span>China National Highway 318</span></a>
-                            <a class="dropdown-item" href="{{ route('themes.show', 'religious-spiritual-tours') }}"><span>Religious : Spiritual Tours</span></a>
-                            <a class="dropdown-item" href="{{ route('themes.show', 'fairs-and-festivals') }}"><span>Fairs &amp; Festivals</span></a>
-                            <a class="dropdown-item" href="{{ route('themes.show', 'photography-tours') }}"><span>Photography Tours</span></a>
-                            <a class="dropdown-item" href="{{ route('themes.show', 'cycling-trips') }}"><span>Cycling Trips</span></a>
-                            <a class="dropdown-item" href="{{ route('themes.show', 'honeymoon-tour-special') }}"><span>Honeymoon Tour Special</span></a>
-                            <a class="dropdown-item" href="{{ route('themes.show', 'packages-for-nri') }}"><span>Packages for NRI</span></a>
-                        </div>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ route('themes.index') }}">Trip Themes</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="{{ route('destinations.index') }}">Destinations</a>
