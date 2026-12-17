@@ -9,16 +9,8 @@
             </button>
             <div class="collapse navbar-collapse" id="navbarResponsive">
                 <ul class="navbar-nav ml-auto">
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="{{ route('about') }}" id="navbarDropdownAbout" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                            About Us
-                        </a>
-                        <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownAbout">
-                            <a class="dropdown-item" href="{{ route('about.our-story') }}"><span>Our Story</span></a>
-                            <a class="dropdown-item" href="{{ route('about.why-travel-with-us') }}"><span>Why Travel With Us</span></a>
-                            <a class="dropdown-item" href="{{ route('about.tibet-permit-guide') }}"><span>Tibet Permit Guide</span></a>
-                            <a class="dropdown-item" href="{{ route('about.altitude-safety') }}"><span>Altitude &amp; Safety</span></a>
-                        </div>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ route('about') }}">About Us</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="{{ route('themes.index') }}">Trip Themes</a>
