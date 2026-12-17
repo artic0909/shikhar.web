@@ -609,6 +609,12 @@
                 gap: 8px;
             }
         }
+        @media (min-width: 992px) {
+            .menubar .nav-item.dropdown:hover > .dropdown-menu {
+                display: block;
+                margin-top: 0;
+            }
+        }
     </style>
 
     @stack('styles')
@@ -747,6 +753,15 @@
                 e.preventDefault();
                 let parent = toggle.closest(".pay-dropdown");
                 parent.classList.toggle("active");
+            }
+        });
+
+        $('.menubar .nav-link.dropdown-toggle').on('click', function(e) {
+            var href = $(this).attr('href');
+            if (window.innerWidth >= 992 && href && href !== '#') {
+                e.preventDefault();
+                e.stopPropagation();
+                window.location.href = href;
             }
         });
 

@@ -9,16 +9,198 @@
         'altitude-safety' => 'Altitude & Safety Guide | Tibet Trekking Tour',
     ];
     $breadcrumbLabels = [
-        'all' => 'About Us',
+        'all' => 'Our Story',
         'our-story' => 'Our Story',
         'why-travel-with-us' => 'Why Travel With Us',
         'tibet-permit-guide' => 'Tibet Permit Guide',
         'altitude-safety' => 'Altitude & Safety',
     ];
     $section = $activeSection ?? 'all';
+    $activeTab = $section === 'all' ? 'our-story' : $section;
 @endphp
 
 @section('title', $pageTitles[$section] ?? 'About Us | Tibet Trekking Tour')
+
+@push('styles')
+<style>
+    .tt-about-full {
+        width: 100% !important;
+        float: none !important;
+        padding-right: 0 !important;
+    }
+    .tt-about-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        border-bottom: 2px solid #e2e8f0;
+        padding-bottom: 14px;
+        margin-bottom: 26px;
+    }
+    .tt-about-tab-btn {
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        background: #f8fafc;
+        color: #1e293b;
+        font-weight: 600;
+        font-size: 14px;
+        padding: 10px 20px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .tt-about-tab-btn:hover {
+        border-color: #eab308;
+        background: #fef9c3;
+        color: #1e293b;
+    }
+    .tt-about-tab-btn.active {
+        background: linear-gradient(135deg, #f6c431 0%, #eab308 100%);
+        border-color: #eab308;
+        color: #1e293b;
+        box-shadow: 0 6px 16px rgba(234, 179, 8, 0.28);
+    }
+    .tt-about-card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        padding: 34px;
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+    }
+    .tt-about-card h1 {
+        font-size: 28px;
+        font-weight: 700;
+        color: #1e293b;
+        margin-bottom: 14px;
+        padding-bottom: 10px;
+        border-bottom: 3px solid #eab308;
+        display: inline-block;
+    }
+
+    /* Stacked Individual Sections Below */
+    .tt-stacked-section {
+        margin-top: 32px;
+        border-radius: 14px;
+        padding: 32px;
+    }
+    .tt-sec-nav-strip {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+    }
+    .tt-sec-title {
+        font-size: 22px;
+        font-weight: 700;
+        color: #1e293b;
+        margin-bottom: 6px;
+    }
+    .tt-sec-sub {
+        color: #64748b;
+        font-size: 14px;
+        margin-bottom: 20px;
+    }
+    .tt-quick-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 18px;
+        border-radius: 999px;
+        background: #ffffff;
+        border: 1px solid #cbd5e1;
+        color: #1e293b;
+        font-weight: 600;
+        font-size: 14px;
+        transition: all 0.2s ease;
+    }
+    .tt-quick-pill:hover {
+        background: #eab308;
+        border-color: #eab308;
+        color: #1e293b;
+        transform: translateY(-2px);
+    }
+    .tt-sec-why {
+        background: linear-gradient(135deg, #fefce8 0%, #fef9c3 100%);
+        border: 1px solid #fde047;
+    }
+    .tt-why-mini-card {
+        background: #ffffff;
+        border-radius: 10px;
+        padding: 16px 18px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        height: 100%;
+        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+        font-weight: 600;
+        color: #1e293b;
+        font-size: 14px;
+    }
+    .tt-why-mini-card i {
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+        background: #1e293b;
+        color: #fbbf24;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+    .tt-sec-experts {
+        background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+        color: #ffffff;
+        border-left: 5px solid #eab308;
+    }
+    .tt-expert-item {
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 10px;
+        padding: 16px 18px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        color: #f8fafc;
+        height: 100%;
+    }
+    .tt-expert-item i {
+        font-size: 22px;
+        color: #fbbf24;
+    }
+    .tt-expert-item a {
+        color: #f8fafc;
+        font-weight: 600;
+    }
+    .tt-sec-regions {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+    }
+    .tt-region-chip {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 18px;
+        border-radius: 10px;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        color: #1e293b;
+        font-weight: 600;
+        font-size: 14px;
+        transition: all 0.2s ease;
+    }
+    .tt-region-chip:hover {
+        background: #1e293b;
+        border-color: #1e293b;
+        color: #fbbf24;
+    }
+    @media (max-width: 575.98px) {
+        .tt-about-card,
+        .tt-stacked-section {
+            padding: 20px 16px;
+        }
+    }
+</style>
+@endpush
 
 @section('content')
     <div class="bradcum">
@@ -26,10 +208,8 @@
             <div class="row">
                 <ul id="breadcrumbs-one">
                     <li><a href="{{ route('home') }}">Home</a></li>
-                    @if($section !== 'all')
-                        <li><a href="{{ route('about') }}">About Us</a></li>
-                    @endif
-                    <li><a href="#" class="current">{{ $breadcrumbLabels[$section] ?? 'About Us' }}</a></li>
+                    <li><a href="{{ route('about') }}">About Us</a></li>
+                    <li><a href="#" class="current">{{ $breadcrumbLabels[$section] ?? 'Our Story' }}</a></li>
                 </ul>
             </div>
         </div>
@@ -37,9 +217,25 @@
 
     <div class="staicblk">
         <div class="container">
-            <div class="frmblkleft">
-                @if($section === 'all' || $section === 'our-story')
-                    <div id="our-story" class="mb-5">
+            {{-- Full-width Main Content with Tab Switcher (default: Our Story) --}}
+            <div class="frmblkleft tt-about-full">
+                <div class="tt-about-tabs" id="aboutTabs" role="tablist">
+                    <button type="button" class="tt-about-tab-btn {{ $activeTab === 'our-story' ? 'active' : '' }}" data-tab-filter="our-story">
+                        <i class="fa fa-book"></i> Our Story
+                    </button>
+                    <button type="button" class="tt-about-tab-btn {{ $activeTab === 'why-travel-with-us' ? 'active' : '' }}" data-tab-filter="why-travel-with-us">
+                        <i class="fa fa-star"></i> Why Travel With Us
+                    </button>
+                    <button type="button" class="tt-about-tab-btn {{ $activeTab === 'tibet-permit-guide' ? 'active' : '' }}" data-tab-filter="tibet-permit-guide">
+                        <i class="fa fa-id-card-o"></i> Tibet Permit Guide
+                    </button>
+                    <button type="button" class="tt-about-tab-btn {{ $activeTab === 'altitude-safety' ? 'active' : '' }}" data-tab-filter="altitude-safety">
+                        <i class="fa fa-heartbeat"></i> Altitude &amp; Safety
+                    </button>
+                </div>
+
+                <div class="tt-about-card">
+                    <div id="our-story" class="tt-about-section {{ $activeTab === 'our-story' ? '' : 'd-none' }}" data-section-name="our-story">
                         <h1>Our Story</h1>
                         <p><strong>A local Lhasa-based Tibet travel company &mdash; direct service and authentic journeys</strong></p>
                         <p>We are a locally owned and operated Tibet travel company rooted in Lhasa, founded and managed by native Tibetan guides with years of professional experience serving international travellers. Unlike large overseas resellers and online platforms that outsource trips to unknown local suppliers, we are the direct service provider for every journey we arrange.</p>
@@ -48,10 +244,8 @@
                         <p>We understand that travelling to the Tibetan plateau is more than a holiday. It is a once-in-a-lifetime journey into a unique way of life. Every itinerary we design is built around care for our guests, respect for local traditions and protection of the fragile highland environment. Whether you are a solo cultural traveller, a couple looking for a peaceful retreat, a photography enthusiast or a small pilgrimage group, we tailor each trip to your pace, interests and travel style.</p>
                         <p>From the moment you send your first enquiry until we see you safely depart from Lhasa airport or railway station, our local team stays with you. We handle all complicated paperwork, permits, transport, accommodation, monastery arrangements and on-trip support. Our mission is to help you experience the real Tibet, far from crowded, commercial tourist traps.</p>
                     </div>
-                @endif
 
-                @if($section === 'all' || $section === 'why-travel-with-us')
-                    <div id="why-travel-with-us" class="mb-5">
+                    <div id="why-travel-with-us" class="tt-about-section {{ $activeTab === 'why-travel-with-us' ? '' : 'd-none' }}" data-section-name="why-travel-with-us">
                         <h1>Why Travel With Us</h1>
                         <p><strong>Licensed local guides, transparent pricing and full support throughout your trip</strong></p>
                         <p>Choosing the right local operator makes all the difference to your trip on the Tibetan plateau, and there are many reasons why international guests choose to travel with us.</p>
@@ -74,10 +268,8 @@
                         <p><strong>Local support and responsible travel</strong><br>
                         We provide 24-hour local emergency support throughout your entire stay in Tibet. If you have questions, feel unwell, need to change a hotel booking or adjust your route at any time, day or night, you can reach our Lhasa team. We also travel with deep respect for Tibetan communities. We encourage our guests to interact with local villagers respectfully, support small local family businesses and follow environmental rules to protect the plateau&rsquo;s sensitive natural landscape. When you travel with us, your travel spending supports local Tibetan families directly.</p>
                     </div>
-                @endif
 
-                @if($section === 'all' || $section === 'tibet-permit-guide')
-                    <div id="tibet-permit-guide" class="mb-5">
+                    <div id="tibet-permit-guide" class="tt-about-section {{ $activeTab === 'tibet-permit-guide' ? '' : 'd-none' }}" data-section-name="tibet-permit-guide">
                         <h1>Tibet Travel Permit Guide</h1>
                         <p><strong>Everything international travellers need to know before entering Tibet</strong></p>
                         <p>The Tibet Travel Permit is the essential official document required for all foreign passport holders to enter and travel within Tibet. It is important to understand the rules clearly before you plan your trip, as independent travel is not allowed for international visitors. You must arrange your permit and your tour through a registered local Tibet travel agency like us.</p>
@@ -108,10 +300,8 @@
                         </ul>
                         <p>We will walk you through every single step, answer all your permit questions and keep you updated as soon as we receive news about your approval.</p>
                     </div>
-                @endif
 
-                @if($section === 'all' || $section === 'altitude-safety')
-                    <div id="altitude-safety" class="mb-4">
+                    <div id="altitude-safety" class="tt-about-section {{ $activeTab === 'altitude-safety' ? '' : 'd-none' }}" data-section-name="altitude-safety">
                         <h1>Altitude &amp; Safety Guide</h1>
                         <p><strong>How to prepare for high elevation and travel safely on the Tibetan plateau</strong></p>
                         <p>Tibet sits on the world&rsquo;s highest plateau, and altitude is the most important factor to plan for before and during your journey. Good preparation helps you enjoy your trip comfortably and safely.</p>
@@ -151,56 +341,150 @@
                         <p><strong>Other travel safety notes</strong><br>
                         Highland mountain roads can be winding, and weather conditions change rapidly. Our drivers are experienced plateau drivers who slow down in rain, snow, fog and icy conditions. We avoid risky night driving on remote mountain routes whenever possible. We also remind all guests to follow local safety notices, stay on marked paths near lakes and cliffs, and avoid approaching wild animals. With careful planning, slow acclimatisation and sensible habits, most visitors adapt well and have a wonderful, safe journey across the Tibetan plateau.</p>
                     </div>
-                @endif
+                </div>
             </div>
 
-            {{-- Right Sidebar (shikhar.com .frmblkright UI) --}}
-            <div class="frmblkright">
-                <div class="shi-backleft">
-                    <div class="shileft-head">About Tibet Trekking Tour</div>
-                    <ul class="shi-destilist">
-                        <li><i class="fa fa-angle-double-right" aria-hidden="true"></i> <a href="{{ route('about') }}">All About Us &amp; Guides</a></li>
-                        <li><i class="fa fa-angle-double-right" aria-hidden="true"></i> <a href="{{ route('about.our-story') }}">Our Story</a></li>
-                        <li><i class="fa fa-angle-double-right" aria-hidden="true"></i> <a href="{{ route('about.why-travel-with-us') }}">Why Travel With Us</a></li>
-                        <li><i class="fa fa-angle-double-right" aria-hidden="true"></i> <a href="{{ route('about.tibet-permit-guide') }}">Tibet Permit Guide</a></li>
-                        <li><i class="fa fa-angle-double-right" aria-hidden="true"></i> <a href="{{ route('about.altitude-safety') }}">Altitude &amp; Safety Guide</a></li>
-                    </ul>
+            {{-- Section 1: About Tibet Trekking Tour (Stacked Full-Width) --}}
+            <div class="tt-stacked-section tt-sec-nav-strip">
+                <h2 class="tt-sec-title">About Tibet Trekking Tour</h2>
+                <p class="tt-sec-sub">Jump directly to any of our Lhasa &amp; Himalayan travel guides.</p>
+                <div class="d-flex flex-wrap" style="gap: 10px;">
+                    <a href="{{ route('about.our-story') }}" data-tab-link="our-story" class="tt-quick-pill"><i class="fa fa-book"></i> Our Story</a>
+                    <a href="{{ route('about.why-travel-with-us') }}" data-tab-link="why-travel-with-us" class="tt-quick-pill"><i class="fa fa-star"></i> Why Travel With Us</a>
+                    <a href="{{ route('about.tibet-permit-guide') }}" data-tab-link="tibet-permit-guide" class="tt-quick-pill"><i class="fa fa-id-card-o"></i> Tibet Permit Guide</a>
+                    <a href="{{ route('about.altitude-safety') }}" data-tab-link="altitude-safety" class="tt-quick-pill"><i class="fa fa-heartbeat"></i> Altitude &amp; Safety Guide</a>
                 </div>
+            </div>
 
-                <div class="shi-backleft">
-                    <div class="shileft-head">Why Book With Us?</div>
-                    <ul class="shi-destilist">
-                        <li><i class="fa fa-check-square fa-lg"></i> Direct Local Lhasa Operator</li>
-                        <li><i class="fa fa-check-square fa-lg"></i> Licensed Native Tibetan Guides</li>
-                        <li><i class="fa fa-check-square fa-lg"></i> Transparent Pricing, No Middlemen</li>
-                        <li><i class="fa fa-check-square fa-lg"></i> In-House Tibet &amp; Border Permits</li>
-                        <li><i class="fa fa-check-square fa-lg"></i> Gradual Acclimatisation Routes</li>
-                        <li><i class="fa fa-check-square fa-lg"></i> Medical Oxygen &amp; Pulse Oximeters</li>
-                        <li><i class="fa fa-check-square fa-lg"></i> 24-Hour Local Emergency Support</li>
-                    </ul>
+            {{-- Section 2: Why Book With Us? (Stacked Full-Width) --}}
+            <div class="tt-stacked-section tt-sec-why">
+                <h2 class="tt-sec-title">Why Book With Us?</h2>
+                <p class="tt-sec-sub">Direct local operations built around guest safety, permits, and authentic cultural access.</p>
+                <div class="row">
+                    <div class="col-12 col-md-6 col-lg-4 mb-3">
+                        <div class="tt-why-mini-card"><i class="fa fa-map-pin"></i> Direct Local Lhasa Operator</div>
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-4 mb-3">
+                        <div class="tt-why-mini-card"><i class="fa fa-users"></i> Licensed Native Tibetan Guides</div>
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-4 mb-3">
+                        <div class="tt-why-mini-card"><i class="fa fa-tag"></i> Transparent Pricing, No Middlemen</div>
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-4 mb-3">
+                        <div class="tt-why-mini-card"><i class="fa fa-id-card-o"></i> In-House Tibet &amp; Border Permits</div>
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-4 mb-3">
+                        <div class="tt-why-mini-card"><i class="fa fa-line-chart"></i> Gradual Acclimatisation Routes</div>
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-4 mb-3">
+                        <div class="tt-why-mini-card"><i class="fa fa-medkit"></i> Medical Oxygen &amp; Pulse Oximeters</div>
+                    </div>
                 </div>
+            </div>
 
-                <div class="shi-backleft">
-                    <div class="shileft-head">Ask Our Experts</div>
-                    <ul class="shi-destilist">
-                        <li><i class="fa fa-phone-square fa-lg"></i> <a href="tel:+97715550198">+977 1 555 0198</a></li>
-                        <li><i class="fa fa-whatsapp fa-lg"></i> <a href="#">WhatsApp Helpdesk</a></li>
-                        <li><i class="fa fa-envelope fa-lg"></i> <a href="mailto:info@tibettrekkingtour.com">info@tibettrekkingtour.com</a></li>
-                    </ul>
+            {{-- Section 3: Ask Our Experts (Stacked Full-Width) --}}
+            <div class="tt-stacked-section tt-sec-experts">
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4">
+                    <div>
+                        <h2 class="tt-sec-title text-white mb-1">Ask Our Experts</h2>
+                        <p class="mb-0" style="color: #cbd5e1; font-size: 14px;">Speak directly with our Lhasa &amp; Kathmandu travel specialists for custom itineraries and permit advice.</p>
+                    </div>
+                    <a href="{{ route('contact') }}" class="btn btn-warning font-weight-bold mt-3 mt-md-0" style="background: #eab308; border-color: #eab308; color: #1e293b; border-radius: 8px; padding: 10px 22px;">
+                        Send Custom Enquiry <i class="fa fa-paper-plane ml-1"></i>
+                    </a>
                 </div>
+                <div class="row">
+                    <div class="col-12 col-md-4 mb-3 mb-md-0">
+                        <div class="tt-expert-item">
+                            <i class="fa fa-phone-square"></i>
+                            <div>
+                                <div class="small" style="color: #94a3b8;">Direct Phone</div>
+                                <a href="tel:+97715550198">+977 1 555 0198</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-4 mb-3 mb-md-0">
+                        <div class="tt-expert-item">
+                            <i class="fa fa-whatsapp"></i>
+                            <div>
+                                <div class="small" style="color: #94a3b8;">Instant Chat</div>
+                                <a href="#">WhatsApp Helpdesk</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <div class="tt-expert-item">
+                            <i class="fa fa-envelope"></i>
+                            <div>
+                                <div class="small" style="color: #94a3b8;">Email Desk</div>
+                                <a href="mailto:info@tibettrekkingtour.com">info@tibettrekkingtour.com</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-                <div class="shi-backleft">
-                    <div class="shileft-head">Top Tibet Regions</div>
-                    <ul class="shi-destilist">
-                        <li><i class="fa fa-angle-double-right" aria-hidden="true"></i> <a href="{{ route('home') }}">Lhasa &amp; Potala Palace</a></li>
-                        <li><i class="fa fa-angle-double-right" aria-hidden="true"></i> <a href="{{ route('home') }}">Mount Kailash &amp; Manasarovar</a></li>
-                        <li><i class="fa fa-angle-double-right" aria-hidden="true"></i> <a href="{{ route('home') }}">Everest North Base Camp</a></li>
-                        <li><i class="fa fa-angle-double-right" aria-hidden="true"></i> <a href="{{ route('home') }}">Shigatse &amp; Gyantse</a></li>
-                        <li><i class="fa fa-angle-double-right" aria-hidden="true"></i> <a href="{{ route('home') }}">Namtso Lake &amp; Nyingchi</a></li>
-                    </ul>
+            {{-- Section 4: Top Tibet Regions (Stacked Full-Width) --}}
+            <div class="tt-stacked-section tt-sec-regions">
+                <h2 class="tt-sec-title">Top Tibet Regions</h2>
+                <p class="tt-sec-sub">Explore iconic destinations across the Tibetan plateau.</p>
+                <div class="row">
+                    <div class="col-12 col-sm-6 col-lg-4 mb-3">
+                        <a href="{{ route('destinations.index') }}" class="tt-region-chip">
+                            <span>Lhasa &amp; Potala Palace</span>
+                            <i class="fa fa-arrow-right"></i>
+                        </a>
+                    </div>
+                    <div class="col-12 col-sm-6 col-lg-4 mb-3">
+                        <a href="{{ route('destinations.index') }}" class="tt-region-chip">
+                            <span>Mount Kailash &amp; Manasarovar</span>
+                            <i class="fa fa-arrow-right"></i>
+                        </a>
+                    </div>
+                    <div class="col-12 col-sm-6 col-lg-4 mb-3">
+                        <a href="{{ route('destinations.index') }}" class="tt-region-chip">
+                            <span>Everest North Base Camp</span>
+                            <i class="fa fa-arrow-right"></i>
+                        </a>
+                    </div>
+                    <div class="col-12 col-sm-6 col-lg-4 mb-3 mb-lg-0">
+                        <a href="{{ route('destinations.index') }}" class="tt-region-chip">
+                            <span>Shigatse &amp; Gyantse</span>
+                            <i class="fa fa-arrow-right"></i>
+                        </a>
+                    </div>
+                    <div class="col-12 col-sm-6 col-lg-4">
+                        <a href="{{ route('destinations.index') }}" class="tt-region-chip">
+                            <span>Namtso Lake &amp; Nyingchi</span>
+                            <i class="fa fa-arrow-right"></i>
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
-
 @endsection
+
+@push('scripts')
+<script>
+    $(function () {
+        function selectAboutTab(filter) {
+            $('.tt-about-tab-btn').removeClass('active');
+            $('.tt-about-tab-btn[data-tab-filter="' + filter + '"]').addClass('active');
+            $('.tt-about-section').addClass('d-none');
+            $('.tt-about-section[data-section-name="' + filter + '"]').removeClass('d-none');
+        }
+
+        $('.tt-about-tab-btn').on('click', function () {
+            selectAboutTab($(this).data('tab-filter'));
+        });
+
+        $('[data-tab-link]').on('click', function (e) {
+            e.preventDefault();
+            var filter = $(this).data('tab-link');
+            selectAboutTab(filter);
+            $('html, body').animate({ scrollTop: $('#aboutTabs').offset().top - 100 }, 250);
+        });
+    });
+</script>
+@endpush
