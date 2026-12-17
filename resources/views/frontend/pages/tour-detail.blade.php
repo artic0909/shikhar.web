@@ -2,6 +2,48 @@
 
 @section('title', $tour['title'] . ' | Tibet Trekking Tour')
 
+@push('styles')
+<style>
+    .tt-detail-swiper {
+        position: relative;
+        width: 100%;
+        border-radius: 8px;
+        overflow: hidden;
+    }
+    .tt-detail-swiper .swiper-slide img {
+        width: 100%;
+        height: 380px;
+        object-fit: cover;
+        display: block;
+    }
+    .tt-detail-swiper .swiper-button-prev,
+    .tt-detail-swiper .swiper-button-next {
+        background: transparent;
+        border: none;
+        color: #fbbf24;
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+    }
+    .tt-detail-swiper .swiper-button-prev::after,
+    .tt-detail-swiper .swiper-button-next::after {
+        font-size: 24px;
+        font-weight: 700;
+    }
+    .tt-detail-swiper .swiper-pagination-bullet {
+        background: #ffffff;
+        opacity: 0.65;
+    }
+    .tt-detail-swiper .swiper-pagination-bullet-active {
+        background: #eab308;
+        opacity: 1;
+    }
+    @media (max-width: 575.98px) {
+        .tt-detail-swiper .swiper-slide img {
+            height: 240px;
+        }
+    }
+</style>
+@endpush
+
 @section('content')
     <div class="bradcum">
         <div class="container">
@@ -21,8 +63,38 @@
                 <h1>{{ $tour['title'] }}</h1>
                 <p><em>{{ $tour['tagline'] }}</em></p>
 
+                @php
+                    $primaryImg = str_starts_with($tour['image'], 'http') ? $tour['image'] : asset($tour['image']);
+                    $fallbackPool = [
+                        asset('img/Potala.webp'),
+                        asset('img/Yamdorklake.webp'),
+                        asset('img/Namtsolake.webp'),
+                        asset('img/Nyingchi.webp'),
+                        asset('img/hero2.webp'),
+                        asset('img/hero3.webp'),
+                    ];
+                    $gallery = collect($tour['gallery'] ?? [])
+                        ->map(fn ($img) => str_starts_with($img, 'http') ? $img : asset($img))
+                        ->prepend($primaryImg)
+                        ->merge($fallbackPool)
+                        ->unique()
+                        ->take(3)
+                        ->values();
+                @endphp
+
                 <div class="mb-4">
-                    <img src="{{ str_starts_with($tour['image'], 'http') ? $tour['image'] : asset($tour['image']) }}" alt="{{ $tour['title'] }}" style="width: 100%; max-height: 360px; object-fit: cover; border-radius: 6px;" />
+                    <div class="swiper tt-detail-swiper">
+                        <div class="swiper-wrapper">
+                            @foreach($gallery as $slideImg)
+                                <div class="swiper-slide">
+                                    <img src="{{ $slideImg }}" alt="{{ $tour['title'] }}" />
+                                </div>
+                            @endforeach
+                        </div>
+                        <div class="swiper-pagination"></div>
+                        <div class="swiper-button-prev"></div>
+                        <div class="swiper-button-next"></div>
+                    </div>
                 </div>
 
                 <h2>Tour Overview</h2>
@@ -134,3 +206,26 @@
     </div>
 
 @endsection
+
+@push('scripts')
+<script>
+    if (document.querySelector('.tt-detail-swiper')) {
+        new Swiper('.tt-detail-swiper', {
+            loop: true,
+            speed: 700,
+            autoplay: {
+                delay: 4000,
+                disableOnInteraction: false
+            },
+            pagination: {
+                el: '.tt-detail-swiper .swiper-pagination',
+                clickable: true
+            },
+            navigation: {
+                nextEl: '.tt-detail-swiper .swiper-button-next',
+                prevEl: '.tt-detail-swiper .swiper-button-prev'
+            }
+        });
+    }
+</script>
+@endpush

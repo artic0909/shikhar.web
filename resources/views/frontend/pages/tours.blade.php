@@ -2,6 +2,22 @@
 
 @section('title', $pageTitle . ' | Tibet Trekking Tour')
 
+@push('styles')
+<style>
+    .tt-card-swiper {
+        width: 100%;
+        height: 220px;
+        overflow: hidden;
+    }
+    .tt-card-swiper .swiper-slide img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+        display: block;
+    }
+</style>
+@endpush
+
 @section('content')
     <div class="bradcum">
         <div class="container">
@@ -144,11 +160,37 @@
                     </div>
 
                     @forelse($paginator as $tour)
+                        @php
+                            $primaryImg = str_starts_with($tour['image'], 'http') ? $tour['image'] : asset($tour['image']);
+                            $fallbackPool = [
+                                asset('img/Potala.webp'),
+                                asset('img/Yamdorklake.webp'),
+                                asset('img/Namtsolake.webp'),
+                                asset('img/Nyingchi.webp'),
+                                asset('img/hero2.webp'),
+                                asset('img/hero3.webp'),
+                            ];
+                            $gallery = collect($tour['gallery'] ?? [])
+                                ->map(fn ($img) => str_starts_with($img, 'http') ? $img : asset($img))
+                                ->prepend($primaryImg)
+                                ->merge($fallbackPool)
+                                ->unique()
+                                ->take(3)
+                                ->values();
+                        @endphp
                         <div class="shi-showblk">
                             <div class="imgblk">
-                                <a href="{{ route('tours.show', $tour['slug']) }}">
-                                    <img alt="{{ $tour['short_title'] }}" src="{{ str_starts_with($tour['image'], 'http') ? $tour['image'] : asset($tour['image']) }}">
-                                </a>
+                                <div class="swiper tt-card-swiper">
+                                    <div class="swiper-wrapper">
+                                        @foreach($gallery as $slideImg)
+                                            <div class="swiper-slide">
+                                                <a href="{{ route('tours.show', $tour['slug']) }}">
+                                                    <img alt="{{ $tour['short_title'] }}" src="{{ $slideImg }}">
+                                                </a>
+                                            </div>
+                                        @endforeach
+                                    </div>
+                                </div>
                                 <div class="dayshow">Duration: <span>{{ $tour['duration'] }} <i class="fa fa-sun-o" aria-hidden="true"></i></span></div>
                                 <div class="prics">Tour Code: <span>{{ $tour['code'] }}</span></div>
                             </div>
@@ -192,6 +234,17 @@
             e.preventDefault();
             $('.moretext').slideToggle();
             $(this).text($(this).text() === 'Read more' ? 'Read less' : 'Read more');
+        });
+
+        document.querySelectorAll('.tt-card-swiper').forEach(function (el) {
+            new Swiper(el, {
+                loop: true,
+                speed: 700,
+                autoplay: {
+                    delay: 2500,
+                    disableOnInteraction: false
+                }
+            });
         });
     </script>
 @endpush
