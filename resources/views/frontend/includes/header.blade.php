@@ -9,6 +9,20 @@
             </button>
             <div class="collapse navbar-collapse" id="navbarResponsive">
                 <ul class="navbar-nav ml-auto">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="{{ route('tours.index') }}" id="navbarDropdownPrivateTours" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            Private Tours
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownPrivateTours">
+                            <a class="dropdown-item" href="{{ route('tours.index', ['destination' => 'lhasa']) }}"><span>Lhasa</span></a>
+                            <a class="dropdown-item" href="{{ route('tours.index', ['destination' => 'nyingchi']) }}"><span>Nyingchi &amp; Yarlung Canyon</span></a>
+                            <a class="dropdown-item" href="{{ route('tours.index', ['destination' => 'yamdrok-gyantse']) }}"><span>Yamdrok Lake &amp; Gyantse</span></a>
+                            <a class="dropdown-item" href="{{ route('tours.index', ['destination' => 'namtso-lake']) }}"><span>Namtso Lake</span></a>
+                            <a class="dropdown-item" href="{{ route('tours.index', ['destination' => 'everest-shigatse']) }}"><span>Everest Base Camp &amp; Shigatse</span></a>
+                            <a class="dropdown-item" href="{{ route('tours.index', ['destination' => 'mount-kailash']) }}"><span>Mount Kailash &amp; Ngari</span></a>
+                            <a class="dropdown-item" href="{{ route('tours.index') }}"><span>All Private Tours</span></a>
+                        </div>
+                    </li>
                     <li class="nav-item">
                         <a class="nav-link" href="{{ route('about') }}">About Us</a>
                     </li>
@@ -25,13 +39,14 @@
                         <a class="nav-link" href="{{ route('tours.overland') }}">Overland</a>
                     </li>
                     <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="{{ route('brochures.index') }}" id="navbarDropdownBrochures" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                            Brochures
+                        <a class="nav-link dropdown-toggle" href="{{ route('home') }}#testimonials" id="navbarDropdownTestimonial" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            Testimonial
                         </a>
-                        <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownBrochures">
-                            <a class="dropdown-item" href="{{ route('brochures.index') }}"><span>Tibet Travel Guide</span></a>
-                            <a class="dropdown-item" href="{{ route('about.tibet-permit-guide') }}"><span>Permit Preparation</span></a>
-                            <a class="dropdown-item" href="{{ route('about.altitude-safety') }}"><span>Altitude &amp; Safety Checklist</span></a>
+                        <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownTestimonial">
+                            <a class="dropdown-item" href="{{ route('home') }}#testimonials"><span>Traveler Stories</span></a>
+                            <a class="dropdown-item" href="{{ route('home') }}#testimonials"><span>Trustpilot Reviews</span></a>
+                            <a class="dropdown-item" href="{{ route('home') }}#testimonials"><span>Tripadvisor Reviews</span></a>
+                            <a class="dropdown-item" href="{{ route('home') }}#testimonials"><span>Google Reviews</span></a>
                         </div>
                     </li>
                 </ul>

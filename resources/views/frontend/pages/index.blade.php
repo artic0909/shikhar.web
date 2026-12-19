@@ -607,7 +607,7 @@
     </div>
 
     {{-- 9. Customers Review (shikhar.com shi-customersreview UI) --}}
-    <div class="shi-customersreview sec-slide-effect">
+    <div id="testimonials" class="shi-customersreview sec-slide-effect">
         <div class="container sec-slide-effect">
             <div class="shi-headtxt colyellow">Customers Review</div>
             <div class="shi-subheadtxt colwhite">Verified Experiences Across Tibet</div>
