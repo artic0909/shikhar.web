@@ -61,10 +61,10 @@
                             Testimonial
                         </a>
                         <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownTestimonial">
-                            <a class="dropdown-item" href="{{ route('home') }}#testimonials"><span>Traveler Stories</span></a>
-                            <a class="dropdown-item" href="{{ route('home') }}#testimonials"><span>Trustpilot Reviews</span></a>
-                            <a class="dropdown-item" href="{{ route('home') }}#testimonials"><span>Tripadvisor Reviews</span></a>
-                            <a class="dropdown-item" href="{{ route('home') }}#testimonials"><span>Google Reviews</span></a>
+                            <a class="dropdown-item" href="{{ route('home') }}#testimonials"><span>Client Feedback</span></a>
+                            <a class="dropdown-item" href="{{ route('home') }}#testimonials"><span>Video Feedback</span></a>
+                            <a class="dropdown-item" href="{{ route('home') }}#testimonials"><span>Travel Stories</span></a>
+                            <a class="dropdown-item" href="{{ route('home') }}#testimonials"><span>Tripadvisor Review</span></a>
                         </div>
                     </li>
                 </ul>
