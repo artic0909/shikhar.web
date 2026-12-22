@@ -148,6 +148,30 @@
                 padding-left: 6px;
                 padding-right: 6px;
             }
+            .tt-mega-dropdown {
+                min-width: 560px;
+                padding: 16px 22px;
+                border-radius: 6px;
+                border: 1px solid #e2e8f0;
+                box-shadow: 0 14px 32px rgba(15, 23, 42, 0.14);
+            }
+            .tt-mega-grid {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(230px, 1fr));
+                column-gap: 28px;
+            }
+            .tt-mega-grid .dropdown-item {
+                padding: 10px 4px;
+                border-bottom: 1px solid #e2e8f0;
+                white-space: normal;
+                font-size: 13.5px;
+                color: #1e293b;
+                background: transparent;
+            }
+            .tt-mega-grid .dropdown-item:hover {
+                background: #fffbeb;
+                color: #1e293b;
+            }
         }
         .shi-btmstrip img.footer-logo {
             max-height: 120px;
