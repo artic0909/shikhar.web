@@ -20,6 +20,10 @@ Route::get('/special-tours', [IndexController::class, 'tours'])->defaults('categ
 Route::get('/overland', [IndexController::class, 'tours'])->defaults('category', 'overland')->name('tours.overland');
 Route::get('/tours/{slug}', [IndexController::class, 'showTour'])->name('tours.show');
 
+Route::get('/private-tours/{slug?}', [IndexController::class, 'privateTours'])->name('private-tours.show');
+Route::get('/group-tours/{slug?}', [IndexController::class, 'groupTours'])->name('group-tours.show');
+Route::get('/testimonials/{type?}', [IndexController::class, 'testimonials'])->name('testimonials.show');
+
 Route::get('/brochures', [IndexController::class, 'brochures'])->name('brochures.index');
 Route::get('/contact', [IndexController::class, 'contact'])->name('contact');
 

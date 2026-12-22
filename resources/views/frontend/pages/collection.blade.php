@@ -1,0 +1,115 @@
+@extends('frontend.layouts.app')
+
+@section('title', $pageTitle . ' | Tibet Trekking Tour')
+
+@section('content')
+    <div class="bradcum">
+        <div class="container">
+            <div class="row">
+                <ul id="breadcrumbs-one">
+                    <li><a href="{{ route('home') }}">Home</a></li>
+                    <li><a href="{{ $parentRoute }}">{{ $groupLabel }}</a></li>
+                    <li><a href="#" class="current">{{ $pageTitle }}</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="tt-modern-hero">
+        <div class="container">
+            <span class="tt-modern-pill">{{ $groupLabel }}</span>
+            <h1>{{ $pageTitle }}</h1>
+            <p>{{ $pageIntro }}</p>
+
+            <div class="tt-modern-tabs">
+                @foreach($navItems as $item)
+                    <a href="{{ route($routeName, $item['slug']) }}" class="tt-modern-tab {{ $activeSlug === $item['slug'] ? 'active' : '' }}">
+                        {{ $item['label'] }}
+                    </a>
+                @endforeach
+            </div>
+        </div>
+    </div>
+
+    <div class="tt-modern-section">
+        <div class="container">
+            @if($activeSlug === 'customise-a-tour')
+                <div class="tt-modern-card mb-5">
+                    <div class="row align-items-center">
+                        <div class="col-12 col-lg-7 mb-4 mb-lg-0">
+                            <span class="tt-badge-soft mb-2 d-inline-block">Tailor-Made Tibet Itinerary</span>
+                            <h2 class="font-weight-bold text-dark mb-3">Customise Your Private Tibet Tour</h2>
+                            <p class="text-muted mb-3" style="line-height: 1.7;">
+                                Tell our Lhasa-based team your preferred travel dates, pace, hotel level, and must-see regions — Lhasa, Yamdrok Lake, Nyingchi, Shigatse, Everest Base Camp, or Mount Kailash. We handle all Tibet Travel Permits, private 4WD transport, and native Tibetan guides with transparent pricing.
+                            </p>
+                            <ul class="list-unstyled mb-0">
+                                <li class="mb-2"><i class="fa fa-check-circle text-warning mr-2"></i> Direct local Lhasa operator — zero middleman markup</li>
+                                <li class="mb-2"><i class="fa fa-check-circle text-warning mr-2"></i> Flexible pacing for photography, monasteries, or trekking</li>
+                                <li><i class="fa fa-check-circle text-warning mr-2"></i> Tibet Travel Permit &amp; Alien&rsquo;s Permit processed in-house</li>
+                            </ul>
+                        </div>
+                        <div class="col-12 col-lg-5">
+                            <form method="POST" action="#" onsubmit="return false;" class="p-4 rounded" style="background: #f8fafc; border: 1px solid #e2e8f0;">
+                                <h5 class="font-weight-bold text-dark mb-3">Request Custom Itinerary</h5>
+                                <div class="mb-2"><input type="text" class="form-control" placeholder="Full Name *" required></div>
+                                <div class="mb-2"><input type="email" class="form-control" placeholder="Email Address *" required></div>
+                                <div class="mb-2"><input type="text" class="form-control" placeholder="Preferred Dates & Group Size"></div>
+                                <div class="mb-3"><textarea class="form-control" rows="3" placeholder="Tell us your preferred Tibet places & pace..."></textarea></div>
+                                <button type="submit" class="shi-btn btncol btn-block text-center">Send Custom Request</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            @endif
+
+            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center mb-4">
+                <h2 class="font-weight-bold text-dark mb-2 mb-sm-0" style="font-size: 24px;">
+                    {{ $pageTitle }} ({{ $paginator->total() }} {{ \Illuminate\Support\Str::plural('Package', $paginator->total()) }})
+                </h2>
+                @include('frontend.includes.pagination', ['paginator' => $paginator])
+            </div>
+
+            <div class="row">
+                @forelse($paginator as $tour)
+                    <div class="col-12 col-md-6 col-lg-4 mb-4">
+                        <div class="tt-modern-card p-0 overflow-hidden h-100">
+                            <div class="position-relative">
+                                <a href="{{ route('tours.show', $tour['slug']) }}">
+                                    <img src="{{ str_starts_with($tour['image'], 'http') ? $tour['image'] : asset($tour['image']) }}" alt="{{ $tour['short_title'] }}" class="w-100" style="height: 220px; object-fit: cover; display: block;" />
+                                </a>
+                                <span class="tt-card-duration">{{ $tour['duration'] }}</span>
+                                <span class="tt-card-code">{{ $tour['code'] }}</span>
+                            </div>
+                            <div class="p-4 d-flex flex-column flex-grow-1">
+                                <div class="small font-weight-bold text-uppercase mb-1" style="color: #b45309; letter-spacing: 0.04em;">
+                                    {{ $tour['theme'] }}
+                                </div>
+                                <h4 class="font-weight-bold mb-2" style="font-size: 18px; line-height: 1.35;">
+                                    <a href="{{ route('tours.show', $tour['slug']) }}" class="text-dark text-decoration-none">{{ $tour['title'] }}</a>
+                                </h4>
+                                <p class="small text-muted mb-3 flex-grow-1" style="line-height: 1.6;">
+                                    <strong>Route:</strong> {{ $tour['route'] }}
+                                </p>
+                                <div class="d-flex pt-3 border-top" style="gap: 10px;">
+                                    <a href="{{ route('tours.show', $tour['slug']) }}" class="shi-btn btncol flex-fill text-center" style="padding: 8px 12px; font-size: 13px;">View Itinerary</a>
+                                    <a href="{{ route('contact') }}" class="shi-btn flex-fill text-center" style="padding: 8px 12px; font-size: 13px;">Book Now</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                @empty
+                    <div class="col-12">
+                        <div class="tt-modern-card text-center py-5">
+                            <p class="text-muted mb-3">No packages found in this category.</p>
+                            <a href="{{ route('tours.index') }}" class="shi-btn btncol d-inline-block">Browse All Tibet Tours</a>
+                        </div>
+                    </div>
+                @endforelse
+            </div>
+
+            <div class="mt-2">
+                @include('frontend.includes.pagination', ['paginator' => $paginator])
+            </div>
+        </div>
+    </div>
+@endsection

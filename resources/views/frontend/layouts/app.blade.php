@@ -559,6 +559,199 @@
                 margin: 0 !important;
             }
         }
+        /* Modern Showcase Pages (Private Tours, Group Tours, Testimonials) */
+        .tt-modern-hero {
+            background: linear-gradient(135deg, #f8fafc 0%, #fffbeb 100%);
+            border-bottom: 1px solid #e2e8f0;
+            padding: 48px 0 36px;
+        }
+        .tt-modern-pill {
+            display: inline-block;
+            background: #FAD216;
+            color: #1e293b;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            padding: 5px 14px;
+            border-radius: 999px;
+            margin-bottom: 12px;
+        }
+        .tt-modern-hero h1 {
+            color: #0f172a;
+            font-weight: 800;
+            font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+            margin-bottom: 10px;
+        }
+        .tt-modern-hero p {
+            color: #475569;
+            font-size: 15.5px;
+            max-width: 760px;
+            line-height: 1.65;
+            margin-bottom: 22px;
+        }
+        .tt-modern-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .tt-modern-tab {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            border-radius: 999px;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            color: #1e293b;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none !important;
+            transition: all 0.2s ease;
+        }
+        .tt-modern-tab:hover {
+            border-color: #FAD216;
+            background: #fffbeb;
+            color: #0f172a;
+        }
+        .tt-modern-tab.active {
+            background: #FAD216;
+            border-color: #FAD216;
+            color: #0f172a;
+            font-weight: 700;
+        }
+        .tt-modern-section {
+            background: #f8fafc;
+            padding: 48px 0 64px;
+        }
+        .tt-modern-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .tt-modern-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 32px rgba(15, 23, 42, 0.1);
+        }
+        .tt-card-duration {
+            position: absolute;
+            bottom: 12px;
+            left: 12px;
+            background: #FAD216;
+            color: #1e293b;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        .tt-card-code {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: rgba(15, 23, 42, 0.85);
+            color: #FAD216;
+            font-size: 11.5px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        .tt-stars i {
+            color: #eab308;
+            font-size: 14px;
+        }
+        .tt-badge-soft {
+            background: #fef9c3;
+            color: #854d0e;
+            font-size: 11.5px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+        .tt-quote {
+            color: #334155;
+            font-size: 14.5px;
+            line-height: 1.7;
+            margin-bottom: 0;
+        }
+        .tt-author-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-top: 1px solid #f1f5f9;
+        }
+        .tt-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #FAD216;
+            color: #1e293b;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .tt-video-thumb {
+            position: relative;
+            height: 210px;
+            overflow: hidden;
+        }
+        .tt-video-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .tt-video-badge {
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            background: rgba(15, 23, 42, 0.85);
+            color: #ffffff;
+            font-size: 12px;
+            padding: 3px 10px;
+            border-radius: 6px;
+        }
+        .tt-play-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            background: #FAD216;
+            color: #1e293b !important;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            padding-left: 3px;
+            text-decoration: none !important;
+        }
+        .tt-tripadvisor-summary {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-left: 5px solid #FAD216;
+            border-radius: 14px;
+            padding: 24px 28px;
+        }
+        .tt-ta-bubbles {
+            display: flex;
+            gap: 4px;
+        }
+        .tt-ta-bubbles span {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #00aa6c;
+            display: inline-block;
+        }
         .tourinner img,
         .shi-destiblk .imgblk img,
         .edublk img {

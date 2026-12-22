@@ -232,6 +232,315 @@ class IndexController extends Controller
     }
 
     /**
+     * Display the Private Tours modern showcase page.
+     */
+    public function privateTours(Request $request, string $slug = 'top-5-tibet-tours'): View
+    {
+        $catalog = $this->loadThemeCatalog();
+        $allTours = $catalog['tours'];
+
+        $sections = [
+            'top-5-tibet-tours' => [
+                'label' => 'Top 5 Tibet Tours',
+                'intro' => 'Our five most-requested private Tibet journeys combining Lhasa heritage, Yamdrok Lake, Everest Base Camp, and Mount Kailash.',
+                'filter' => fn (Collection $c) => $c->take(5),
+            ],
+            'cultural-and-spiritual-tour' => [
+                'label' => 'Cultural & Spiritual Tour',
+                'intro' => 'Immersive private visits to Potala Palace, Jokhang Temple, Samye, Tashilhunpo, and sacred pilgrimage monasteries.',
+                'filter' => fn (Collection $c) => $c->whereIn('theme_slug', ['culture-and-heritage', 'religious-spiritual-tours']),
+            ],
+            'china-tibet-train-tours' => [
+                'label' => 'China Tibet Train Tours',
+                'intro' => 'Scenic Qinghai-Xizang Railway journeys from Xining, Chengdu, Beijing, Shanghai, Xi’an, Chongqing, Guangzhou, and Hong Kong.',
+                'filter' => fn (Collection $c) => $c->where('theme_slug', 'tibet-train-tour'),
+            ],
+            'overland-journeys' => [
+                'label' => 'Overland Journeys',
+                'intro' => 'Private 4WD overland expeditions along the G318 Highway, Friendship Highway, and across the Tibetan plateau.',
+                'filter' => fn (Collection $c) => $c->where('theme_slug', 'china-national-highway-318')->merge(
+                    $c->filter(fn ($t) => stripos($t['title'] . ' ' . $t['route'], 'overland') !== false || stripos($t['route'], 'Shigatse') !== false)
+                )->unique('slug'),
+            ],
+            'tibet-day-tours' => [
+                'label' => 'Tibet Day Tours',
+                'intro' => 'Short 3 to 4 day private Tibet itineraries ideal for Lhasa acclimatization, Yamdrok Lake, and monastery walks.',
+                'filter' => fn (Collection $c) => $c->filter(function ($t) {
+                    preg_match('/(\d+)\s*Days?/i', $t['duration'], $m);
+
+                    return isset($m[1]) && (int) $m[1] <= 4;
+                }),
+            ],
+            'customise-a-tour' => [
+                'label' => 'Customise A Tour',
+                'intro' => 'Design your own private Tibet itinerary with our Lhasa-based local experts — flexible pace, hotels, and routes.',
+                'filter' => fn (Collection $c) => $c->take(6),
+            ],
+            'mt-everest-adventures' => [
+                'label' => 'Mt.Everest Adventures',
+                'intro' => 'Private overland and hiking journeys to Rongbuk Monastery and Everest North Base Camp at 5,200m.',
+                'filter' => fn (Collection $c) => $c->filter(fn ($t) => stripos($t['title'] . ' ' . $t['route'], 'everest') !== false || stripos($t['title'], 'ebc') !== false),
+            ],
+            'tibet-mt-kailash-tours' => [
+                'label' => 'Tibet Mt.Kailash Tours',
+                'intro' => 'Private Mount Kailash & Lake Manasarovar pilgrimage expeditions across western Ngari and Dolma La Pass.',
+                'filter' => fn (Collection $c) => $c->filter(fn ($t) => stripos($t['title'] . ' ' . $t['route'], 'kailash') !== false || stripos($t['title'], 'ali') !== false),
+            ],
+            'tibet-trekking-adventures' => [
+                'label' => 'Tibet Trekking Adventures',
+                'intro' => 'Private guided treks from Ganden-to-Samye and Namtso Lake to Yamdrok Yumtso and Yarlung Tsangpo Canyon.',
+                'filter' => fn (Collection $c) => $c->where('theme_slug', 'trekking-and-hiking'),
+            ],
+            'motorbike-and-mountain-bike-tours' => [
+                'label' => 'Motorbike And Mountain Bike Tours',
+                'intro' => 'High-altitude plateau cycling and overland riding routes across Lhasa, Yamdrok, Nyingchi, and Everest Base Camp.',
+                'filter' => fn (Collection $c) => $c->where('theme_slug', 'cycling-trips'),
+            ],
+            'tibet-winter-tour' => [
+                'label' => 'Tibet Winter Tour',
+                'intro' => 'Peaceful winter and festival journeys including Losar, Monlam Prayer Festival, Butter Lamp Festival, and sunny Lhasa days.',
+                'filter' => fn (Collection $c) => $c->where('theme_slug', 'fairs-and-festivals'),
+            ],
+        ];
+
+        abort_if(! isset($sections[$slug]), 404);
+        $current = $sections[$slug];
+        $filtered = ($current['filter'])($allTours);
+
+        $navItems = collect($sections)->map(fn ($item, $key) => [
+            'slug' => $key,
+            'label' => $item['label'],
+        ])->values()->all();
+
+        return view('frontend.pages.collection', [
+            'groupLabel' => 'Private Tours',
+            'parentRoute' => route('private-tours.show', 'top-5-tibet-tours'),
+            'routeName' => 'private-tours.show',
+            'activeSlug' => $slug,
+            'pageTitle' => $current['label'],
+            'pageIntro' => $current['intro'],
+            'navItems' => $navItems,
+            'paginator' => $this->paginateTours($filtered, $request, 6),
+        ]);
+    }
+
+    /**
+     * Display the Group Tours modern showcase page.
+     */
+    public function groupTours(Request $request, string $slug = '4-days-tibet-lhasa-tour-package'): View
+    {
+        $catalog = $this->loadThemeCatalog();
+        $allTours = $catalog['tours'];
+
+        $sections = [
+            '4-days-tibet-lhasa-tour-package' => [
+                'label' => '4 Days Tibet Lhasa Tour Package',
+                'intro' => 'Small-group Lhasa cultural & monastery tour covering Potala Palace, Jokhang Temple, Barkhor Kora, and Sera Monastery.',
+                'filter' => fn (Collection $c) => $c->filter(fn ($t) => preg_match('/^(3|4)\s*Days?/i', $t['duration'])),
+            ],
+            '6-days-tibet-culture-tour' => [
+                'label' => '6 Days Tibet Culture Tour',
+                'intro' => '6-day small-group heritage loop from Lhasa to Yamdrok Lake, Gyantse Pelkor Chode, and Shigatse Tashilhunpo Monastery.',
+                'filter' => fn (Collection $c) => $c->filter(fn ($t) => preg_match('/^(5|6)\s*Days?/i', $t['duration']) && $t['theme_slug'] === 'culture-and-heritage'),
+            ],
+            '7-days-lhasa-to-kathmandu-overland-tour' => [
+                'label' => '7 Days Lhasa To Kathmandu Overland Tour',
+                'intro' => 'Scenic trans-Himalayan overland group journey along the Friendship Highway via Yamdrok, Shigatse, and Everest.',
+                'filter' => fn (Collection $c) => $c->filter(fn ($t) => preg_match('/^7\s*Days?/i', $t['duration']) || stripos($t['route'], 'gyantse') !== false),
+            ],
+            '8-days-tibet-everest-base-camp-group-tour' => [
+                'label' => '8 Days Tibet Everest Base Camp Group Tour',
+                'intro' => 'Small-group Everest North Base Camp expedition with gradual acclimatisation, Rongbuk Monastery, and oxygen support.',
+                'filter' => fn (Collection $c) => $c->filter(fn ($t) => stripos($t['title'] . ' ' . $t['route'], 'everest') !== false),
+            ],
+            '12-days-mount-kailash-and-nepal-border-tour' => [
+                'label' => '12 Days Mount Kailash And Nepal Border Tour',
+                'intro' => '12-day Mount Kailash & Lake Manasarovar pilgrimage group departure with full permit handling and plateau support.',
+                'filter' => fn (Collection $c) => $c->filter(fn ($t) => preg_match('/^(11|12)\s*Days?/i', $t['duration']) || stripos($t['title'], 'kailash') !== false),
+            ],
+            '15-days-kailash-mansarovar-tour' => [
+                'label' => '15 Days Kailash Mansarovar Tour',
+                'intro' => 'Extended 13–17 day Kailash Manasarovar & Ngari highland group expedition led by veteran native Tibetan guides.',
+                'filter' => fn (Collection $c) => $c->filter(fn ($t) => preg_match('/^(13|14|15|16|17)\s*Days?/i', $t['duration'])),
+            ],
+        ];
+
+        abort_if(! isset($sections[$slug]), 404);
+        $current = $sections[$slug];
+        $filtered = ($current['filter'])($allTours);
+
+        $navItems = collect($sections)->map(fn ($item, $key) => [
+            'slug' => $key,
+            'label' => $item['label'],
+        ])->values()->all();
+
+        return view('frontend.pages.collection', [
+            'groupLabel' => 'Group Tours',
+            'parentRoute' => route('group-tours.show', '4-days-tibet-lhasa-tour-package'),
+            'routeName' => 'group-tours.show',
+            'activeSlug' => $slug,
+            'pageTitle' => $current['label'],
+            'pageIntro' => $current['intro'],
+            'navItems' => $navItems,
+            'paginator' => $this->paginateTours($filtered, $request, 6),
+        ]);
+    }
+
+    /**
+     * Display the modern Testimonials pages (Client Feedback, Video Feedback, Travel Stories, Tripadvisor).
+     */
+    public function testimonials(string $type = 'client-feedback'): View
+    {
+        $allowed = ['client-feedback', 'video-feedback', 'travel-stories', 'tripadvisor-review'];
+        abort_if(! in_array($type, $allowed, true), 404);
+
+        return view('frontend.pages.testimonials', [
+            'activeType' => $type,
+            'clientFeedback' => [
+                [
+                    'name' => 'Elena Rostova',
+                    'country' => 'Germany',
+                    'date' => 'October 2026',
+                    'tour' => 'Everest Base Camp',
+                    'quote' => 'Our Tibet Travel Permits arrived on schedule, and our guide Tenzin made every monastery in Lhasa come alive. Watching sunrise over Everest North Base Camp was unforgettable.',
+                ],
+                [
+                    'name' => 'Arvind & Meera Nair',
+                    'country' => 'India',
+                    'date' => 'September 2026',
+                    'tour' => 'Mount Kailash Kora',
+                    'quote' => 'Completing the 3-day Mount Kailash kora at 5,630m felt safe and deeply spiritual thanks to the crew’s acclimatization schedule, warm meals, and constant oxygen checks.',
+                ],
+                [
+                    'name' => 'Marcus Lindqvist',
+                    'country' => 'Sweden',
+                    'date' => 'August 2026',
+                    'tour' => 'Lhasa – Shigatse Overland',
+                    'quote' => 'Working directly with a Lhasa local operator made all the difference. Clean 4x4 vehicles, careful plateau drivers, and zero hidden costs or shopping stops.',
+                ],
+                [
+                    'name' => 'Claire Beaumont',
+                    'country' => 'France',
+                    'date' => 'October 2026',
+                    'tour' => 'Namtso & Yamdrok',
+                    'quote' => 'Namtso Lake and Yamdrok Lake looked surreal. Thank you Tibet Trekking Tour for crafting a relaxed itinerary that gave us plenty of time to acclimatize.',
+                ],
+                [
+                    'name' => 'Kenji Takahashi',
+                    'country' => 'Japan',
+                    'date' => 'July 2026',
+                    'tour' => 'Photography Tour',
+                    'quote' => 'Our guide knew the exact sunrise viewpoints above Yamdrok and quiet back-alleys in Barkhor. Every permit checkpoint went smoothly.',
+                ],
+                [
+                    'name' => 'Sarah & David Jenkins',
+                    'country' => 'United Kingdom',
+                    'date' => 'May 2026',
+                    'tour' => 'Nyingchi & Lhasa',
+                    'quote' => 'Mild-altitude forest trails in Nyingchi followed by Lhasa monasteries was the perfect pace for our first visit to Tibet.',
+                ],
+            ],
+            'videoFeedback' => [
+                [
+                    'title' => 'Sunrise Over Everest North Base Camp (5,200m)',
+                    'guest' => 'Elena & Thomas',
+                    'country' => 'Germany',
+                    'route' => '8 Days Everest Base Camp',
+                    'duration' => '03:45',
+                    'image' => 'img/' . rawurlencode('mteverest .webp'),
+                    'summary' => 'Sharing how gradual acclimatisation in Lhasa and Shigatse made reaching Rongbuk Monastery comfortable and memorable.',
+                ],
+                [
+                    'title' => 'Walking the Sacred 3-Day Kailash Parikrama',
+                    'guest' => 'Arvind Nair & Group',
+                    'country' => 'India',
+                    'route' => '12 Days Kailash Yatra',
+                    'duration' => '05:12',
+                    'image' => 'img/' . rawurlencode('Tibetannomad .webp'),
+                    'summary' => 'Highlights from Darchen, Drirapuk Monastery, and crossing Dolma La Pass with our local Tibetan trekking crew.',
+                ],
+                [
+                    'title' => 'Potala Palace, Barkhor & Yamdrok Turquoise Lake',
+                    'guest' => 'Claire Beaumont',
+                    'country' => 'France',
+                    'route' => '6 Days Lhasa Culture',
+                    'duration' => '02:58',
+                    'image' => 'img/Potala.webp',
+                    'summary' => 'First-hand reflections on Tibetan hospitality, Sera Monastery debates, and walking beside Yamdrok Yumtso.',
+                ],
+            ],
+            'travelStories' => [
+                [
+                    'title' => 'Morning Pilgrims on Barkhor Street & Sera Monastery Debates',
+                    'author' => 'Liam O’Connor',
+                    'tag' => 'Culture & Heritage',
+                    'read_time' => '5 min read',
+                    'image' => 'img/Potala.webp',
+                    'tour_slug' => 'lhasa-easy-hikes',
+                    'excerpt' => 'Arriving in Lhasa at 3,650m, our guide encouraged us to slow down on day one. By morning two, walking beside local pilgrims spinning prayer wheels around Jokhang Temple felt timeless.',
+                ],
+                [
+                    'title' => 'Crossing Dolma La Pass: 3 Days Around Mount Kailash',
+                    'author' => 'Meera Nair',
+                    'tag' => 'Sacred Pilgrimage',
+                    'read_time' => '7 min read',
+                    'image' => 'img/Namtsolake.webp',
+                    'tour_slug' => 'mount-kailash-kora-pilgrimage-trek',
+                    'excerpt' => 'Standing beneath prayer flags at 5,630m with our Tibetan guide checking our pulse oximeters every few hours gave our whole group confidence and peace of mind.',
+                ],
+                [
+                    'title' => 'Green Valleys & Cypress Forests of Nyingchi',
+                    'author' => 'Hannah Lind',
+                    'tag' => 'Forest & Lake Trails',
+                    'read_time' => '4 min read',
+                    'image' => 'img/Nyingchi.webp',
+                    'tour_slug' => 'nyingchi-forest-lake-trails',
+                    'excerpt' => 'Starting at 3,100m around Basongcuo Lake and the Great Cypress Reserve let us enjoy gentle forest walks before heading higher toward Yamdrok and Gyantse.',
+                ],
+                [
+                    'title' => 'From Ganden Ridge to Samye Monastery on Foot',
+                    'author' => 'Daniel Park',
+                    'tag' => 'Trekking & Hiking',
+                    'read_time' => '6 min read',
+                    'image' => 'img/labrang-monastey.webp',
+                    'tour_slug' => 'ganden-to-samye-valley-trek',
+                    'excerpt' => 'Crossing alpine meadows and yak pastures between two of Tibet’s oldest monasteries was the highlight of our autumn expedition.',
+                ],
+            ],
+            'tripadvisorReviews' => [
+                [
+                    'headline' => 'Seamless Tibet Permit Handling & Genuine Local Guides',
+                    'author' => 'Martin K.',
+                    'trip' => 'Lhasa – Everest Base Camp (7 Days)',
+                    'date' => 'October 2026',
+                    'body' => 'Everything was handled directly from Lhasa without middlemen. Our original paper permit was waiting on arrival and our guide Tenzin was deeply knowledgeable.',
+                ],
+                [
+                    'headline' => 'Best Acclimatisation Pacing for First-Time Tibet Visitors',
+                    'author' => 'Sophia L.',
+                    'trip' => 'Lhasa & Yamdrok Lake Circuit (4 Days)',
+                    'date' => 'September 2026',
+                    'body' => 'The team kept days 1 and 2 relaxed in Lhasa with plenty of hydration reminders and oxygen checks. By day 3 at Yamdrok Lake we felt great.',
+                ],
+                [
+                    'headline' => 'Unforgettable Mount Kailash Kora with Experienced Crew',
+                    'author' => 'Rajesh V.',
+                    'trip' => 'Mount Kailash Pilgrimage (9 Days)',
+                    'date' => 'August 2026',
+                    'body' => 'Our driver and guide were calm, attentive, and carried pulse oximeters and emergency oxygen throughout the Ngari circuit. Truly transparent pricing.',
+                ],
+                [
+                    'headline' => 'Quiet Monasteries & Authentic Nyingchi Forest Trails',
+                    'author' => 'Emma W.',
+                    'trip' => 'Nyingchi Forest & Lake Trails (5 Days)',
+                    'date' => 'July 2026',
+                    'body' => 'Loved escaping the crowds at Basongcuo Lake and Yarlung Valley. Zero shopping stops and warm local hospitality.',
+                ],
+            ],
+        ]);
+    }
+
+    /**
      * Display the Brochures & Guides page.
      */
     public function brochures(): View
