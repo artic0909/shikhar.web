@@ -752,6 +752,53 @@
             background: #00aa6c;
             display: inline-block;
         }
+        /* Dual-Row Opposite Direction Marquee Showcase */
+        .tt-marquee-wrap {
+            overflow: hidden;
+            position: relative;
+            width: 100%;
+            padding: 10px 0;
+            mask-image: linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%);
+        }
+        .tt-marquee-track {
+            display: flex;
+            gap: 22px;
+            width: max-content;
+            will-change: transform;
+        }
+        .tt-marquee-ltr {
+            animation: tt-scroll-ltr 42s linear infinite;
+        }
+        .tt-marquee-rtl {
+            animation: tt-scroll-rtl 42s linear infinite;
+        }
+        .tt-marquee-wrap:hover .tt-marquee-track {
+            animation-play-state: paused;
+        }
+        .tt-marquee-item {
+            width: 360px;
+            flex: 0 0 360px;
+        }
+        .tt-marquee-item-wide {
+            width: 440px;
+            flex: 0 0 440px;
+        }
+        @keyframes tt-scroll-rtl {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        @keyframes tt-scroll-ltr {
+            0% { transform: translateX(-50%); }
+            100% { transform: translateX(0); }
+        }
+        @media (max-width: 575.98px) {
+            .tt-marquee-item,
+            .tt-marquee-item-wide {
+                width: 295px;
+                flex: 0 0 295px;
+            }
+        }
         .tourinner img,
         .shi-destiblk .imgblk img,
         .edublk img {
