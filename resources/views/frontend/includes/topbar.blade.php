@@ -29,12 +29,13 @@
                     </ul>
                 </li>
                 <li><a href="{{ route('contact') }}"><i class="fa fa-compass" aria-hidden="true"></i> Plan Trip</a></li>
-                <li class="dropdown tt-lang-wrap">
-                    <a href="javascript:void(0);" class="tt-lang-btn dropdown-toggle" id="ttLangToggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                <li class="dropdown tt-lang-wrap notranslate">
+                    <a href="javascript:void(0);" class="tt-lang-btn" id="ttLangToggle" aria-haspopup="true" aria-expanded="false">
                         <span class="tt-g-badge">G</span>
                         <span id="ttCurrentLangLabel">Select Language</span>
+                        <i class="fa fa-angle-down ml-1"></i>
                     </a>
-                    <div class="dropdown-menu dropdown-menu-right tt-lang-menu" aria-labelledby="ttLangToggle">
+                    <div class="dropdown-menu dropdown-menu-right tt-lang-menu" id="ttLangMenu" aria-labelledby="ttLangToggle">
                         <a class="dropdown-item tt-lang-option" href="javascript:void(0);" data-lang="en" data-label="Select Language">&rsaquo; English (Default)</a>
                         <a class="dropdown-item tt-lang-option" href="javascript:void(0);" data-lang="cs" data-label="Czech">&rsaquo; Czech</a>
                         <a class="dropdown-item tt-lang-option" href="javascript:void(0);" data-lang="fr" data-label="French">&rsaquo; French</a>
@@ -44,7 +45,7 @@
                         <a class="dropdown-item tt-lang-option" href="javascript:void(0);" data-lang="sk" data-label="Slovak">&rsaquo; Slovak</a>
                         <a class="dropdown-item tt-lang-option" href="javascript:void(0);" data-lang="es" data-label="Spanish">&rsaquo; Spanish</a>
                     </div>
-                    <div id="google_translate_element" class="d-none"></div>
+                    <div id="google_translate_element" class="tt-gt-hidden"></div>
                 </li>
             </ul>
         </div>

@@ -48,6 +48,14 @@
         .tt-lang-wrap {
             position: relative;
         }
+        .tt-gt-hidden {
+            position: absolute;
+            left: -9999px;
+            top: -9999px;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+        }
         .tt-lang-btn {
             background: #ecebf0 !important;
             color: #3e3065 !important;
@@ -74,11 +82,21 @@
             line-height: 1;
         }
         .tt-lang-menu {
-            min-width: 175px;
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            z-index: 1050;
+            min-width: 180px;
             padding: 6px 0;
+            background: #ffffff;
             border-radius: 4px;
             border: 1px solid #cbd5e1;
             box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14);
+        }
+        .tt-lang-wrap:hover .tt-lang-menu,
+        .tt-lang-menu.show {
+            display: block;
         }
         .tt-lang-menu .dropdown-item {
             font-size: 13.5px;
@@ -1122,15 +1140,24 @@
         (function() {
             function setGoogTransCookie(lang) {
                 var host = window.location.hostname;
+                var parts = host.split('.');
+                var domains = ['', host, '.' + host];
+                if (parts.length > 2) {
+                    domains.push('.' + parts.slice(-2).join('.'));
+                }
+
                 if (lang === 'en') {
-                    document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
-                    document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=' + host + ';';
-                    document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=.' + host + ';';
+                    domains.forEach(function(d) {
+                        var domAttr = d ? '; domain=' + d : '';
+                        document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/' + domAttr + ';';
+                        document.cookie = 'googtrans=/en/en; path=/' + domAttr + ';';
+                    });
                 } else {
                     var val = '/en/' + lang;
-                    document.cookie = 'googtrans=' + val + '; path=/;';
-                    document.cookie = 'googtrans=' + val + '; path=/; domain=' + host + ';';
-                    document.cookie = 'googtrans=' + val + '; path=/; domain=.' + host + ';';
+                    domains.forEach(function(d) {
+                        var domAttr = d ? '; domain=' + d : '';
+                        document.cookie = 'googtrans=' + val + '; path=/' + domAttr + ';';
+                    });
                 }
             }
 
@@ -1153,12 +1180,51 @@
             document.addEventListener('DOMContentLoaded', function() {
                 updateLangUI(getActiveLang());
 
+                var toggleBtn = document.getElementById('ttLangToggle');
+                var langMenu = document.getElementById('ttLangMenu');
+
+                if (toggleBtn && langMenu) {
+                    toggleBtn.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        langMenu.classList.toggle('show');
+                    });
+
+                    document.addEventListener('click', function(e) {
+                        if (!e.target.closest('.tt-lang-wrap')) {
+                            langMenu.classList.remove('show');
+                        }
+                    });
+                }
+
                 document.querySelectorAll('.tt-lang-option').forEach(function(opt) {
                     opt.addEventListener('click', function(e) {
                         e.preventDefault();
                         var lang = this.getAttribute('data-lang');
                         setGoogTransCookie(lang);
                         updateLangUI(lang);
+                        if (langMenu) {
+                            langMenu.classList.remove('show');
+                        }
+
+                        if (lang === 'en') {
+                            var bannerFrame = document.querySelector('iframe.goog-te-banner-frame');
+                            if (bannerFrame && bannerFrame.contentDocument) {
+                                var restoreBtn = bannerFrame.contentDocument.getElementById(':1.restore');
+                                if (restoreBtn) {
+                                    restoreBtn.click();
+                                }
+                            }
+                            var comboEn = document.querySelector('.goog-te-combo');
+                            if (comboEn) {
+                                comboEn.value = 'en';
+                                comboEn.dispatchEvent(new Event('change'));
+                            }
+                            setTimeout(function() {
+                                window.location.reload();
+                            }, 120);
+                            return;
+                        }
 
                         var combo = document.querySelector('.goog-te-combo');
                         if (combo) {
