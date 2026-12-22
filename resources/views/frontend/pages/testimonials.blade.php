@@ -141,11 +141,11 @@
                                                 <i class="fa fa-play"></i>
                                             </a>
                                         </div>
-                                        <div class="p-4 d-flex flex-column flex-grow-1">
+                                        <div class="p-3 d-flex flex-column flex-grow-1">
                                             <span class="tt-badge-soft mb-2 align-self-start">{{ $video['route'] }}</span>
-                                            <h5 class="font-weight-bold text-dark mb-2">{{ $video['title'] }}</h5>
-                                            <p class="text-muted small mb-3 flex-grow-1">{{ $video['summary'] }}</p>
-                                            <div class="small font-weight-bold text-dark">{{ $video['guest'] }} &bull; {{ $video['country'] }}</div>
+                                            <h5 class="font-weight-bold text-dark mb-1" style="font-size: 15px; line-height: 1.35;">{{ $video['title'] }}</h5>
+                                            <p class="text-muted small mb-2 flex-grow-1 tt-clamp-2">{{ $video['summary'] }}</p>
+                                            <div class="small font-weight-bold text-dark pt-2 border-top">{{ $video['guest'] }} &bull; {{ $video['country'] }}</div>
                                         </div>
                                     </div>
                                 </div>
@@ -168,11 +168,11 @@
                                                 <i class="fa fa-play"></i>
                                             </a>
                                         </div>
-                                        <div class="p-4 d-flex flex-column flex-grow-1">
+                                        <div class="p-3 d-flex flex-column flex-grow-1">
                                             <span class="tt-badge-soft mb-2 align-self-start">{{ $video['route'] }}</span>
-                                            <h5 class="font-weight-bold text-dark mb-2">{{ $video['title'] }}</h5>
-                                            <p class="text-muted small mb-3 flex-grow-1">{{ $video['summary'] }}</p>
-                                            <div class="small font-weight-bold text-dark">{{ $video['guest'] }} &bull; {{ $video['country'] }}</div>
+                                            <h5 class="font-weight-bold text-dark mb-1" style="font-size: 15px; line-height: 1.35;">{{ $video['title'] }}</h5>
+                                            <p class="text-muted small mb-2 flex-grow-1 tt-clamp-2">{{ $video['summary'] }}</p>
+                                            <div class="small font-weight-bold text-dark pt-2 border-top">{{ $video['guest'] }} &bull; {{ $video['country'] }}</div>
                                         </div>
                                     </div>
                                 </div>
@@ -193,17 +193,17 @@
                             @foreach($stRow1 as $story)
                                 <div class="tt-marquee-item-wide">
                                     <div class="tt-modern-card p-0 overflow-hidden h-100">
-                                        <img src="{{ asset($story['image']) }}" alt="{{ $story['title'] }}" class="w-100" style="height: 220px; object-fit: cover;" />
-                                        <div class="p-4 d-flex flex-column flex-grow-1">
+                                        <img src="{{ asset($story['image']) }}" alt="{{ $story['title'] }}" class="w-100" style="height: 160px; object-fit: cover;" />
+                                        <div class="p-3 d-flex flex-column flex-grow-1">
                                             <div class="d-flex justify-content-between align-items-center mb-2">
                                                 <span class="tt-badge-soft">{{ $story['tag'] }}</span>
                                                 <span class="small text-muted">{{ $story['read_time'] }}</span>
                                             </div>
-                                            <h4 class="font-weight-bold text-dark mb-2" style="font-size: 18px;">{{ $story['title'] }}</h4>
-                                            <p class="text-muted small mb-3 flex-grow-1" style="line-height: 1.6;">{{ $story['excerpt'] }}</p>
+                                            <h4 class="font-weight-bold text-dark mb-1" style="font-size: 15.5px; line-height: 1.35;">{{ $story['title'] }}</h4>
+                                            <p class="text-muted small mb-2 flex-grow-1 tt-clamp-3" style="line-height: 1.5;">{{ $story['excerpt'] }}</p>
                                             <div class="d-flex justify-content-between align-items-center pt-2 border-top">
                                                 <span class="small font-weight-bold text-dark">By {{ $story['author'] }}</span>
-                                                <a href="{{ route('tours.show', $story['tour_slug']) }}" class="shi-btn btncol" style="padding: 6px 14px; font-size: 13px;">Explore Route</a>
+                                                <a href="{{ route('tours.show', $story['tour_slug']) }}" class="shi-btn btncol" style="padding: 5px 12px; font-size: 12px;">Explore Route</a>
                                             </div>
                                         </div>
                                     </div>
@@ -220,17 +220,17 @@
                             @foreach($stRow2 as $story)
                                 <div class="tt-marquee-item-wide">
                                     <div class="tt-modern-card p-0 overflow-hidden h-100">
-                                        <img src="{{ asset($story['image']) }}" alt="{{ $story['title'] }}" class="w-100" style="height: 220px; object-fit: cover;" />
-                                        <div class="p-4 d-flex flex-column flex-grow-1">
+                                        <img src="{{ asset($story['image']) }}" alt="{{ $story['title'] }}" class="w-100" style="height: 160px; object-fit: cover;" />
+                                        <div class="p-3 d-flex flex-column flex-grow-1">
                                             <div class="d-flex justify-content-between align-items-center mb-2">
                                                 <span class="tt-badge-soft">{{ $story['tag'] }}</span>
                                                 <span class="small text-muted">{{ $story['read_time'] }}</span>
                                             </div>
-                                            <h4 class="font-weight-bold text-dark mb-2" style="font-size: 18px;">{{ $story['title'] }}</h4>
-                                            <p class="text-muted small mb-3 flex-grow-1" style="line-height: 1.6;">{{ $story['excerpt'] }}</p>
+                                            <h4 class="font-weight-bold text-dark mb-1" style="font-size: 15.5px; line-height: 1.35;">{{ $story['title'] }}</h4>
+                                            <p class="text-muted small mb-2 flex-grow-1 tt-clamp-3" style="line-height: 1.5;">{{ $story['excerpt'] }}</p>
                                             <div class="d-flex justify-content-between align-items-center pt-2 border-top">
                                                 <span class="small font-weight-bold text-dark">By {{ $story['author'] }}</span>
-                                                <a href="{{ route('tours.show', $story['tour_slug']) }}" class="shi-btn btncol" style="padding: 6px 14px; font-size: 13px;">Explore Route</a>
+                                                <a href="{{ route('tours.show', $story['tour_slug']) }}" class="shi-btn btncol" style="padding: 5px 12px; font-size: 12px;">Explore Route</a>
                                             </div>
                                         </div>
                                     </div>

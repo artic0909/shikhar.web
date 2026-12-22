@@ -698,7 +698,7 @@
         }
         .tt-video-thumb {
             position: relative;
-            height: 210px;
+            height: 155px;
             overflow: hidden;
         }
         .tt-video-thumb img {
@@ -709,30 +709,42 @@
         }
         .tt-video-badge {
             position: absolute;
-            bottom: 12px;
-            right: 12px;
+            bottom: 10px;
+            right: 10px;
             background: rgba(15, 23, 42, 0.85);
             color: #ffffff;
-            font-size: 12px;
-            padding: 3px 10px;
-            border-radius: 6px;
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 5px;
         }
         .tt-play-btn {
             position: absolute;
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            width: 54px;
-            height: 54px;
+            width: 44px;
+            height: 44px;
             border-radius: 50%;
             background: #FAD216;
             color: #1e293b !important;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 18px;
+            font-size: 15px;
             padding-left: 3px;
             text-decoration: none !important;
+        }
+        .tt-clamp-2 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .tt-clamp-3 {
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
         }
         .tt-tripadvisor-summary {
             background: #ffffff;
@@ -777,12 +789,12 @@
             animation-play-state: paused;
         }
         .tt-marquee-item {
-            width: 360px;
-            flex: 0 0 360px;
+            width: 300px;
+            flex: 0 0 300px;
         }
         .tt-marquee-item-wide {
-            width: 440px;
-            flex: 0 0 440px;
+            width: 330px;
+            flex: 0 0 330px;
         }
         @keyframes tt-scroll-rtl {
             0% { transform: translateX(0); }
@@ -795,8 +807,8 @@
         @media (max-width: 575.98px) {
             .tt-marquee-item,
             .tt-marquee-item-wide {
-                width: 295px;
-                flex: 0 0 295px;
+                width: 265px;
+                flex: 0 0 265px;
             }
         }
         .tourinner img,
