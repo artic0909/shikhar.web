@@ -41,6 +41,56 @@
         .goog-te-gadget-simple span {
             color: #3e3065 !important;
         }
+        .goog-te-banner-frame.skiptranslate,
+        iframe.goog-te-banner-frame {
+            display: none !important;
+        }
+        .tt-lang-wrap {
+            position: relative;
+        }
+        .tt-lang-btn {
+            background: #ecebf0 !important;
+            color: #3e3065 !important;
+            font-size: 12.5px !important;
+            font-weight: 700 !important;
+            padding: 5px 10px !important;
+            border-radius: 4px;
+            display: inline-flex !important;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none !important;
+        }
+        .tt-g-badge {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: conic-gradient(#4285f4 0 90deg, #34a853 90deg 180deg, #fbbc05 180deg 270deg, #ea4335 270deg 360deg);
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+        }
+        .tt-lang-menu {
+            min-width: 175px;
+            padding: 6px 0;
+            border-radius: 4px;
+            border: 1px solid #cbd5e1;
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14);
+        }
+        .tt-lang-menu .dropdown-item {
+            font-size: 13.5px;
+            padding: 6px 14px;
+            color: #1e3a8a;
+        }
+        .tt-lang-menu .dropdown-item.active,
+        .tt-lang-menu .dropdown-item:hover {
+            background: #f1f5f9;
+            color: #0f172a;
+            font-weight: 700;
+        }
         ul.spi-topright li {
             margin-right: 5px;
             font-size: 14px;
@@ -1065,11 +1115,64 @@
             new google.translate.TranslateElement({
                 pageLanguage: 'en',
                 includedLanguages: "en,de,ja,es,it,sk,cs,fr",
-                layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+                autoDisplay: false
             }, 'google_translate_element');
         }
+
+        (function() {
+            function setGoogTransCookie(lang) {
+                var host = window.location.hostname;
+                if (lang === 'en') {
+                    document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
+                    document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=' + host + ';';
+                    document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=.' + host + ';';
+                } else {
+                    var val = '/en/' + lang;
+                    document.cookie = 'googtrans=' + val + '; path=/;';
+                    document.cookie = 'googtrans=' + val + '; path=/; domain=' + host + ';';
+                    document.cookie = 'googtrans=' + val + '; path=/; domain=.' + host + ';';
+                }
+            }
+
+            function getActiveLang() {
+                var match = document.cookie.match(/(?:^|;\s*)googtrans=\/en\/([a-zA-Z-]+)/);
+                return match ? match[1] : 'en';
+            }
+
+            function updateLangUI(lang) {
+                var labelEl = document.getElementById('ttCurrentLangLabel');
+                document.querySelectorAll('.tt-lang-option').forEach(function(opt) {
+                    var isActive = opt.getAttribute('data-lang') === lang;
+                    opt.classList.toggle('active', isActive);
+                    if (isActive && labelEl) {
+                        labelEl.textContent = opt.getAttribute('data-label') || 'Select Language';
+                    }
+                });
+            }
+
+            document.addEventListener('DOMContentLoaded', function() {
+                updateLangUI(getActiveLang());
+
+                document.querySelectorAll('.tt-lang-option').forEach(function(opt) {
+                    opt.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        var lang = this.getAttribute('data-lang');
+                        setGoogTransCookie(lang);
+                        updateLangUI(lang);
+
+                        var combo = document.querySelector('.goog-te-combo');
+                        if (combo) {
+                            combo.value = lang;
+                            combo.dispatchEvent(new Event('change'));
+                        } else {
+                            window.location.reload();
+                        }
+                    });
+                });
+            });
+        })();
     </script>
-    <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+    <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
     @stack('scripts')
 </body>
