@@ -508,6 +508,10 @@
             color: #1e293b !important;
             font-weight: 700;
         }
+        .moreless-button {
+            display: inline-block;
+            margin-bottom: 24px !important;
+        }
         .staicblk .frmblkleft h2 {
             color: #1e293b;
             font-size: 22px;
