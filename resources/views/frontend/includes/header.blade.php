@@ -13,12 +13,6 @@
                         <a class="nav-link" href="{{ route('about') }}">About Us</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="{{ route('themes.index') }}">Trip Themes</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ route('destinations.index') }}">Destinations</a>
-                    </li>
-                    <li class="nav-item">
                         <a class="nav-link" href="{{ route('tours.index') }}">Tibet Tours</a>
                     </li>
                     <li class="nav-item dropdown">
@@ -55,6 +49,12 @@
                                 <a class="dropdown-item" href="{{ route('group-tours.show', '15-days-kailash-mansarovar-tour') }}"><span>15 Days Kailash Mansarovar Tour</span></a>
                             </div>
                         </div>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ route('themes.index') }}">Trip Themes</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ route('destinations.index') }}">Destinations</a>
                     </li>
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="{{ route('testimonials.show') }}" id="navbarDropdownTestimonial" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
