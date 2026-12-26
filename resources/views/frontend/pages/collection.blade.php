@@ -77,78 +77,80 @@
                 if ($rowTwo->isEmpty()) {
                     $rowTwo = $rowOne->reverse()->values();
                 }
+                while ($rowOne->count() > 0 && $rowOne->count() < 5) {
+                    $rowOne = $rowOne->concat($rowOne)->values();
+                }
+                while ($rowTwo->count() > 0 && $rowTwo->count() < 5) {
+                    $rowTwo = $rowTwo->concat($rowTwo)->values();
+                }
             @endphp
 
             @if($collection->isNotEmpty())
-                {{-- Row 1: Left to Right --}}
-                <div class="tt-marquee-wrap mb-3">
-                    <div class="tt-marquee-track tt-marquee-ltr">
-                        @for($dup = 0; $dup < 2; $dup++)
-                            @foreach($rowOne as $tour)
-                                <div class="tt-marquee-item">
-                                    <div class="tt-modern-card p-0 overflow-hidden h-100">
-                                        <div class="position-relative">
-                                            <a href="{{ route('tours.show', $tour['slug']) }}">
-                                                <img src="{{ str_starts_with($tour['image'], 'http') ? $tour['image'] : asset($tour['image']) }}" alt="{{ $tour['short_title'] }}" class="w-100" style="height: 210px; object-fit: cover; display: block;" />
-                                            </a>
-                                            <span class="tt-card-duration">{{ $tour['duration'] }}</span>
-                                            <span class="tt-card-code">{{ $tour['code'] }}</span>
+                {{-- Row 1: Left to Right (4 visible, scroll 1 by 1) --}}
+                <div class="swiper-container tt-collection-swiper tt-collection-swiper-ltr mb-4">
+                    <div class="swiper-wrapper">
+                        @foreach($rowOne as $tour)
+                            <div class="swiper-slide">
+                                <div class="tt-modern-card p-0 overflow-hidden h-100 w-100">
+                                    <div class="position-relative">
+                                        <a href="{{ route('tours.show', $tour['slug']) }}">
+                                            <img src="{{ str_starts_with($tour['image'], 'http') ? $tour['image'] : asset($tour['image']) }}" alt="{{ $tour['short_title'] }}" class="w-100" style="height: 200px; object-fit: cover; display: block;" />
+                                        </a>
+                                        <span class="tt-card-duration">{{ $tour['duration'] }}</span>
+                                        <span class="tt-card-code">{{ $tour['code'] }}</span>
+                                    </div>
+                                    <div class="p-3 d-flex flex-column flex-grow-1">
+                                        <div class="small font-weight-bold text-uppercase mb-1" style="color: #b45309; letter-spacing: 0.04em;">
+                                            {{ $tour['theme'] }}
                                         </div>
-                                        <div class="p-4 d-flex flex-column flex-grow-1">
-                                            <div class="small font-weight-bold text-uppercase mb-1" style="color: #b45309; letter-spacing: 0.04em;">
-                                                {{ $tour['theme'] }}
-                                            </div>
-                                            <h4 class="font-weight-bold mb-2" style="font-size: 17px; line-height: 1.35;">
-                                                <a href="{{ route('tours.show', $tour['slug']) }}" class="text-dark text-decoration-none">{{ $tour['title'] }}</a>
-                                            </h4>
-                                            <p class="small text-muted mb-3 flex-grow-1" style="line-height: 1.55;">
-                                                <strong>Route:</strong> {{ $tour['route'] }}
-                                            </p>
-                                            <div class="d-flex pt-3 border-top" style="gap: 10px;">
-                                                <a href="{{ route('tours.show', $tour['slug']) }}" class="shi-btn btncol flex-fill text-center" style="padding: 8px 12px; font-size: 13px;">View Itinerary</a>
-                                                <a href="{{ route('contact') }}" class="shi-btn flex-fill text-center" style="padding: 8px 12px; font-size: 13px;">Book Now</a>
-                                            </div>
+                                        <h4 class="font-weight-bold mb-2" style="font-size: 16px; line-height: 1.35;">
+                                            <a href="{{ route('tours.show', $tour['slug']) }}" class="text-dark text-decoration-none">{{ $tour['title'] }}</a>
+                                        </h4>
+                                        <p class="small text-muted mb-3 flex-grow-1" style="line-height: 1.5;">
+                                            <strong>Route:</strong> {{ $tour['route'] }}
+                                        </p>
+                                        <div class="d-flex pt-2 border-top" style="gap: 8px;">
+                                            <a href="{{ route('tours.show', $tour['slug']) }}" class="shi-btn btncol flex-fill text-center" style="padding: 7px 10px; font-size: 12px;">View Itinerary</a>
+                                            <a href="{{ route('contact') }}" class="shi-btn flex-fill text-center" style="padding: 7px 10px; font-size: 12px;">Book Now</a>
                                         </div>
                                     </div>
                                 </div>
-                            @endforeach
-                        @endfor
+                            </div>
+                        @endforeach
                     </div>
                 </div>
 
-                {{-- Row 2: Right to Left --}}
-                <div class="tt-marquee-wrap mb-4">
-                    <div class="tt-marquee-track tt-marquee-rtl">
-                        @for($dup = 0; $dup < 2; $dup++)
-                            @foreach($rowTwo as $tour)
-                                <div class="tt-marquee-item">
-                                    <div class="tt-modern-card p-0 overflow-hidden h-100">
-                                        <div class="position-relative">
-                                            <a href="{{ route('tours.show', $tour['slug']) }}">
-                                                <img src="{{ str_starts_with($tour['image'], 'http') ? $tour['image'] : asset($tour['image']) }}" alt="{{ $tour['short_title'] }}" class="w-100" style="height: 210px; object-fit: cover; display: block;" />
-                                            </a>
-                                            <span class="tt-card-duration">{{ $tour['duration'] }}</span>
-                                            <span class="tt-card-code">{{ $tour['code'] }}</span>
+                {{-- Row 2: Right to Left (4 visible, scroll 1 by 1) --}}
+                <div class="swiper-container tt-collection-swiper tt-collection-swiper-rtl mb-4">
+                    <div class="swiper-wrapper">
+                        @foreach($rowTwo as $tour)
+                            <div class="swiper-slide">
+                                <div class="tt-modern-card p-0 overflow-hidden h-100 w-100">
+                                    <div class="position-relative">
+                                        <a href="{{ route('tours.show', $tour['slug']) }}">
+                                            <img src="{{ str_starts_with($tour['image'], 'http') ? $tour['image'] : asset($tour['image']) }}" alt="{{ $tour['short_title'] }}" class="w-100" style="height: 200px; object-fit: cover; display: block;" />
+                                        </a>
+                                        <span class="tt-card-duration">{{ $tour['duration'] }}</span>
+                                        <span class="tt-card-code">{{ $tour['code'] }}</span>
+                                    </div>
+                                    <div class="p-3 d-flex flex-column flex-grow-1">
+                                        <div class="small font-weight-bold text-uppercase mb-1" style="color: #b45309; letter-spacing: 0.04em;">
+                                            {{ $tour['theme'] }}
                                         </div>
-                                        <div class="p-4 d-flex flex-column flex-grow-1">
-                                            <div class="small font-weight-bold text-uppercase mb-1" style="color: #b45309; letter-spacing: 0.04em;">
-                                                {{ $tour['theme'] }}
-                                            </div>
-                                            <h4 class="font-weight-bold mb-2" style="font-size: 17px; line-height: 1.35;">
-                                                <a href="{{ route('tours.show', $tour['slug']) }}" class="text-dark text-decoration-none">{{ $tour['title'] }}</a>
-                                            </h4>
-                                            <p class="small text-muted mb-3 flex-grow-1" style="line-height: 1.55;">
-                                                <strong>Route:</strong> {{ $tour['route'] }}
-                                            </p>
-                                            <div class="d-flex pt-3 border-top" style="gap: 10px;">
-                                                <a href="{{ route('tours.show', $tour['slug']) }}" class="shi-btn btncol flex-fill text-center" style="padding: 8px 12px; font-size: 13px;">View Itinerary</a>
-                                                <a href="{{ route('contact') }}" class="shi-btn flex-fill text-center" style="padding: 8px 12px; font-size: 13px;">Book Now</a>
-                                            </div>
+                                        <h4 class="font-weight-bold mb-2" style="font-size: 16px; line-height: 1.35;">
+                                            <a href="{{ route('tours.show', $tour['slug']) }}" class="text-dark text-decoration-none">{{ $tour['title'] }}</a>
+                                        </h4>
+                                        <p class="small text-muted mb-3 flex-grow-1" style="line-height: 1.5;">
+                                            <strong>Route:</strong> {{ $tour['route'] }}
+                                        </p>
+                                        <div class="d-flex pt-2 border-top" style="gap: 8px;">
+                                            <a href="{{ route('tours.show', $tour['slug']) }}" class="shi-btn btncol flex-fill text-center" style="padding: 7px 10px; font-size: 12px;">View Itinerary</a>
+                                            <a href="{{ route('contact') }}" class="shi-btn flex-fill text-center" style="padding: 7px 10px; font-size: 12px;">Book Now</a>
                                         </div>
                                     </div>
                                 </div>
-                            @endforeach
-                        @endfor
+                            </div>
+                        @endforeach
                     </div>
                 </div>
             @else
@@ -164,3 +166,56 @@
         </div>
     </div>
 @endsection
+
+@push('styles')
+<style>
+    .tt-collection-swiper {
+        overflow: hidden;
+        padding: 8px 2px 14px;
+    }
+    .tt-collection-swiper .swiper-slide {
+        height: auto;
+        display: flex;
+    }
+</style>
+@endpush
+
+@push('scripts')
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        if (typeof Swiper === 'undefined') {
+            return;
+        }
+        document.querySelectorAll('.tt-collection-swiper').forEach(function (el) {
+            var isRtl = el.classList.contains('tt-collection-swiper-rtl');
+            var instance = new Swiper(el, {
+                slidesPerView: 1,
+                slidesPerGroup: 1,
+                spaceBetween: 18,
+                loop: true,
+                speed: 450,
+                autoplay: {
+                    delay: 1400,
+                    disableOnInteraction: false,
+                    reverseDirection: isRtl
+                },
+                breakpoints: {
+                    576: { slidesPerView: 2, spaceBetween: 18 },
+                    768: { slidesPerView: 3, spaceBetween: 20 },
+                    992: { slidesPerView: 4, spaceBetween: 22 }
+                }
+            });
+            el.addEventListener('mouseenter', function () {
+                if (instance.autoplay) {
+                    instance.autoplay.stop();
+                }
+            });
+            el.addEventListener('mouseleave', function () {
+                if (instance.autoplay) {
+                    instance.autoplay.start();
+                }
+            });
+        });
+    });
+</script>
+@endpush
