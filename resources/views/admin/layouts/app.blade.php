@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@yield('title', 'Admin Dashboard | Tibet Trekking Tour')</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #f8fafc;
+            color: #111827;
+            font-size: 14px;
+        }
+        .admin-shell {
+            display: flex;
+            min-height: 100vh;
+        }
+        /* Sidebar (Metis Style) */
+        .admin-sidebar {
+            width: 244px;
+            flex-shrink: 0;
+            background: #ffffff;
+            border-right: 1px solid #e5e7eb;
+            display: flex;
+            flex-direction: column;
+            transition: margin-left 0.25s ease;
+            z-index: 40;
+        }
+        .admin-sidebar.collapsed {
+            margin-left: -244px;
+        }
+        .sidebar-brand {
+            height: 60px;
+            padding: 0 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        .brand-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: #111827;
+            font-weight: 700;
+            font-size: 16px;
+        }
+        .brand-badge {
+            width: 28px;
+            height: 28px;
+            border-radius: 7px;
+            background: #2563eb;
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 700;
+        }
+        .sidebar-toggle-btn {
+            background: transparent;
+            border: none;
+            color: #6b7280;
+            cursor: pointer;
+            padding: 6px;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+        .sidebar-toggle-btn:hover {
+            background: #f3f4f6;
+            color: #111827;
+        }
+        .sidebar-nav {
+            padding: 14px 12px;
+            flex: 1;
+            overflow-y: auto;
+        }
+        .nav-section-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: #9ca3af;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            padding: 16px 12px 6px;
+        }
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 9px 12px;
+            border-radius: 8px;
+            color: #4b5563;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 13.5px;
+            margin-bottom: 2px;
+            transition: background 0.15s, color 0.15s;
+        }
+        .sidebar-link:hover {
+            background: #f9fafb;
+            color: #111827;
+        }
+        .sidebar-link.active {
+            background: #f3f4f6;
+            color: #111827;
+            font-weight: 600;
+        }
+        .sidebar-link-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .sidebar-link-left i {
+            width: 18px;
+            text-align: center;
+            color: #6b7280;
+            font-size: 14px;
+        }
+        .sidebar-link.active .sidebar-link-left i {
+            color: #111827;
+        }
+        .pill-badge {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 2px 7px;
+            border-radius: 999px;
+            line-height: 1.2;
+        }
+        .pill-red { background: #ef4444; color: #ffffff; }
+        .pill-green { background: #10b981; color: #ffffff; }
+        .pill-blue { background: #2563eb; color: #ffffff; }
+
+        /* Main Area */
+        .admin-main {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+        }
+        .admin-topbar {
+            height: 60px;
+            background: #ffffff;
+            border-bottom: 1px solid #e5e7eb;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .topbar-search {
+            position: relative;
+            width: 300px;
+            max-width: 100%;
+        }
+        .topbar-search input {
+            width: 100%;
+            height: 36px;
+            background: #f8fafc;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 0 36px 0 12px;
+            font-size: 13px;
+            color: #111827;
+            outline: none;
+        }
+        .topbar-search input:focus {
+            border-color: #2563eb;
+            background: #ffffff;
+        }
+        .topbar-search i {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9ca3af;
+            font-size: 13px;
+        }
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .icon-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            border: 1px solid transparent;
+            background: transparent;
+            color: #4b5563;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            position: relative;
+            font-size: 14px;
+            text-decoration: none;
+        }
+        .icon-btn:hover {
+            background: #f3f4f6;
+            color: #111827;
+        }
+        .notif-dot {
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            background: #ef4444;
+            color: #ffffff;
+            font-size: 10px;
+            font-weight: 700;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .user-menu {
+            position: relative;
+        }
+        .user-trigger {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 8px;
+            color: #111827;
+            font-weight: 500;
+            font-size: 13.5px;
+        }
+        .user-trigger:hover {
+            background: #f3f4f6;
+        }
+        .user-avatar {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #e5e7eb;
+            color: #374151;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        .user-dropdown {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: calc(100% + 6px);
+            width: 210px;
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+            padding: 6px;
+            z-index: 50;
+        }
+        .user-dropdown.show {
+            display: block;
+        }
+        .user-dropdown-header {
+            padding: 8px 10px;
+            border-bottom: 1px solid #f1f5f9;
+            margin-bottom: 4px;
+        }
+        .user-dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+            padding: 8px 10px;
+            border: none;
+            background: transparent;
+            color: #374151;
+            font-size: 13px;
+            text-align: left;
+            border-radius: 6px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .user-dropdown-item:hover {
+            background: #f3f4f6;
+            color: #111827;
+        }
+        .admin-content {
+            padding: 24px;
+            max-width: 1440px;
+            width: 100%;
+            margin: 0 auto;
+        }
+        /* Shared Metis Cards & Tables */
+        .page-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        .page-head h1 {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 700;
+            color: #111827;
+        }
+        .page-head p {
+            margin: 3px 0 0;
+            font-size: 12.5px;
+            color: #6b7280;
+        }
+        .head-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-primary-metis {
+            background: #2563eb;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 14px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn-primary-metis:hover {
+            background: #1d4ed8;
+        }
+        .btn-outline-metis {
+            background: #ffffff;
+            color: #374151;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            width: 34px;
+            height: 34px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .btn-outline-metis:hover {
+            background: #f9fafb;
+        }
+        .metis-card {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 18px 20px;
+        }
+        .metis-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .metis-table th {
+            text-align: left;
+            font-size: 11.5px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #6b7280;
+            padding: 10px 12px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .metis-table td {
+            padding: 12px;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 13.5px;
+            color: #1f2937;
+        }
+        .metis-table tr:last-child td {
+            border-bottom: none;
+        }
+        @media (max-width: 991.98px) {
+            .admin-sidebar {
+                position: fixed;
+                top: 0;
+                bottom: 0;
+                left: 0;
+                margin-left: -244px;
+                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            }
+            .admin-sidebar.open-mobile {
+                margin-left: 0;
+            }
+            .topbar-search {
+                width: 180px;
+            }
+            .admin-content {
+                padding: 16px;
+            }
+        }
+    </style>
+    @stack('styles')
+</head>
+<body>
+    <div class="admin-shell">
+        <aside class="admin-sidebar" id="adminSidebar">
+            <div class="sidebar-brand">
+                <a href="{{ route('admin.dashboard') }}" class="brand-left">
+                    <span class="brand-badge">M</span>
+                    <span>Tibet Admin</span>
+                </a>
+                <button type="button" class="sidebar-toggle-btn" id="sidebarCloseBtn" title="Toggle Sidebar">
+                    <i class="fa fa-bars"></i>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="{{ route('admin.dashboard') }}" class="sidebar-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
+                    <span class="sidebar-link-left"><i class="fa fa-th-large"></i> Dashboard</span>
+                </a>
+
+                <a href="{{ route('admin.tours') }}" class="sidebar-link {{ request()->routeIs('admin.tours') ? 'active' : '' }}">
+                    <span class="sidebar-link-left"><i class="fa fa-cube"></i> Tour Packages</span>
+                    <span class="pill-badge pill-red">Hot</span>
+                </a>
+
+                <a href="{{ route('admin.themes') }}" class="sidebar-link {{ request()->routeIs('admin.themes') ? 'active' : '' }}">
+                    <span class="sidebar-link-left"><i class="fa fa-line-chart"></i> Trip Themes</span>
+                    <span class="pill-badge pill-green">10</span>
+                </a>
+
+                <a href="{{ route('destinations.index') }}" target="_blank" class="sidebar-link">
+                    <span class="sidebar-link-left"><i class="fa fa-map-marker"></i> Destinations</span>
+                </a>
+
+                <a href="{{ route('private-tours.show') }}" target="_blank" class="sidebar-link">
+                    <span class="sidebar-link-left"><i class="fa fa-compass"></i> Private Tours</span>
+                </a>
+
+                <a href="{{ route('group-tours.show') }}" target="_blank" class="sidebar-link">
+                    <span class="sidebar-link-left"><i class="fa fa-users"></i> Group Tours</span>
+                </a>
+
+                <a href="{{ route('testimonials.show') }}" target="_blank" class="sidebar-link">
+                    <span class="sidebar-link-left"><i class="fa fa-star-o"></i> Testimonials</span>
+                    <span class="pill-badge pill-blue">New</span>
+                </a>
+
+                <a href="{{ route('admin.enquiries') }}" class="sidebar-link {{ request()->routeIs('admin.enquiries') ? 'active' : '' }}">
+                    <span class="sidebar-link-left"><i class="fa fa-comment-o"></i> Enquiries</span>
+                    <span class="pill-badge pill-red">3</span>
+                </a>
+
+                <a href="{{ route('about.tibet-permit-guide') }}" target="_blank" class="sidebar-link">
+                    <span class="sidebar-link-left"><i class="fa fa-file-text-o"></i> Permit Guides</span>
+                </a>
+
+                <a href="{{ route('home') }}" target="_blank" class="sidebar-link">
+                    <span class="sidebar-link-left"><i class="fa fa-external-link"></i> View Website</span>
+                </a>
+
+                <div class="nav-section-label">Admin</div>
+
+                <a href="{{ route('admin.settings') }}" class="sidebar-link {{ request()->routeIs('admin.settings') ? 'active' : '' }}">
+                    <span class="sidebar-link-left"><i class="fa fa-cog"></i> Settings</span>
+                </a>
+
+                <a href="{{ route('admin.settings') }}#security" class="sidebar-link">
+                    <span class="sidebar-link-left"><i class="fa fa-shield"></i> Security</span>
+                </a>
+
+                <a href="{{ route('contact') }}" target="_blank" class="sidebar-link">
+                    <span class="sidebar-link-left"><i class="fa fa-question-circle-o"></i> Help &amp; Support</span>
+                </a>
+            </nav>
+        </aside>
+
+        <div class="admin-main">
+            <header class="admin-topbar">
+                <div class="topbar-left">
+                    <button type="button" class="sidebar-toggle-btn" id="topbarMenuBtn" title="Menu">
+                        <i class="fa fa-bars"></i>
+                    </button>
+                    <div class="topbar-search">
+                        <input type="text" placeholder="Search... (⌘K)">
+                        <i class="fa fa-search"></i>
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+                    <button type="button" class="icon-btn" title="Fullscreen" onclick="document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()">
+                        <i class="fa fa-expand"></i>
+                    </button>
+                    <a href="{{ route('admin.enquiries') }}" class="icon-btn" title="Notifications">
+                        <i class="fa fa-bell-o"></i>
+                        <span class="notif-dot">3</span>
+                    </a>
+
+                    <div class="user-menu">
+                        <button type="button" class="user-trigger" id="adminUserBtn">
+                            <span class="user-avatar">{{ auth()->user()->initials() }}</span>
+                            <span>{{ auth()->user()->name }}</span>
+                            <i class="fa fa-angle-down" style="color: #6b7280;"></i>
+                        </button>
+                        <div class="user-dropdown" id="adminUserDropdown">
+                            <div class="user-dropdown-header">
+                                <div style="font-weight: 600; font-size: 13px;">{{ auth()->user()->name }}</div>
+                                <div style="font-size: 12px; color: #6b7280;">{{ auth()->user()->email }}</div>
+                            </div>
+                            <a href="{{ route('admin.settings') }}" class="user-dropdown-item">
+                                <i class="fa fa-cog"></i> Settings
+                            </a>
+                            <form method="POST" action="{{ route('admin.logout') }}">
+                                @csrf
+                                <button type="submit" class="user-dropdown-item" style="color: #dc2626;">
+                                    <i class="fa fa-sign-out"></i> Sign Out
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <main class="admin-content">
+                @yield('content')
+            </main>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            var sidebar = document.getElementById('adminSidebar');
+            var topBtn = document.getElementById('topbarMenuBtn');
+            var sideBtn = document.getElementById('sidebarCloseBtn');
+
+            function toggleSidebar() {
+                if (window.innerWidth <= 991) {
+                    sidebar.classList.toggle('open-mobile');
+                } else {
+                    sidebar.classList.toggle('collapsed');
+                }
+            }
+
+            if (topBtn) topBtn.addEventListener('click', toggleSidebar);
+            if (sideBtn) sideBtn.addEventListener('click', toggleSidebar);
+
+            var userBtn = document.getElementById('adminUserBtn');
+            var userDrop = document.getElementById('adminUserDropdown');
+            if (userBtn && userDrop) {
+                userBtn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    userDrop.classList.toggle('show');
+                });
+                document.addEventListener('click', function(e) {
+                    if (!e.target.closest('.user-menu')) {
+                        userDrop.classList.remove('show');
+                    }
+                });
+            }
+        })();
+    </script>
+    @stack('scripts')
+</body>
+</html>
