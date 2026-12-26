@@ -417,8 +417,8 @@
         <aside class="admin-sidebar" id="adminSidebar">
             <div class="sidebar-brand">
                 <a href="{{ route('admin.dashboard') }}" class="brand-left">
-                    <span class="brand-badge">M</span>
-                    <span>Tibet Admin</span>
+                    <img src="{{ asset('logo.png') }}" alt="Tibet Trekking Tour" style="height: 36px; width: auto; object-fit: contain; display: block;">
+                    <span>Tibet Trekking</span>
                 </a>
                 <button type="button" class="sidebar-toggle-btn" id="sidebarCloseBtn" title="Toggle Sidebar">
                     <i class="fa fa-bars"></i>

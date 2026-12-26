@@ -144,8 +144,8 @@
 <body>
     <div class="login-card">
         <div class="brand-row">
-            <span class="brand-badge">M</span>
-            <span class="brand-title">Tibet Admin</span>
+            <img src="{{ asset('logo.png') }}" alt="Tibet Trekking Tour" style="height: 42px; width: auto; object-fit: contain; display: block;">
+            <span class="brand-title">Tibet Trekking</span>
         </div>
 
         <h1>Sign in to Dashboard</h1>
