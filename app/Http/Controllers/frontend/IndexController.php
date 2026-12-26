@@ -259,14 +259,14 @@ class IndexController extends Controller
                 'label' => 'Overland Journeys',
                 'intro' => 'Private 4WD overland expeditions along the G318 Highway, Friendship Highway, and across the Tibetan plateau.',
                 'filter' => fn (Collection $c) => $c->where('theme_slug', 'china-national-highway-318')->merge(
-                    $c->filter(fn ($t) => stripos($t['title'] . ' ' . $t['route'], 'overland') !== false || stripos($t['route'], 'Shigatse') !== false)
+                    $c->filter(fn ($t) => stripos(($t['title'] ?? '') . ' ' . ($t['route'] ?? ''), 'overland') !== false || stripos($t['route'] ?? '', 'Shigatse') !== false)
                 )->unique('slug'),
             ],
             'tibet-day-tours' => [
                 'label' => 'Tibet Day Tours',
                 'intro' => 'Short 3 to 4 day private Tibet itineraries ideal for Lhasa acclimatization, Yamdrok Lake, and monastery walks.',
                 'filter' => fn (Collection $c) => $c->filter(function ($t) {
-                    preg_match('/(\d+)\s*Days?/i', $t['duration'], $m);
+                    preg_match('/(\d+)\s*Days?/i', $t['duration'] ?? '', $m);
 
                     return isset($m[1]) && (int) $m[1] <= 4;
                 }),
@@ -279,12 +279,12 @@ class IndexController extends Controller
             'mt-everest-adventures' => [
                 'label' => 'Mt.Everest Adventures',
                 'intro' => 'Private overland and hiking journeys to Rongbuk Monastery and Everest North Base Camp at 5,200m.',
-                'filter' => fn (Collection $c) => $c->filter(fn ($t) => stripos($t['title'] . ' ' . $t['route'], 'everest') !== false || stripos($t['title'], 'ebc') !== false),
+                'filter' => fn (Collection $c) => $c->filter(fn ($t) => stripos(($t['title'] ?? '') . ' ' . ($t['route'] ?? ''), 'everest') !== false || stripos($t['title'] ?? '', 'ebc') !== false),
             ],
             'tibet-mt-kailash-tours' => [
                 'label' => 'Tibet Mt.Kailash Tours',
                 'intro' => 'Private Mount Kailash & Lake Manasarovar pilgrimage expeditions across western Ngari and Dolma La Pass.',
-                'filter' => fn (Collection $c) => $c->filter(fn ($t) => stripos($t['title'] . ' ' . $t['route'], 'kailash') !== false || stripos($t['title'], 'ali') !== false),
+                'filter' => fn (Collection $c) => $c->filter(fn ($t) => stripos(($t['title'] ?? '') . ' ' . ($t['route'] ?? ''), 'kailash') !== false || stripos($t['title'] ?? '', 'ali') !== false),
             ],
             'tibet-trekking-adventures' => [
                 'label' => 'Tibet Trekking Adventures',
@@ -336,32 +336,32 @@ class IndexController extends Controller
             '4-days-tibet-lhasa-tour-package' => [
                 'label' => '4 Days Tibet Lhasa Tour Package',
                 'intro' => 'Small-group Lhasa cultural & monastery tour covering Potala Palace, Jokhang Temple, Barkhor Kora, and Sera Monastery.',
-                'filter' => fn (Collection $c) => $c->filter(fn ($t) => preg_match('/^(3|4)\s*Days?/i', $t['duration'])),
+                'filter' => fn (Collection $c) => $c->filter(fn ($t) => preg_match('/^(3|4)\s*Days?/i', $t['duration'] ?? '')),
             ],
             '6-days-tibet-culture-tour' => [
                 'label' => '6 Days Tibet Culture Tour',
                 'intro' => '6-day small-group heritage loop from Lhasa to Yamdrok Lake, Gyantse Pelkor Chode, and Shigatse Tashilhunpo Monastery.',
-                'filter' => fn (Collection $c) => $c->filter(fn ($t) => preg_match('/^(5|6)\s*Days?/i', $t['duration']) && $t['theme_slug'] === 'culture-and-heritage'),
+                'filter' => fn (Collection $c) => $c->filter(fn ($t) => preg_match('/^(5|6)\s*Days?/i', $t['duration'] ?? '') && (($t['theme_slug'] ?? '') === 'culture-and-heritage' || stripos($t['theme'] ?? '', 'culture') !== false)),
             ],
             '7-days-lhasa-to-kathmandu-overland-tour' => [
                 'label' => '7 Days Lhasa To Kathmandu Overland Tour',
                 'intro' => 'Scenic trans-Himalayan overland group journey along the Friendship Highway via Yamdrok, Shigatse, and Everest.',
-                'filter' => fn (Collection $c) => $c->filter(fn ($t) => preg_match('/^7\s*Days?/i', $t['duration']) || stripos($t['route'], 'gyantse') !== false),
+                'filter' => fn (Collection $c) => $c->filter(fn ($t) => preg_match('/^7\s*Days?/i', $t['duration'] ?? '') || stripos($t['route'] ?? '', 'gyantse') !== false),
             ],
             '8-days-tibet-everest-base-camp-group-tour' => [
                 'label' => '8 Days Tibet Everest Base Camp Group Tour',
                 'intro' => 'Small-group Everest North Base Camp expedition with gradual acclimatisation, Rongbuk Monastery, and oxygen support.',
-                'filter' => fn (Collection $c) => $c->filter(fn ($t) => stripos($t['title'] . ' ' . $t['route'], 'everest') !== false),
+                'filter' => fn (Collection $c) => $c->filter(fn ($t) => stripos(($t['title'] ?? '') . ' ' . ($t['route'] ?? ''), 'everest') !== false),
             ],
             '12-days-mount-kailash-and-nepal-border-tour' => [
                 'label' => '12 Days Mount Kailash And Nepal Border Tour',
                 'intro' => '12-day Mount Kailash & Lake Manasarovar pilgrimage group departure with full permit handling and plateau support.',
-                'filter' => fn (Collection $c) => $c->filter(fn ($t) => preg_match('/^(11|12)\s*Days?/i', $t['duration']) || stripos($t['title'], 'kailash') !== false),
+                'filter' => fn (Collection $c) => $c->filter(fn ($t) => preg_match('/^(11|12)\s*Days?/i', $t['duration'] ?? '') || stripos($t['title'] ?? '', 'kailash') !== false),
             ],
             '15-days-kailash-mansarovar-tour' => [
                 'label' => '15 Days Kailash Mansarovar Tour',
                 'intro' => 'Extended 13–17 day Kailash Manasarovar & Ngari highland group expedition led by veteran native Tibetan guides.',
-                'filter' => fn (Collection $c) => $c->filter(fn ($t) => preg_match('/^(13|14|15|16|17)\s*Days?/i', $t['duration'])),
+                'filter' => fn (Collection $c) => $c->filter(fn ($t) => preg_match('/^(13|14|15|16|17)\s*Days?/i', $t['duration'] ?? '')),
             ],
         ];
 
