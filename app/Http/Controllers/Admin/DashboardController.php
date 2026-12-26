@@ -3,83 +3,36 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Destination;
+use App\Models\Enquiry;
+use App\Models\HeroSlide;
+use App\Models\NewsletterSubscriber;
+use App\Models\Partner;
+use App\Models\Testimonial;
+use App\Models\Tour;
+use App\Models\TourCollection;
+use App\Models\TripTheme;
 use Illuminate\Contracts\View\View;
 
 class DashboardController extends Controller
 {
-    /**
-     * Load parsed themes & tours catalog for admin stats and tables.
-     *
-     * @return array{themes: array<int, array<string, mixed>>, tours: array<int, array<string, mixed>>}
-     */
-    private function loadCatalog(): array
-    {
-        $path = storage_path('app/tibet_themes.json');
-        $data = file_exists($path) ? json_decode((string) file_get_contents($path), true) : [];
-
-        return [
-            'themes' => $data['themes'] ?? config('tibet_tours.themes', []),
-            'tours' => $data['tours'] ?? config('tibet_tours.tours', []),
-        ];
-    }
-
-    /**
-     * Display the Metis-style admin dashboard.
-     */
     public function index(): View
     {
-        $catalog = $this->loadCatalog();
-        $themes = collect($catalog['themes']);
-        $tours = collect($catalog['tours']);
-        $destinations = collect(config('tibet_tours.destinations', []));
+        $themes = TripTheme::withCount('tours')->orderBy('sort_order')->get();
 
         return view('admin.dashboard', [
-            'totalTours' => $tours->count(),
+            'totalTours' => Tour::count(),
             'totalThemes' => $themes->count(),
-            'totalDestinations' => $destinations->count(),
-            'themes' => $themes->all(),
-            'recentTours' => $tours->take(6)->all(),
+            'totalDestinations' => Destination::count(),
+            'totalEnquiries' => Enquiry::count(),
+            'newEnquiriesCount' => Enquiry::where('status', 'new')->count(),
+            'totalTestimonials' => Testimonial::count(),
+            'totalSlides' => HeroSlide::count(),
+            'totalCollections' => TourCollection::count(),
+            'totalPartners' => Partner::count(),
+            'totalSubscribers' => NewsletterSubscriber::count(),
+            'themes' => $themes,
+            'recentEnquiries' => Enquiry::with('tour')->latest()->take(5)->get(),
         ]);
-    }
-
-    /**
-     * Display all Tibet tour packages in the admin panel.
-     */
-    public function tours(): View
-    {
-        $catalog = $this->loadCatalog();
-
-        return view('admin.tours', [
-            'tours' => $catalog['tours'],
-            'themes' => $catalog['themes'],
-        ]);
-    }
-
-    /**
-     * Display all trip themes in the admin panel.
-     */
-    public function themes(): View
-    {
-        $catalog = $this->loadCatalog();
-
-        return view('admin.themes', [
-            'themes' => $catalog['themes'],
-        ]);
-    }
-
-    /**
-     * Display admin enquiries overview.
-     */
-    public function enquiries(): View
-    {
-        return view('admin.enquiries');
-    }
-
-    /**
-     * Display admin settings overview.
-     */
-    public function settings(): View
-    {
-        return view('admin.settings');
     }
 }

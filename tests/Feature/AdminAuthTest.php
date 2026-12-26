@@ -1,5 +1,8 @@
 <?php
 
+use App\Models\Destination;
+use App\Models\Tour;
+use App\Models\TripTheme;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
@@ -17,7 +20,7 @@ test('admin login screen can be rendered', function () {
         ->assertSee('Sign in to Dashboard');
 });
 
-test('admin can log in with seeded credentials and view dashboard pages', function () {
+test('admin can log in and access all admin crud pages', function () {
     $admin = User::factory()->create([
         'name' => 'Admin',
         'email' => 'admin@mail.com',
@@ -33,11 +36,49 @@ test('admin can log in with seeded credentials and view dashboard pages', functi
 
     $this->assertAuthenticatedAs($admin);
 
-    $this->get('/admin/dashboard')->assertStatus(200)->assertSee('Dashboard');
-    $this->get('/admin/tours')->assertStatus(200)->assertSee('Tour Packages');
-    $this->get('/admin/themes')->assertStatus(200)->assertSee('Trip Themes');
-    $this->get('/admin/enquiries')->assertStatus(200)->assertSee('Enquiries');
-    $this->get('/admin/settings')->assertStatus(200)->assertSee('admin@mail.com');
+    foreach ([
+        '/admin/dashboard',
+        '/admin/tours',
+        '/admin/tours/create',
+        '/admin/themes',
+        '/admin/themes/create',
+        '/admin/destinations',
+        '/admin/destinations/create',
+        '/admin/collections',
+        '/admin/collections/create',
+        '/admin/testimonials',
+        '/admin/testimonials/create',
+        '/admin/hero-slides',
+        '/admin/hero-slides/create',
+        '/admin/pages',
+        '/admin/enquiries',
+        '/admin/partners',
+        '/admin/settings',
+    ] as $url) {
+        $this->get($url)->assertStatus(200);
+    }
+
+    $theme = TripTheme::create(['title' => 'Test Theme', 'slug' => 'test-theme']);
+    $dest = Destination::create(['title' => 'Lhasa', 'slug' => 'lhasa']);
+
+    $this->withoutMiddleware(\Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class)
+        ->post('/admin/tours', [
+            'trip_theme_id' => $theme->id,
+            'code' => 'T-999',
+            'title' => 'Test Tibet Tour',
+            'tour_type' => 'both',
+            'is_active' => 1,
+            'destinations' => [$dest->id],
+            'itineraries' => [
+                ['day_title' => 'Day 1: Arrival', 'description' => 'Arrive in Lhasa', 'accommodation' => 'Lhasa', 'meals' => 'None'],
+            ],
+        ])
+        ->assertRedirect('/admin/tours');
+
+    $tour = Tour::where('code', 'T-999')->firstOrFail();
+    expect($tour->tripTheme->id)->toBe($theme->id);
+    expect($tour->destinations->pluck('id')->all())->toContain($dest->id);
+    expect($tour->itineraries)->toHaveCount(1);
 
     $this->withoutMiddleware(\Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class)
         ->post('/admin/logout')

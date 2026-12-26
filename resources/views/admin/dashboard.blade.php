@@ -45,7 +45,6 @@
             margin: 2px 0;
         }
         .kpi-delta-up { font-size: 12px; color: #059669; font-weight: 500; }
-        .kpi-delta-down { font-size: 12px; color: #dc2626; font-weight: 500; }
 
         .mid-grid {
             display: grid;
@@ -133,25 +132,25 @@
     <div class="page-head">
         <div>
             <h1>Dashboard</h1>
-            <p>Last 30 days &bull; updated just now</p>
+            <p>Database connected &bull; {{ $totalTours }} tours across {{ $totalThemes }} themes</p>
         </div>
         <div class="head-actions">
-            <a href="{{ route('admin.tours') }}" class="btn-primary-metis">
-                <i class="fa fa-plus"></i> New Item
+            <a href="{{ route('admin.tours.create') }}" class="btn-primary-metis">
+                <i class="fa fa-plus"></i> New Tour
             </a>
             <a href="{{ route('admin.dashboard') }}" class="btn-outline-metis" title="Refresh"><i class="fa fa-refresh"></i></a>
-            <a href="{{ route('admin.tours') }}" class="btn-outline-metis" title="Export"><i class="fa fa-download"></i></a>
+            <a href="{{ route('admin.tours.index') }}" class="btn-outline-metis" title="All Tours"><i class="fa fa-cube"></i></a>
             <a href="{{ route('admin.settings') }}" class="btn-outline-metis" title="Settings"><i class="fa fa-cog"></i></a>
         </div>
     </div>
 
     <div class="kpi-grid">
         <div class="kpi-card">
-            <div class="kpi-icon"><i class="fa fa-compass"></i></div>
+            <div class="kpi-icon"><i class="fa fa-cube"></i></div>
             <div>
                 <div class="kpi-label">Total Tours</div>
                 <div class="kpi-value">{{ $totalTours }}</div>
-                <div class="kpi-delta-up">&uarr; +12.5%</div>
+                <div class="kpi-delta-up">{{ $totalCollections }} Collections</div>
             </div>
         </div>
         <div class="kpi-card">
@@ -159,23 +158,23 @@
             <div>
                 <div class="kpi-label">Trip Themes</div>
                 <div class="kpi-value">{{ $totalThemes }}</div>
-                <div class="kpi-delta-up">&uarr; +8.2%</div>
+                <div class="kpi-delta-up">{{ $totalDestinations }} Destinations</div>
             </div>
         </div>
         <div class="kpi-card">
-            <div class="kpi-icon"><i class="fa fa-map-marker"></i></div>
+            <div class="kpi-icon"><i class="fa fa-comment-o"></i></div>
             <div>
-                <div class="kpi-label">Destinations</div>
-                <div class="kpi-value">{{ $totalDestinations }}</div>
-                <div class="kpi-delta-up">&uarr; +4.0%</div>
+                <div class="kpi-label">Enquiries</div>
+                <div class="kpi-value">{{ $totalEnquiries }}</div>
+                <div class="kpi-delta-up">{{ $newEnquiriesCount }} New</div>
             </div>
         </div>
         <div class="kpi-card">
-            <div class="kpi-icon"><i class="fa fa-clock-o"></i></div>
+            <div class="kpi-icon"><i class="fa fa-star-o"></i></div>
             <div>
-                <div class="kpi-label">Avg. Response</div>
-                <div class="kpi-value">2.3s</div>
-                <div class="kpi-delta-up">&uarr; +5.4%</div>
+                <div class="kpi-label">Testimonials</div>
+                <div class="kpi-value">{{ $totalTestimonials }}</div>
+                <div class="kpi-delta-up">{{ $totalSlides }} Hero Slides</div>
             </div>
         </div>
     </div>
@@ -198,43 +197,20 @@
 
         <div class="metis-card">
             <div class="card-head">
-                <h2>Recent Activity</h2>
+                <h2>Recent Enquiries</h2>
+                <a href="{{ route('admin.enquiries.index') }}" style="font-size: 12.5px; color: #2563eb; text-decoration: none;">View All</a>
             </div>
-            <div class="activity-item">
-                <div class="activity-icon"><i class="fa fa-user-plus"></i></div>
-                <div>
-                    <div class="activity-title">New enquiry received</div>
-                    <div class="activity-meta">Mount Kailash Kora &bull; 2 minutes ago</div>
+            @forelse($recentEnquiries as $enq)
+                <div class="activity-item">
+                    <div class="activity-icon"><i class="fa fa-envelope-o"></i></div>
+                    <div>
+                        <div class="activity-title">{{ $enq->full_name }} ({{ ucfirst(str_replace('_', ' ', $enq->status)) }})</div>
+                        <div class="activity-meta">{{ $enq->tour?->short_title ?? $enq->source }} &bull; {{ $enq->country ?? 'International' }}</div>
+                    </div>
                 </div>
-            </div>
-            <div class="activity-item">
-                <div class="activity-icon"><i class="fa fa-check-square-o"></i></div>
-                <div>
-                    <div class="activity-title">Tibet Travel Permit approved</div>
-                    <div class="activity-meta">Lhasa &ndash; Everest Group &bull; 15 minutes ago</div>
-                </div>
-            </div>
-            <div class="activity-item">
-                <div class="activity-icon"><i class="fa fa-sign-in"></i></div>
-                <div>
-                    <div class="activity-title">Admin sign-in</div>
-                    <div class="activity-meta">{{ auth()->user()->email }} &bull; Just now</div>
-                </div>
-            </div>
-            <div class="activity-item">
-                <div class="activity-icon"><i class="fa fa-file-text-o"></i></div>
-                <div>
-                    <div class="activity-title">{{ $totalTours }} tour dossiers synced</div>
-                    <div class="activity-meta">10 Trip Themes active &bull; Today</div>
-                </div>
-            </div>
-            <div class="activity-item">
-                <div class="activity-icon"><i class="fa fa-star-o"></i></div>
-                <div>
-                    <div class="activity-title">New Tripadvisor review</div>
-                    <div class="activity-meta">5.0 rating &bull; Nyingchi Forest Trails</div>
-                </div>
-            </div>
+            @empty
+                <p style="color: #6b7280; font-size: 13px;">No enquiries yet.</p>
+            @endforelse
         </div>
     </div>
 
@@ -250,7 +226,7 @@
 
         <div class="metis-card">
             <div class="card-head">
-                <h2>Tour Category Distribution</h2>
+                <h2>Content Overview</h2>
             </div>
             <div style="height: 240px;">
                 <canvas id="distributionChart"></canvas>
@@ -298,8 +274,8 @@
         });
 
         @php
-            $themeLabels = collect($themes)->take(7)->pluck('title')->values()->all();
-            $themeCounts = collect($themes)->take(7)->pluck('tour_count')->values()->all();
+            $themeLabels = $themes->take(7)->pluck('title')->values()->all();
+            $themeCounts = $themes->take(7)->pluck('tours_count')->values()->all();
         @endphp
 
         new Chart(document.getElementById('themeBarChart'), {
@@ -328,10 +304,10 @@
         new Chart(document.getElementById('distributionChart'), {
             type: 'doughnut',
             data: {
-                labels: ['Culture & Heritage', 'Trekking', 'Festivals & Photo', 'Train & G318', 'Cycling & NRI'],
+                labels: ['Tours', 'Themes', 'Destinations', 'Testimonials', 'Partners'],
                 datasets: [{
-                    data: [21, 17, 18, 10, 12],
-                    backgroundColor: ['#16a34a', '#2563eb', '#0284c7', '#d97706', '#dc2626'],
+                    data: [{{ $totalTours }}, {{ $totalThemes }}, {{ $totalDestinations }}, {{ $totalTestimonials }}, {{ $totalPartners }}],
+                    backgroundColor: ['#2563eb', '#16a34a', '#0284c7', '#d97706', '#dc2626'],
                     borderWidth: 2,
                     borderColor: '#ffffff'
                 }]
@@ -342,13 +318,6 @@
                 cutout: '64%',
                 plugins: { legend: { position: 'right' } }
             }
-        });
-
-        document.querySelectorAll('.range-tabs button').forEach(function(btn) {
-            btn.addEventListener('click', function() {
-                document.querySelectorAll('.range-tabs button').forEach(function(b) { b.classList.remove('active'); });
-                this.classList.add('active');
-            });
         });
     </script>
 @endpush

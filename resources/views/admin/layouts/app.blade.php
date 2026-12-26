@@ -390,6 +390,142 @@
         .metis-table tr:last-child td {
             border-bottom: none;
         }
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+        .form-field {
+            margin-bottom: 14px;
+        }
+        .form-field.full {
+            grid-column: 1 / -1;
+        }
+        .form-field label {
+            display: block;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 6px;
+        }
+        .form-control-metis {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 13.5px;
+            font-family: inherit;
+            color: #111827;
+            background: #ffffff;
+        }
+        .form-control-metis:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+        }
+        .alert-success-metis {
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            color: #065f46;
+            padding: 10px 14px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-size: 13.5px;
+            font-weight: 500;
+        }
+        .alert-error-metis {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #991b1b;
+            padding: 10px 14px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-size: 13.5px;
+        }
+        .action-links {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-sm-metis {
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            border: 1px solid #e5e7eb;
+            background: #ffffff;
+            color: #374151;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .btn-sm-metis:hover {
+            background: #f3f4f6;
+        }
+        .btn-sm-danger {
+            color: #dc2626;
+            border-color: #fecaca;
+            background: #fef2f2;
+        }
+        /* Metis Admin Pagination */
+        .admin-pagination-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding-top: 16px;
+            margin-top: 14px;
+            border-top: 1px solid #f1f5f9;
+        }
+        .admin-pagination-info {
+            font-size: 13px;
+            color: #6b7280;
+        }
+        .admin-pagination {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        .admin-pagination li a,
+        .admin-pagination li span {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 34px;
+            height: 34px;
+            padding: 0 10px;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+            background: #ffffff;
+            color: #374151;
+            font-size: 13px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.15s ease;
+        }
+        .admin-pagination li a:hover {
+            background: #f3f4f6;
+            border-color: #d1d5db;
+            color: #111827;
+        }
+        .admin-pagination li.active span {
+            background: #2563eb;
+            border-color: #2563eb;
+            color: #ffffff;
+            font-weight: 600;
+        }
+        .admin-pagination li.disabled span {
+            background: #f9fafb;
+            color: #9ca3af;
+            cursor: not-allowed;
+        }
+        @media (max-width: 767.98px) {
+            .form-grid { grid-template-columns: 1fr; }
+        }
         @media (max-width: 991.98px) {
             .admin-sidebar {
                 position: fixed;
@@ -430,44 +566,43 @@
                     <span class="sidebar-link-left"><i class="fa fa-th-large"></i> Dashboard</span>
                 </a>
 
-                <a href="{{ route('admin.tours') }}" class="sidebar-link {{ request()->routeIs('admin.tours') ? 'active' : '' }}">
+                <a href="{{ route('admin.tours.index') }}" class="sidebar-link {{ request()->routeIs('admin.tours.*') ? 'active' : '' }}">
                     <span class="sidebar-link-left"><i class="fa fa-cube"></i> Tour Packages</span>
                     <span class="pill-badge pill-red">Hot</span>
                 </a>
 
-                <a href="{{ route('admin.themes') }}" class="sidebar-link {{ request()->routeIs('admin.themes') ? 'active' : '' }}">
+                <a href="{{ route('admin.themes.index') }}" class="sidebar-link {{ request()->routeIs('admin.themes.*') ? 'active' : '' }}">
                     <span class="sidebar-link-left"><i class="fa fa-line-chart"></i> Trip Themes</span>
                     <span class="pill-badge pill-green">10</span>
                 </a>
 
-                <a href="{{ route('destinations.index') }}" target="_blank" class="sidebar-link">
+                <a href="{{ route('admin.destinations.index') }}" class="sidebar-link {{ request()->routeIs('admin.destinations.*') ? 'active' : '' }}">
                     <span class="sidebar-link-left"><i class="fa fa-map-marker"></i> Destinations</span>
                 </a>
 
-                <a href="{{ route('private-tours.show') }}" target="_blank" class="sidebar-link">
-                    <span class="sidebar-link-left"><i class="fa fa-compass"></i> Private Tours</span>
+                <a href="{{ route('admin.collections.index') }}" class="sidebar-link {{ request()->routeIs('admin.collections.*') ? 'active' : '' }}">
+                    <span class="sidebar-link-left"><i class="fa fa-compass"></i> Private &amp; Group</span>
                 </a>
 
-                <a href="{{ route('group-tours.show') }}" target="_blank" class="sidebar-link">
-                    <span class="sidebar-link-left"><i class="fa fa-users"></i> Group Tours</span>
-                </a>
-
-                <a href="{{ route('testimonials.show') }}" target="_blank" class="sidebar-link">
+                <a href="{{ route('admin.testimonials.index') }}" class="sidebar-link {{ request()->routeIs('admin.testimonials.*') ? 'active' : '' }}">
                     <span class="sidebar-link-left"><i class="fa fa-star-o"></i> Testimonials</span>
                     <span class="pill-badge pill-blue">New</span>
                 </a>
 
-                <a href="{{ route('admin.enquiries') }}" class="sidebar-link {{ request()->routeIs('admin.enquiries') ? 'active' : '' }}">
+                <a href="{{ route('admin.hero-slides.index') }}" class="sidebar-link {{ request()->routeIs('admin.hero-slides.*') ? 'active' : '' }}">
+                    <span class="sidebar-link-left"><i class="fa fa-picture-o"></i> Hero Slides</span>
+                </a>
+
+                <a href="{{ route('admin.enquiries.index') }}" class="sidebar-link {{ request()->routeIs('admin.enquiries.*') ? 'active' : '' }}">
                     <span class="sidebar-link-left"><i class="fa fa-comment-o"></i> Enquiries</span>
-                    <span class="pill-badge pill-red">3</span>
                 </a>
 
-                <a href="{{ route('about.tibet-permit-guide') }}" target="_blank" class="sidebar-link">
-                    <span class="sidebar-link-left"><i class="fa fa-file-text-o"></i> Permit Guides</span>
+                <a href="{{ route('admin.pages.index') }}" class="sidebar-link {{ request()->routeIs('admin.pages.*') ? 'active' : '' }}">
+                    <span class="sidebar-link-left"><i class="fa fa-file-text-o"></i> Pages</span>
                 </a>
 
-                <a href="{{ route('home') }}" target="_blank" class="sidebar-link">
-                    <span class="sidebar-link-left"><i class="fa fa-external-link"></i> View Website</span>
+                <a href="{{ route('admin.partners.index') }}" class="sidebar-link {{ request()->routeIs('admin.partners.*') ? 'active' : '' }}">
+                    <span class="sidebar-link-left"><i class="fa fa-handshake-o"></i> Partners &amp; News</span>
                 </a>
 
                 <div class="nav-section-label">Admin</div>
@@ -476,12 +611,8 @@
                     <span class="sidebar-link-left"><i class="fa fa-cog"></i> Settings</span>
                 </a>
 
-                <a href="{{ route('admin.settings') }}#security" class="sidebar-link">
-                    <span class="sidebar-link-left"><i class="fa fa-shield"></i> Security</span>
-                </a>
-
-                <a href="{{ route('contact') }}" target="_blank" class="sidebar-link">
-                    <span class="sidebar-link-left"><i class="fa fa-question-circle-o"></i> Help &amp; Support</span>
+                <a href="{{ route('home') }}" target="_blank" class="sidebar-link">
+                    <span class="sidebar-link-left"><i class="fa fa-external-link"></i> View Website</span>
                 </a>
             </nav>
         </aside>
@@ -502,9 +633,9 @@
                     <button type="button" class="icon-btn" title="Fullscreen" onclick="document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()">
                         <i class="fa fa-expand"></i>
                     </button>
-                    <a href="{{ route('admin.enquiries') }}" class="icon-btn" title="Notifications">
+                    <a href="{{ route('admin.enquiries.index') }}" class="icon-btn" title="Notifications">
                         <i class="fa fa-bell-o"></i>
-                        <span class="notif-dot">3</span>
+                        <span class="notif-dot">{{ \App\Models\Enquiry::where('status', 'new')->count() }}</span>
                     </a>
 
                     <div class="user-menu">
@@ -533,6 +664,16 @@
             </header>
 
             <main class="admin-content">
+                @if(session('success'))
+                    <div class="alert-success-metis">{{ session('success') }}</div>
+                @endif
+                @if($errors->any())
+                    <div class="alert-error-metis">
+                        @foreach($errors->all() as $err)
+                            <div>{{ $err }}</div>
+                        @endforeach
+                    </div>
+                @endif
                 @yield('content')
             </main>
         </div>
