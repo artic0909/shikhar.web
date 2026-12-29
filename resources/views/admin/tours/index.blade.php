@@ -67,7 +67,7 @@
                         <td>
                             <div class="action-links">
                                 <a href="{{ route('admin.tours.edit', $tour) }}" class="btn-sm-metis">Edit</a>
-                                <form method="POST" action="{{ route('admin.tours.destroy', $tour) }}" onsubmit="return confirm('Delete this tour?');">
+                                <form method="POST" action="{{ route('admin.tours.destroy', $tour) }}" data-confirm="Delete this tour package? This cannot be undone.">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="btn-sm-metis btn-sm-danger">Delete</button>

@@ -47,7 +47,7 @@
                         <td>
                             <div class="action-links">
                                 <a href="{{ route('admin.themes.edit', $theme) }}" class="btn-sm-metis">Edit</a>
-                                <form method="POST" action="{{ route('admin.themes.destroy', $theme) }}" onsubmit="return confirm('Delete this theme?');">
+                                <form method="POST" action="{{ route('admin.themes.destroy', $theme) }}" data-confirm="Delete this trip theme? This cannot be undone.">
                                     @csrf @method('DELETE')
                                     <button type="submit" class="btn-sm-metis btn-sm-danger">Delete</button>
                                 </form>

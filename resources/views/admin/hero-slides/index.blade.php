@@ -47,7 +47,7 @@
                         <td>
                             <div class="action-links">
                                 <a href="{{ route('admin.hero-slides.edit', $slide) }}" class="btn-sm-metis">Edit</a>
-                                <form method="POST" action="{{ route('admin.hero-slides.destroy', $slide) }}" onsubmit="return confirm('Delete this slide?');">
+                                <form method="POST" action="{{ route('admin.hero-slides.destroy', $slide) }}" data-confirm="Delete this hero slide? This cannot be undone.">
                                     @csrf @method('DELETE')
                                     <button type="submit" class="btn-sm-metis btn-sm-danger">Delete</button>
                                 </form>

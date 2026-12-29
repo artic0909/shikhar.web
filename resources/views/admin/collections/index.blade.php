@@ -62,7 +62,7 @@
                         <td>
                             <div class="action-links">
                                 <a href="{{ route('admin.collections.edit', $col) }}" class="btn-sm-metis">Edit</a>
-                                <form method="POST" action="{{ route('admin.collections.destroy', $col) }}" onsubmit="return confirm('Delete this collection?');">
+                                <form method="POST" action="{{ route('admin.collections.destroy', $col) }}" data-confirm="Delete this collection? This cannot be undone.">
                                     @csrf @method('DELETE')
                                     <button type="submit" class="btn-sm-metis btn-sm-danger">Delete</button>
                                 </form>

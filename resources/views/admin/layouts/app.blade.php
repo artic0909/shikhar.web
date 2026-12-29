@@ -629,6 +629,90 @@
             color: #6b7280;
             font-weight: 600;
         }
+        /* Custom Confirm Modal */
+        .tt-confirm-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            backdrop-filter: blur(2px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 1200;
+        }
+        .tt-confirm-backdrop.is-open {
+            display: flex;
+        }
+        .tt-confirm-modal {
+            width: 100%;
+            max-width: 410px;
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 14px;
+            padding: 22px;
+            box-shadow: 0 24px 48px rgba(15, 23, 42, 0.18);
+            animation: ttModalPop 0.16s ease-out;
+        }
+        @keyframes ttModalPop {
+            from { opacity: 0; transform: scale(0.95) translateY(6px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .tt-confirm-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: #fef2f2;
+            color: #dc2626;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            margin-bottom: 14px;
+        }
+        .tt-confirm-title {
+            margin: 0 0 6px;
+            font-size: 17px;
+            font-weight: 700;
+            color: #111827;
+        }
+        .tt-confirm-msg {
+            margin: 0 0 20px;
+            font-size: 13.5px;
+            line-height: 1.55;
+            color: #6b7280;
+        }
+        .tt-confirm-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+        .tt-confirm-cancel {
+            padding: 8px 16px;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+            background: #ffffff;
+            color: #374151;
+            font-size: 13.5px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .tt-confirm-cancel:hover {
+            background: #f3f4f6;
+        }
+        .tt-confirm-ok {
+            padding: 8px 16px;
+            border-radius: 8px;
+            border: 1px solid #dc2626;
+            background: #dc2626;
+            color: #ffffff;
+            font-size: 13.5px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .tt-confirm-ok:hover {
+            background: #b91c1c;
+        }
         @media (max-width: 991.98px) {
             .form-grid { grid-template-columns: 1fr; }
             .page-head {
@@ -899,6 +983,18 @@
         </div>
     </div>
 
+    <div class="tt-confirm-backdrop" id="ttConfirmBackdrop" role="dialog" aria-modal="true" aria-labelledby="ttConfirmTitle">
+        <div class="tt-confirm-modal">
+            <div class="tt-confirm-icon"><i class="fa fa-trash-o"></i></div>
+            <h3 class="tt-confirm-title" id="ttConfirmTitle">Confirm Deletion</h3>
+            <p class="tt-confirm-msg" id="ttConfirmMsg">Are you sure you want to delete this item? This action cannot be undone.</p>
+            <div class="tt-confirm-actions">
+                <button type="button" class="tt-confirm-cancel" id="ttConfirmCancelBtn">Cancel</button>
+                <button type="button" class="tt-confirm-ok" id="ttConfirmOkBtn">Yes, Delete</button>
+            </div>
+        </div>
+    </div>
+
     <script>
         (function() {
             var sidebar = document.getElementById('adminSidebar');
@@ -992,10 +1088,78 @@
                 syncBulkState(key);
             });
 
+            var confirmBackdrop = document.getElementById('ttConfirmBackdrop');
+            var confirmTitleEl = document.getElementById('ttConfirmTitle');
+            var confirmMsgEl = document.getElementById('ttConfirmMsg');
+            var confirmOkBtn = document.getElementById('ttConfirmOkBtn');
+            var confirmCancelBtn = document.getElementById('ttConfirmCancelBtn');
+            var pendingConfirmCallback = null;
+
+            function closeConfirmModal() {
+                if (confirmBackdrop) confirmBackdrop.classList.remove('is-open');
+                pendingConfirmCallback = null;
+            }
+
+            window.ttOpenConfirm = function(opts) {
+                if (!confirmBackdrop) return;
+                confirmTitleEl.textContent = (opts && opts.title) || 'Confirm Deletion';
+                confirmMsgEl.textContent = (opts && opts.message) || 'Are you sure you want to continue? This cannot be undone.';
+                confirmOkBtn.textContent = (opts && opts.confirmLabel) || 'Yes, Delete';
+                pendingConfirmCallback = (opts && typeof opts.onConfirm === 'function') ? opts.onConfirm : null;
+                confirmBackdrop.classList.add('is-open');
+            };
+
+            if (confirmCancelBtn) confirmCancelBtn.addEventListener('click', closeConfirmModal);
+            if (confirmBackdrop) {
+                confirmBackdrop.addEventListener('click', function(e) {
+                    if (e.target === confirmBackdrop) closeConfirmModal();
+                });
+            }
+            if (confirmOkBtn) {
+                confirmOkBtn.addEventListener('click', function() {
+                    var cb = pendingConfirmCallback;
+                    closeConfirmModal();
+                    if (cb) cb();
+                });
+            }
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && confirmBackdrop && confirmBackdrop.classList.contains('is-open')) {
+                    closeConfirmModal();
+                }
+            });
+
+            document.addEventListener('submit', function(e) {
+                var form = e.target;
+                if (form && form.hasAttribute('data-confirm') && form.getAttribute('data-confirmed') !== '1') {
+                    e.preventDefault();
+                    window.ttOpenConfirm({
+                        title: form.getAttribute('data-confirm-title') || 'Confirm Deletion',
+                        message: form.getAttribute('data-confirm'),
+                        confirmLabel: form.getAttribute('data-confirm-ok') || 'Yes, Delete',
+                        onConfirm: function() {
+                            form.setAttribute('data-confirmed', '1');
+                            form.submit();
+                        }
+                    });
+                }
+            });
+
             window.ttConfirmBulkDelete = function(form) {
+                if (form.getAttribute('data-confirmed') === '1') {
+                    return true;
+                }
                 var count = form.querySelectorAll('.tt-bulk-hidden-ids input').length;
                 if (count === 0) return false;
-                return confirm('Delete ' + count + ' selected item(s)? This cannot be undone.');
+                window.ttOpenConfirm({
+                    title: 'Delete Selected Items',
+                    message: 'Delete ' + count + ' selected item(s)? This cannot be undone.',
+                    confirmLabel: 'Delete (' + count + ')',
+                    onConfirm: function() {
+                        form.setAttribute('data-confirmed', '1');
+                        form.submit();
+                    }
+                });
+                return false;
             };
 
             document.querySelectorAll('.metis-table').forEach(function(table) {

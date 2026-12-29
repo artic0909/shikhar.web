@@ -64,7 +64,7 @@
                             </form>
                         </td>
                         <td>
-                            <form method="POST" action="{{ route('admin.enquiries.destroy', $enq) }}" onsubmit="return confirm('Delete enquiry?');">
+                            <form method="POST" action="{{ route('admin.enquiries.destroy', $enq) }}" data-confirm="Delete this enquiry? This cannot be undone.">
                                 @csrf @method('DELETE')
                                 <button type="submit" class="btn-sm-metis btn-sm-danger">Delete</button>
                             </form>

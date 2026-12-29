@@ -60,7 +60,7 @@
                         <td><strong>{{ $partner->name }}</strong></td>
                         <td><span class="pill-badge {{ $partner->is_active ? 'pill-green' : 'pill-red' }}">{{ $partner->is_active ? 'Active' : 'Hidden' }}</span></td>
                         <td>
-                            <form method="POST" action="{{ route('admin.partners.destroy', $partner) }}" onsubmit="return confirm('Remove partner?');">
+                            <form method="POST" action="{{ route('admin.partners.destroy', $partner) }}" data-confirm="Remove this partner logo?" data-confirm-ok="Yes, Remove">
                                 @csrf @method('DELETE')
                                 <button type="submit" class="btn-sm-metis btn-sm-danger">Remove</button>
                             </form>
@@ -104,7 +104,7 @@
                         <td>{{ $sub->email }}</td>
                         <td>{{ $sub->subscribed_at?->format('M d, Y') ?? '—' }}</td>
                         <td>
-                            <form method="POST" action="{{ route('admin.subscribers.destroy', $sub) }}" onsubmit="return confirm('Remove subscriber?');">
+                            <form method="POST" action="{{ route('admin.subscribers.destroy', $sub) }}" data-confirm="Remove this newsletter subscriber?" data-confirm-ok="Yes, Remove">
                                 @csrf @method('DELETE')
                                 <button type="submit" class="btn-sm-metis btn-sm-danger">Delete</button>
                             </form>
