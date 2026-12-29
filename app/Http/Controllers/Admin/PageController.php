@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Http\Controllers\Admin\Concerns\HandlesIndexTable;
 use App\Http\Controllers\Controller;
 use App\Models\Page;
 use Illuminate\Contracts\View\View;
@@ -10,11 +11,23 @@ use Illuminate\Http\Request;
 
 class PageController extends Controller
 {
-    public function index(): View
+    use HandlesIndexTable;
+
+    public function index(Request $request): View
     {
+        $query = Page::orderByDesc('id');
+
+        $this->applySearchFilter($query, $request, ['title', 'slug', 'subtitle']);
+        $this->applyActiveStatusFilter($query, $request);
+
         return view('admin.pages.index', [
-            'pages' => Page::orderBy('id')->get(),
+            'pages' => $this->paginateIndex($query, $request, 10),
         ]);
+    }
+
+    public function bulkDestroy(Request $request): RedirectResponse
+    {
+        return $this->bulkDeleteModel($request, Page::class, 'page(s)');
     }
 
     public function edit(Page $page): View

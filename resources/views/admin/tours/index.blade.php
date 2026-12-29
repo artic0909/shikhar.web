@@ -15,24 +15,31 @@
         </div>
     </div>
 
-    <div class="metis-card" style="margin-bottom: 16px;">
-        <form method="GET" action="{{ route('admin.tours.index') }}" style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
-            <input type="text" name="search" value="{{ request('search') }}" placeholder="Search code, title, or route..." class="form-control-metis" style="max-width: 260px;">
-            <select name="theme_id" class="form-control-metis" style="max-width: 220px;">
-                <option value="">All Trip Themes</option>
-                @foreach($themes as $theme)
-                    <option value="{{ $theme->id }}" @selected((string) request('theme_id') === (string) $theme->id)>{{ $theme->title }}</option>
-                @endforeach
-            </select>
-            <button type="submit" class="btn-primary-metis">Filter</button>
-            <a href="{{ route('admin.tours.index') }}" class="btn-sm-metis">Reset</a>
-        </form>
-    </div>
+    @include('admin.includes.table-toolbar', [
+        'action' => route('admin.tours.index'),
+        'searchPlaceholder' => 'Search code, title, or route...',
+        'bulkRoute' => route('admin.tours.bulk-destroy'),
+        'bulkTarget' => 'tours-table',
+        'extraSelects' => [
+            [
+                'name' => 'theme_id',
+                'placeholder' => 'All Trip Themes',
+                'options' => $themes->pluck('title', 'id')->all(),
+            ],
+            [
+                'name' => 'tour_type',
+                'placeholder' => 'All Tour Types',
+                'options' => ['both' => 'Both Private & Group', 'private' => 'Private Only', 'group' => 'Group Only'],
+            ],
+        ],
+    ])
 
     <div class="metis-card" style="overflow-x: auto;">
-        <table class="metis-table">
+        <table class="metis-table" data-bulk-table="tours-table">
             <thead>
                 <tr>
+                    <th class="tt-check-col"><input type="checkbox" class="tt-select-all"></th>
+                    <th class="tt-index-col">#</th>
                     <th>Code</th>
                     <th>Package Title</th>
                     <th>Theme</th>
@@ -43,8 +50,10 @@
                 </tr>
             </thead>
             <tbody>
-                @foreach($tours as $tour)
+                @forelse($tours as $tour)
                     <tr>
+                        <td class="tt-check-col"><input type="checkbox" class="tt-row-check" value="{{ $tour->id }}"></td>
+                        <td class="tt-index-col">{{ ($tours->firstItem() ?? 1) + $loop->index }}</td>
                         <td><strong>{{ $tour->code }}</strong></td>
                         <td>{{ $tour->title }}</td>
                         <td>{{ $tour->tripTheme?->title ?? '—' }}</td>
@@ -66,7 +75,9 @@
                             </div>
                         </td>
                     </tr>
-                @endforeach
+                @empty
+                    <tr><td colspan="9" style="text-align: center; color: #6b7280; padding: 24px;">No tour packages found.</td></tr>
+                @endforelse
             </tbody>
         </table>
 

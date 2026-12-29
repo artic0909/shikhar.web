@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Http\Controllers\Admin\Concerns\HandlesIndexTable;
 use App\Http\Controllers\Controller;
 use App\Models\Tour;
 use App\Models\TourCollection;
@@ -12,11 +13,27 @@ use Illuminate\Support\Str;
 
 class CollectionController extends Controller
 {
-    public function index(): View
+    use HandlesIndexTable;
+
+    public function index(Request $request): View
     {
+        $query = TourCollection::withCount('tours')->orderByDesc('id');
+
+        $this->applySearchFilter($query, $request, ['title', 'slug', 'intro']);
+        $this->applyActiveStatusFilter($query, $request);
+
+        if ($groupType = $request->query('group_type')) {
+            $query->where('group_type', $groupType);
+        }
+
         return view('admin.collections.index', [
-            'collections' => TourCollection::withCount('tours')->orderBy('group_type')->orderBy('sort_order')->get(),
+            'collections' => $this->paginateIndex($query, $request, 10),
         ]);
+    }
+
+    public function bulkDestroy(Request $request): RedirectResponse
+    {
+        return $this->bulkDeleteModel($request, TourCollection::class, 'collection(s)');
     }
 
     public function create(): View

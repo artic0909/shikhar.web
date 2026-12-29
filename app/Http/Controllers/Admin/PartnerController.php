@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Http\Controllers\Admin\Concerns\HandlesIndexTable;
 use App\Http\Controllers\Admin\Concerns\HandlesMediaUploads;
 use App\Http\Controllers\Controller;
 use App\Models\NewsletterSubscriber;
@@ -12,13 +13,32 @@ use Illuminate\Http\Request;
 
 class PartnerController extends Controller
 {
+    use HandlesIndexTable;
     use HandlesMediaUploads;
-    public function index(): View
+
+    public function index(Request $request): View
     {
+        $partnerQuery = Partner::orderByDesc('id');
+        $this->applySearchFilter($partnerQuery, $request, ['name', 'image'], 'partner_search');
+        $this->applyActiveStatusFilter($partnerQuery, $request, 'partner_status');
+
+        $subscriberQuery = NewsletterSubscriber::orderByDesc('id');
+        $this->applySearchFilter($subscriberQuery, $request, ['email'], 'sub_search');
+
         return view('admin.partners.index', [
-            'partners' => Partner::orderBy('sort_order')->orderBy('id')->get(),
-            'subscribers' => NewsletterSubscriber::latest()->get(),
+            'partners' => $this->paginateIndex($partnerQuery, $request, 10, 'partner_page', 'partner_per_page'),
+            'subscribers' => $this->paginateIndex($subscriberQuery, $request, 10, 'sub_page', 'sub_per_page'),
         ]);
+    }
+
+    public function bulkDestroy(Request $request): RedirectResponse
+    {
+        return $this->bulkDeleteModel($request, Partner::class, 'partner(s)');
+    }
+
+    public function bulkDestroySubscribers(Request $request): RedirectResponse
+    {
+        return $this->bulkDeleteModel($request, NewsletterSubscriber::class, 'subscriber(s)');
     }
 
     public function store(Request $request): RedirectResponse

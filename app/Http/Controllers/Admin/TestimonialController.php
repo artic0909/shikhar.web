@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Http\Controllers\Admin\Concerns\HandlesIndexTable;
 use App\Http\Controllers\Admin\Concerns\HandlesMediaUploads;
 use App\Http\Controllers\Controller;
 use App\Models\Testimonial;
@@ -12,6 +13,7 @@ use Illuminate\Http\Request;
 
 class TestimonialController extends Controller
 {
+    use HandlesIndexTable;
     use HandlesMediaUploads;
 
     private const TYPES = [
@@ -44,25 +46,17 @@ class TestimonialController extends Controller
             $activeType = null;
         }
 
-        $query = Testimonial::with('tour')->orderBy('sort_order')->orderByDesc('id');
+        $query = Testimonial::with('tour')->orderByDesc('id');
 
         if ($activeType) {
             $query->where('type', $activeType);
-        } else {
-            $query->orderBy('type');
         }
 
-        if ($search = $request->query('search')) {
-            $query->where(function ($q) use ($search) {
-                $q->where('author_name', 'like', "%{$search}%")
-                    ->orWhere('title', 'like', "%{$search}%")
-                    ->orWhere('quote', 'like', "%{$search}%")
-                    ->orWhere('country', 'like', "%{$search}%");
-            });
-        }
+        $this->applySearchFilter($query, $request, ['author_name', 'title', 'quote', 'country']);
+        $this->applyActiveStatusFilter($query, $request);
 
         return view('admin.testimonials.index', [
-            'testimonials' => $query->paginate(15)->withQueryString(),
+            'testimonials' => $this->paginateIndex($query, $request, 10),
             'activeType' => $activeType,
             'typesMeta' => self::TYPES,
             'typeCounts' => [
@@ -124,6 +118,11 @@ class TestimonialController extends Controller
         return redirect()
             ->route('admin.testimonials.index', ['type' => $type])
             ->with('success', 'Testimonial deleted.');
+    }
+
+    public function bulkDestroy(Request $request): RedirectResponse
+    {
+        return $this->bulkDeleteModel($request, Testimonial::class, 'testimonial(s)');
     }
 
     private function validated(Request $request): array

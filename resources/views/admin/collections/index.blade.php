@@ -5,7 +5,7 @@
 @section('content')
     <div class="page-head">
         <div>
-            <h1>Private &amp; Group Collections ({{ $collections->count() }})</h1>
+            <h1>Private &amp; Group Collections ({{ $collections->total() }})</h1>
             <p>Manage Private Tours &amp; Group Tours dropdown categories and assigned packages</p>
         </div>
         <div class="head-actions">
@@ -13,10 +13,26 @@
         </div>
     </div>
 
+    @include('admin.includes.table-toolbar', [
+        'action' => route('admin.collections.index'),
+        'searchPlaceholder' => 'Search title or slug...',
+        'bulkRoute' => route('admin.collections.bulk-destroy'),
+        'bulkTarget' => 'collections-table',
+        'extraSelects' => [
+            [
+                'name' => 'group_type',
+                'placeholder' => 'All Types',
+                'options' => ['private' => 'Private Tours', 'group' => 'Group Tours'],
+            ],
+        ],
+    ])
+
     <div class="metis-card" style="overflow-x: auto;">
-        <table class="metis-table">
+        <table class="metis-table" data-bulk-table="collections-table">
             <thead>
                 <tr>
+                    <th class="tt-check-col"><input type="checkbox" class="tt-select-all"></th>
+                    <th class="tt-index-col">#</th>
                     <th>Type</th>
                     <th>Title</th>
                     <th>Slug</th>
@@ -26,8 +42,10 @@
                 </tr>
             </thead>
             <tbody>
-                @foreach($collections as $col)
+                @forelse($collections as $col)
                     <tr>
+                        <td class="tt-check-col"><input type="checkbox" class="tt-row-check" value="{{ $col->id }}"></td>
+                        <td class="tt-index-col">{{ ($collections->firstItem() ?? 1) + $loop->index }}</td>
                         <td><span class="pill-badge {{ $col->group_type === 'private' ? 'pill-blue' : 'pill-green' }}">{{ strtoupper($col->group_type) }}</span></td>
                         <td><strong>{{ $col->title }}</strong></td>
                         <td style="color: #6b7280;">{{ $col->slug }}</td>
@@ -43,8 +61,12 @@
                             </div>
                         </td>
                     </tr>
-                @endforeach
+                @empty
+                    <tr><td colspan="8" style="text-align: center; color: #6b7280; padding: 24px;">No collections found.</td></tr>
+                @endforelse
             </tbody>
         </table>
+
+        {{ $collections->links('admin.includes.pagination') }}
     </div>
 @endsection

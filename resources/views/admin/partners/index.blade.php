@@ -28,18 +28,37 @@
         </form>
     </div>
 
+    @include('admin.includes.table-toolbar', [
+        'action' => route('admin.partners.index'),
+        'searchParam' => 'partner_search',
+        'statusParam' => 'partner_status',
+        'perPageParam' => 'partner_per_page',
+        'searchPlaceholder' => 'Search partner name...',
+        'bulkRoute' => route('admin.partners.bulk-destroy'),
+        'bulkTarget' => 'partners-table',
+    ])
+
     <div class="metis-card" style="margin-bottom: 16px; overflow-x: auto;">
-        <h2 style="margin: 0 0 12px; font-size: 15px;">Partners ({{ $partners->count() }})</h2>
-        <table class="metis-table">
+        <h2 style="margin: 0 0 12px; font-size: 15px;">Partners ({{ $partners->total() }})</h2>
+        <table class="metis-table" data-bulk-table="partners-table">
             <thead>
-                <tr><th>Logo</th><th>Name</th><th>Path</th><th>Action</th></tr>
+                <tr>
+                    <th class="tt-check-col"><input type="checkbox" class="tt-select-all"></th>
+                    <th class="tt-index-col">#</th>
+                    <th>Logo</th>
+                    <th>Name</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
             </thead>
             <tbody>
-                @foreach($partners as $partner)
+                @forelse($partners as $partner)
                     <tr>
+                        <td class="tt-check-col"><input type="checkbox" class="tt-row-check" value="{{ $partner->id }}"></td>
+                        <td class="tt-index-col">{{ ($partners->firstItem() ?? 1) + $loop->index }}</td>
                         <td><img src="{{ asset($partner->image) }}" alt="{{ $partner->name }}" style="height: 36px; width: auto;"></td>
                         <td><strong>{{ $partner->name }}</strong></td>
-                        <td style="color: #6b7280;">{{ $partner->image }}</td>
+                        <td><span class="pill-badge {{ $partner->is_active ? 'pill-green' : 'pill-red' }}">{{ $partner->is_active ? 'Active' : 'Hidden' }}</span></td>
                         <td>
                             <form method="POST" action="{{ route('admin.partners.destroy', $partner) }}" onsubmit="return confirm('Remove partner?');">
                                 @csrf @method('DELETE')
@@ -47,18 +66,41 @@
                             </form>
                         </td>
                     </tr>
-                @endforeach
+                @empty
+                    <tr><td colspan="6" style="text-align: center; color: #6b7280; padding: 24px;">No partners found.</td></tr>
+                @endforelse
             </tbody>
         </table>
+        {{ $partners->links('admin.includes.pagination') }}
     </div>
 
+    @include('admin.includes.table-toolbar', [
+        'action' => route('admin.partners.index'),
+        'searchParam' => 'sub_search',
+        'perPageParam' => 'sub_per_page',
+        'showStatusFilter' => false,
+        'searchPlaceholder' => 'Search subscriber email...',
+        'bulkRoute' => route('admin.subscribers.bulk-destroy'),
+        'bulkTarget' => 'subscribers-table',
+    ])
+
     <div class="metis-card" style="overflow-x: auto;">
-        <h2 style="margin: 0 0 12px; font-size: 15px;">Newsletter Subscribers ({{ $subscribers->count() }})</h2>
-        <table class="metis-table">
-            <thead><tr><th>Email</th><th>Subscribed At</th><th>Action</th></tr></thead>
+        <h2 style="margin: 0 0 12px; font-size: 15px;">Newsletter Subscribers ({{ $subscribers->total() }})</h2>
+        <table class="metis-table" data-bulk-table="subscribers-table">
+            <thead>
+                <tr>
+                    <th class="tt-check-col"><input type="checkbox" class="tt-select-all"></th>
+                    <th class="tt-index-col">#</th>
+                    <th>Email</th>
+                    <th>Subscribed At</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
             <tbody>
-                @foreach($subscribers as $sub)
+                @forelse($subscribers as $sub)
                     <tr>
+                        <td class="tt-check-col"><input type="checkbox" class="tt-row-check" value="{{ $sub->id }}"></td>
+                        <td class="tt-index-col">{{ ($subscribers->firstItem() ?? 1) + $loop->index }}</td>
                         <td>{{ $sub->email }}</td>
                         <td>{{ $sub->subscribed_at?->format('M d, Y') ?? '—' }}</td>
                         <td>
@@ -68,8 +110,11 @@
                             </form>
                         </td>
                     </tr>
-                @endforeach
+                @empty
+                    <tr><td colspan="5" style="text-align: center; color: #6b7280; padding: 24px;">No subscribers found.</td></tr>
+                @endforelse
             </tbody>
         </table>
+        {{ $subscribers->links('admin.includes.pagination') }}
     </div>
 @endsection

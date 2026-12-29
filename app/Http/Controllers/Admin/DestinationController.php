@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Http\Controllers\Admin\Concerns\HandlesIndexTable;
 use App\Http\Controllers\Admin\Concerns\HandlesMediaUploads;
 use App\Http\Controllers\Controller;
 use App\Models\Destination;
@@ -12,12 +13,24 @@ use Illuminate\Support\Str;
 
 class DestinationController extends Controller
 {
+    use HandlesIndexTable;
     use HandlesMediaUploads;
-    public function index(): View
+
+    public function index(Request $request): View
     {
+        $query = Destination::withCount('tours')->orderByDesc('id');
+
+        $this->applySearchFilter($query, $request, ['title', 'subtitle', 'slug']);
+        $this->applyActiveStatusFilter($query, $request);
+
         return view('admin.destinations.index', [
-            'destinations' => Destination::withCount('tours')->orderBy('sort_order')->orderBy('id')->get(),
+            'destinations' => $this->paginateIndex($query, $request, 10),
         ]);
+    }
+
+    public function bulkDestroy(Request $request): RedirectResponse
+    {
+        return $this->bulkDeleteModel($request, Destination::class, 'destination(s)');
     }
 
     public function create(): View

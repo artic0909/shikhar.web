@@ -569,6 +569,45 @@
             color: #9ca3af;
             cursor: not-allowed;
         }
+        .tt-toolbar-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+        .tt-toolbar-filters {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            flex: 1 1 auto;
+        }
+        .tt-toolbar-search {
+            max-width: 240px;
+            min-width: 170px;
+        }
+        .tt-toolbar-select {
+            max-width: 185px;
+            width: auto;
+        }
+        .tt-toolbar-perpage {
+            max-width: 118px;
+            width: auto;
+        }
+        .tt-bulk-delete-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+        .tt-check-col {
+            width: 36px;
+            text-align: center;
+        }
+        .tt-index-col {
+            width: 52px;
+            color: #6b7280;
+            font-weight: 600;
+        }
         @media (max-width: 767.98px) {
             .form-grid { grid-template-columns: 1fr; }
         }
@@ -787,6 +826,65 @@
                     }
                 });
             }
+
+            function syncBulkState(targetKey) {
+                var table = document.querySelector('[data-bulk-table="' + targetKey + '"]');
+                var form = document.querySelector('[data-bulk-form="' + targetKey + '"]');
+                if (!table || !form) return;
+
+                var rowChecks = table.querySelectorAll('.tt-row-check');
+                var selectAll = table.querySelector('.tt-select-all');
+                var checked = Array.prototype.slice.call(rowChecks).filter(function(cb) { return cb.checked; });
+
+                var countEl = form.querySelector('.tt-bulk-count');
+                var btn = form.querySelector('.tt-bulk-delete-btn');
+                var hiddenWrap = form.querySelector('.tt-bulk-hidden-ids');
+
+                if (countEl) countEl.textContent = checked.length;
+                if (btn) btn.disabled = checked.length === 0;
+
+                if (hiddenWrap) {
+                    hiddenWrap.innerHTML = '';
+                    var inputName = form.getAttribute('data-bulk-input') || 'ids[]';
+                    checked.forEach(function(cb) {
+                        var input = document.createElement('input');
+                        input.type = 'hidden';
+                        input.name = inputName;
+                        input.value = cb.value;
+                        hiddenWrap.appendChild(input);
+                    });
+                }
+
+                if (selectAll && rowChecks.length > 0) {
+                    selectAll.checked = checked.length === rowChecks.length;
+                    selectAll.indeterminate = checked.length > 0 && checked.length < rowChecks.length;
+                }
+            }
+
+            document.querySelectorAll('[data-bulk-table]').forEach(function(table) {
+                var key = table.getAttribute('data-bulk-table');
+                var selectAll = table.querySelector('.tt-select-all');
+                if (selectAll) {
+                    selectAll.addEventListener('change', function() {
+                        table.querySelectorAll('.tt-row-check').forEach(function(cb) {
+                            cb.checked = selectAll.checked;
+                        });
+                        syncBulkState(key);
+                    });
+                }
+                table.querySelectorAll('.tt-row-check').forEach(function(cb) {
+                    cb.addEventListener('change', function() {
+                        syncBulkState(key);
+                    });
+                });
+                syncBulkState(key);
+            });
+
+            window.ttConfirmBulkDelete = function(form) {
+                var count = form.querySelectorAll('.tt-bulk-hidden-ids input').length;
+                if (count === 0) return false;
+                return confirm('Delete ' + count + ' selected item(s)? This cannot be undone.');
+            };
         })();
     </script>
     @stack('scripts')

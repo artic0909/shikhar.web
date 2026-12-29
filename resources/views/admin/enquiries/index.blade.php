@@ -10,10 +10,32 @@
         </div>
     </div>
 
+    @include('admin.includes.table-toolbar', [
+        'action' => route('admin.enquiries.index'),
+        'searchPlaceholder' => 'Search name, email, phone, message...',
+        'bulkRoute' => route('admin.enquiries.bulk-destroy'),
+        'bulkTarget' => 'enquiries-table',
+        'showStatusFilter' => false,
+        'extraSelects' => [
+            [
+                'name' => 'status',
+                'placeholder' => 'All Statuses',
+                'options' => [
+                    'new' => 'New',
+                    'in_progress' => 'In Progress',
+                    'confirmed' => 'Confirmed',
+                    'closed' => 'Closed',
+                ],
+            ],
+        ],
+    ])
+
     <div class="metis-card" style="overflow-x: auto;">
-        <table class="metis-table">
+        <table class="metis-table" data-bulk-table="enquiries-table">
             <thead>
                 <tr>
+                    <th class="tt-check-col"><input type="checkbox" class="tt-select-all"></th>
+                    <th class="tt-index-col">#</th>
                     <th>Traveler</th>
                     <th>Contact</th>
                     <th>Tour / Source</th>
@@ -23,8 +45,10 @@
                 </tr>
             </thead>
             <tbody>
-                @foreach($enquiries as $enq)
+                @forelse($enquiries as $enq)
                     <tr>
+                        <td class="tt-check-col"><input type="checkbox" class="tt-row-check" value="{{ $enq->id }}"></td>
+                        <td class="tt-index-col">{{ ($enquiries->firstItem() ?? 1) + $loop->index }}</td>
                         <td><strong>{{ $enq->full_name }}</strong><br><span style="font-size: 12px; color: #6b7280;">{{ $enq->country }}</span></td>
                         <td>{{ $enq->email }}<br><span style="font-size: 12px; color: #6b7280;">{{ $enq->phone }}</span></td>
                         <td>{{ $enq->tour?->short_title ?? 'General' }}<br><span style="font-size: 11px; color: #6b7280;">{{ $enq->source }}</span></td>
@@ -46,7 +70,9 @@
                             </form>
                         </td>
                     </tr>
-                @endforeach
+                @empty
+                    <tr><td colspan="8" style="text-align: center; color: #6b7280; padding: 24px;">No enquiries found.</td></tr>
+                @endforelse
             </tbody>
         </table>
         {{ $enquiries->links('admin.includes.pagination') }}

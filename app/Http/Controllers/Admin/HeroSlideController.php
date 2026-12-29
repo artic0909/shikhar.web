@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Http\Controllers\Admin\Concerns\HandlesIndexTable;
 use App\Http\Controllers\Controller;
 use App\Models\HeroSlide;
 use Illuminate\Contracts\View\View;
@@ -11,11 +12,23 @@ use Illuminate\Support\Str;
 
 class HeroSlideController extends Controller
 {
-    public function index(): View
+    use HandlesIndexTable;
+
+    public function index(Request $request): View
     {
+        $query = HeroSlide::orderByDesc('id');
+
+        $this->applySearchFilter($query, $request, ['title', 'subtitle', 'highlight_text']);
+        $this->applyActiveStatusFilter($query, $request);
+
         return view('admin.hero-slides.index', [
-            'slides' => HeroSlide::orderBy('sort_order')->orderBy('id')->get(),
+            'slides' => $this->paginateIndex($query, $request, 10),
         ]);
+    }
+
+    public function bulkDestroy(Request $request): RedirectResponse
+    {
+        return $this->bulkDeleteModel($request, HeroSlide::class, 'hero slide(s)');
     }
 
     public function create(): View

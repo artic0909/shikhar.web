@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Http\Controllers\Admin\Concerns\HandlesIndexTable;
 use App\Http\Controllers\Admin\Concerns\HandlesMediaUploads;
 use App\Http\Controllers\Controller;
 use App\Models\TripTheme;
@@ -12,12 +13,24 @@ use Illuminate\Support\Str;
 
 class ThemeController extends Controller
 {
+    use HandlesIndexTable;
     use HandlesMediaUploads;
-    public function index(): View
+
+    public function index(Request $request): View
     {
+        $query = TripTheme::withCount('tours')->orderByDesc('id');
+
+        $this->applySearchFilter($query, $request, ['title', 'slug', 'description']);
+        $this->applyActiveStatusFilter($query, $request);
+
         return view('admin.themes.index', [
-            'themes' => TripTheme::withCount('tours')->orderBy('sort_order')->orderBy('id')->get(),
+            'themes' => $this->paginateIndex($query, $request, 10),
         ]);
+    }
+
+    public function bulkDestroy(Request $request): RedirectResponse
+    {
+        return $this->bulkDeleteModel($request, TripTheme::class, 'trip theme(s)');
     }
 
     public function create(): View

@@ -32,13 +32,15 @@
                 <label>Button URL</label>
                 <input type="text" name="button_url" value="{{ old('button_url', $slide->button_url) }}" class="form-control-metis">
             </div>
+            <input type="hidden" name="image" value="{{ old('image', $slide->image) }}">
             <div class="form-field">
-                <label>Image Path</label>
-                <input type="text" name="image" value="{{ old('image', $slide->image) }}" class="form-control-metis">
-            </div>
-            <div class="form-field">
-                <label>Upload Image</label>
+                <label>Upload Slide Image</label>
                 <input type="file" name="image_file" class="form-control-metis" accept="image/*">
+                @if($slide->image)
+                    <div style="margin-top: 8px;">
+                        <img src="{{ str_starts_with($slide->image, 'http') ? $slide->image : asset($slide->image) }}" alt="{{ $slide->title }}" style="height: 64px; width: 112px; object-fit: cover; border-radius: 6px; border: 1px solid #d1d5db;">
+                    </div>
+                @endif
             </div>
             <div class="form-field">
                 <label>Sort Order</label>

@@ -5,7 +5,7 @@
 @section('content')
     <div class="page-head">
         <div>
-            <h1>Destinations ({{ $destinations->count() }})</h1>
+            <h1>Destinations ({{ $destinations->total() }})</h1>
             <p>Manage Tibet regions shown on the Destinations page and header</p>
         </div>
         <div class="head-actions">
@@ -13,10 +13,19 @@
         </div>
     </div>
 
+    @include('admin.includes.table-toolbar', [
+        'action' => route('admin.destinations.index'),
+        'searchPlaceholder' => 'Search destination title or subtitle...',
+        'bulkRoute' => route('admin.destinations.bulk-destroy'),
+        'bulkTarget' => 'destinations-table',
+    ])
+
     <div class="metis-card" style="overflow-x: auto;">
-        <table class="metis-table">
+        <table class="metis-table" data-bulk-table="destinations-table">
             <thead>
                 <tr>
+                    <th class="tt-check-col"><input type="checkbox" class="tt-select-all"></th>
+                    <th class="tt-index-col">#</th>
                     <th>Order</th>
                     <th>Title</th>
                     <th>Subtitle</th>
@@ -26,8 +35,10 @@
                 </tr>
             </thead>
             <tbody>
-                @foreach($destinations as $dest)
+                @forelse($destinations as $dest)
                     <tr>
+                        <td class="tt-check-col"><input type="checkbox" class="tt-row-check" value="{{ $dest->id }}"></td>
+                        <td class="tt-index-col">{{ ($destinations->firstItem() ?? 1) + $loop->index }}</td>
                         <td>{{ $dest->sort_order }}</td>
                         <td><strong>{{ $dest->title }}</strong></td>
                         <td style="color: #6b7280;">{{ $dest->subtitle }}</td>
@@ -43,8 +54,12 @@
                             </div>
                         </td>
                     </tr>
-                @endforeach
+                @empty
+                    <tr><td colspan="8" style="text-align: center; color: #6b7280; padding: 24px;">No destinations found.</td></tr>
+                @endforelse
             </tbody>
         </table>
+
+        {{ $destinations->links('admin.includes.pagination') }}
     </div>
 @endsection

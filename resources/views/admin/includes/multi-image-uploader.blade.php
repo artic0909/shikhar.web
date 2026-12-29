@@ -8,15 +8,10 @@
 @endphp
 
 <div class="form-field full tt-uploader-box" data-tt-uploader @if(!empty($wrapperFor)) data-for="{{ $wrapperFor }}" @endif>
-    <div class="form-grid" style="margin-bottom: 12px;">
-        <div class="form-field" style="margin-bottom: 0;">
-            <label>Primary / Cover Image Path</label>
-            <input type="text" name="image" value="{{ $primaryImage }}" class="form-control-metis tt-primary-path-input" placeholder="img/Potala.webp">
-        </div>
-        <div class="form-field" style="margin-bottom: 0;">
-            <label>Upload Primary Image</label>
-            <input type="file" name="image_file" class="form-control-metis tt-primary-file-input" accept="image/*">
-        </div>
+    <input type="hidden" name="image" value="{{ $primaryImage }}" class="tt-primary-path-input">
+    <div class="form-field" style="margin-bottom: 12px;">
+        <label>Upload Primary / Cover Image</label>
+        <input type="file" name="image_file" class="form-control-metis tt-primary-file-input" accept="image/*">
     </div>
 
     <div class="tt-primary-preview-wrap" style="margin-bottom: 14px; {{ $primaryImage ? '' : 'display:none;' }}">
@@ -49,11 +44,6 @@
                 </div>
             @endif
         @endforeach
-    </div>
-
-    <div style="margin-top: 10px;">
-        <label style="font-size: 12px; color: #6b7280; font-weight: 500;">Or paste extra image paths (one per line, optional)</label>
-        <textarea name="gallery_paths_text" rows="2" class="form-control-metis" placeholder="img/Potala.webp&#10;img/Namtsolake.webp">{{ old('gallery_paths_text') }}</textarea>
     </div>
 </div>
 

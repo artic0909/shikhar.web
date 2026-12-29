@@ -20,29 +20,31 @@
         </div>
     </div>
 
-    <div class="metis-card" style="margin-bottom: 16px;">
-        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: center;">
-            <div class="action-links">
-                <a href="{{ route('admin.testimonials.index') }}" class="btn-sm-metis" style="{{ !request('type') ? 'background:#2563eb;color:#fff;border-color:#2563eb;' : '' }}">All ({{ $typeCounts['all'] }})</a>
-                <a href="{{ route('admin.testimonials.index', ['type' => 'client_feedback']) }}" class="btn-sm-metis" style="{{ request('type') === 'client_feedback' ? 'background:#2563eb;color:#fff;border-color:#2563eb;' : '' }}">Client Feedback ({{ $typeCounts['client_feedback'] }})</a>
-                <a href="{{ route('admin.testimonials.index', ['type' => 'video_feedback']) }}" class="btn-sm-metis" style="{{ request('type') === 'video_feedback' ? 'background:#2563eb;color:#fff;border-color:#2563eb;' : '' }}">Video Feedback ({{ $typeCounts['video_feedback'] }})</a>
-                <a href="{{ route('admin.testimonials.index', ['type' => 'travel_story']) }}" class="btn-sm-metis" style="{{ request('type') === 'travel_story' ? 'background:#2563eb;color:#fff;border-color:#2563eb;' : '' }}">Travel Stories ({{ $typeCounts['travel_story'] }})</a>
-                <a href="{{ route('admin.testimonials.index', ['type' => 'tripadvisor']) }}" class="btn-sm-metis" style="{{ request('type') === 'tripadvisor' ? 'background:#2563eb;color:#fff;border-color:#2563eb;' : '' }}">Tripadvisor ({{ $typeCounts['tripadvisor'] }})</a>
-            </div>
-            <form method="GET" action="{{ route('admin.testimonials.index') }}" style="display: flex; gap: 8px; align-items: center;">
-                @if(request('type'))
-                    <input type="hidden" name="type" value="{{ request('type') }}">
-                @endif
-                <input type="text" name="search" value="{{ request('search') }}" placeholder="Search author, title, quote..." class="form-control-metis" style="width: 220px;">
-                <button type="submit" class="btn-sm-metis">Search</button>
-            </form>
+    <div class="metis-card" style="margin-bottom: 12px;">
+        <div class="action-links">
+            <a href="{{ route('admin.testimonials.index') }}" class="btn-sm-metis" style="{{ !request('type') ? 'background:#2563eb;color:#fff;border-color:#2563eb;' : '' }}">All ({{ $typeCounts['all'] }})</a>
+            <a href="{{ route('admin.testimonials.index', ['type' => 'client_feedback']) }}" class="btn-sm-metis" style="{{ request('type') === 'client_feedback' ? 'background:#2563eb;color:#fff;border-color:#2563eb;' : '' }}">Client Feedback ({{ $typeCounts['client_feedback'] }})</a>
+            <a href="{{ route('admin.testimonials.index', ['type' => 'video_feedback']) }}" class="btn-sm-metis" style="{{ request('type') === 'video_feedback' ? 'background:#2563eb;color:#fff;border-color:#2563eb;' : '' }}">Video Feedback ({{ $typeCounts['video_feedback'] }})</a>
+            <a href="{{ route('admin.testimonials.index', ['type' => 'travel_story']) }}" class="btn-sm-metis" style="{{ request('type') === 'travel_story' ? 'background:#2563eb;color:#fff;border-color:#2563eb;' : '' }}">Travel Stories ({{ $typeCounts['travel_story'] }})</a>
+            <a href="{{ route('admin.testimonials.index', ['type' => 'tripadvisor']) }}" class="btn-sm-metis" style="{{ request('type') === 'tripadvisor' ? 'background:#2563eb;color:#fff;border-color:#2563eb;' : '' }}">Tripadvisor ({{ $typeCounts['tripadvisor'] }})</a>
         </div>
     </div>
 
+    @include('admin.includes.table-toolbar', [
+        'action' => route('admin.testimonials.index'),
+        'resetUrl' => route('admin.testimonials.index', $activeType ? ['type' => $activeType] : []),
+        'hiddenParams' => ['type' => $activeType],
+        'searchPlaceholder' => 'Search author, title, quote...',
+        'bulkRoute' => route('admin.testimonials.bulk-destroy'),
+        'bulkTarget' => 'testimonials-table',
+    ])
+
     <div class="metis-card" style="overflow-x: auto;">
-        <table class="metis-table">
+        <table class="metis-table" data-bulk-table="testimonials-table">
             <thead>
                 <tr>
+                    <th class="tt-check-col"><input type="checkbox" class="tt-select-all"></th>
+                    <th class="tt-index-col">#</th>
                     <th>Photo</th>
                     <th>Type</th>
                     <th>Author</th>
@@ -56,6 +58,8 @@
             <tbody>
                 @forelse($testimonials as $item)
                     <tr>
+                        <td class="tt-check-col"><input type="checkbox" class="tt-row-check" value="{{ $item->id }}"></td>
+                        <td class="tt-index-col">{{ ($testimonials->firstItem() ?? 1) + $loop->index }}</td>
                         <td>
                             @if($item->image)
                                 <img src="{{ str_starts_with($item->image, 'http') ? $item->image : asset($item->image) }}" alt="{{ $item->author_name }}" style="width: 44px; height: 34px; object-fit: cover; border-radius: 5px;">
@@ -85,7 +89,7 @@
                         </td>
                     </tr>
                 @empty
-                    <tr><td colspan="8" style="text-align: center; color: #6b7280; padding: 24px;">No testimonials found.</td></tr>
+                    <tr><td colspan="10" style="text-align: center; color: #6b7280; padding: 24px;">No testimonials found.</td></tr>
                 @endforelse
             </tbody>
         </table>

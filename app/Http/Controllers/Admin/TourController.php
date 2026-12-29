@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Http\Controllers\Admin\Concerns\HandlesIndexTable;
 use App\Http\Controllers\Admin\Concerns\HandlesMediaUploads;
 use App\Http\Controllers\Controller;
 use App\Models\Destination;
@@ -15,27 +16,33 @@ use Illuminate\Support\Str;
 
 class TourController extends Controller
 {
+    use HandlesIndexTable;
     use HandlesMediaUploads;
+
     public function index(Request $request): View
     {
-        $query = Tour::with('tripTheme')->withCount('itineraries')->orderBy('sort_order')->orderBy('id');
+        $query = Tour::with('tripTheme')->withCount('itineraries')->orderByDesc('id');
 
-        if ($search = $request->query('search')) {
-            $query->where(function ($q) use ($search) {
-                $q->where('title', 'like', "%{$search}%")
-                    ->orWhere('code', 'like', "%{$search}%")
-                    ->orWhere('route', 'like', "%{$search}%");
-            });
-        }
+        $this->applySearchFilter($query, $request, ['title', 'code', 'route']);
+        $this->applyActiveStatusFilter($query, $request);
 
         if ($themeId = $request->query('theme_id')) {
             $query->where('trip_theme_id', $themeId);
         }
 
+        if ($tourType = $request->query('tour_type')) {
+            $query->where('tour_type', $tourType);
+        }
+
         return view('admin.tours.index', [
-            'tours' => $query->paginate(15)->withQueryString(),
+            'tours' => $this->paginateIndex($query, $request, 10),
             'themes' => TripTheme::orderBy('title')->get(),
         ]);
+    }
+
+    public function bulkDestroy(Request $request): RedirectResponse
+    {
+        return $this->bulkDeleteModel($request, Tour::class, 'tour package(s)');
     }
 
     public function create(): View
