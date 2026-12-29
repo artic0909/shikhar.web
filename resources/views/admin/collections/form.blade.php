@@ -33,7 +33,7 @@
             </div>
             <div class="form-field full">
                 <label>Intro Description</label>
-                <textarea name="intro" rows="3" class="form-control-metis">{{ old('intro', $collection->intro) }}</textarea>
+                <textarea name="intro" rows="3" class="form-control-metis tt-rich-editor">{{ old('intro', $collection->intro) }}</textarea>
             </div>
             <div class="form-field full">
                 <label>Assign Tours to this Collection</label>

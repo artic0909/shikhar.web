@@ -95,7 +95,7 @@
 
                 <div class="form-field full">
                     <label id="labelQuote">Quote / Story Excerpt *</label>
-                    <textarea name="quote" id="inputQuote" rows="4" class="form-control-metis" required placeholder="Write the guest quote, video summary, or travel story excerpt...">{{ old('quote', $testimonial->quote) }}</textarea>
+                    <textarea name="quote" id="inputQuote" rows="4" class="form-control-metis tt-rich-editor" required placeholder="Write the guest quote, video summary, or travel story excerpt...">{{ old('quote', $testimonial->quote) }}</textarea>
                 </div>
 
                 @include('admin.includes.multi-image-uploader', [
@@ -302,7 +302,10 @@
             var author = document.getElementById('inputAuthor').value.trim() || 'Guest Traveler';
             var country = document.getElementById('inputCountry').value.trim() || 'International';
             var dateLbl = document.getElementById('inputDate').value.trim() || 'October 2026';
-            var quote = document.getElementById('inputQuote').value.trim() || 'Your testimonial preview will appear here as you type...';
+            var rawQuote = document.getElementById('inputQuote').value.trim();
+            var tmpDiv = document.createElement('div');
+            tmpDiv.innerHTML = rawQuote;
+            var quote = (tmpDiv.textContent || tmpDiv.innerText || '').trim() || 'Your testimonial preview will appear here as you type...';
             var duration = document.getElementById('inputDuration').value.trim() || '03:45';
             var readTime = document.getElementById('inputReadTime').value.trim() || '5 min read';
             var rating = Math.max(1, Math.min(5, parseInt(document.getElementById('inputRating').value || '5', 10)));

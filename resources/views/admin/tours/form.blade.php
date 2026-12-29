@@ -68,7 +68,7 @@
                 </div>
                 <div class="form-field full">
                     <label>Overview</label>
-                    <textarea name="overview" rows="3" class="form-control-metis">{{ old('overview', $tour->overview) }}</textarea>
+                    <textarea name="overview" rows="3" class="form-control-metis tt-rich-editor">{{ old('overview', $tour->overview) }}</textarea>
                 </div>
                 @include('admin.includes.multi-image-uploader', [
                     'primaryImage' => $tour->image,
@@ -155,7 +155,7 @@
                             </div>
                             <div class="form-field full" style="margin-bottom: 0;">
                                 <label>Description</label>
-                                <textarea name="itineraries[{{ $idx }}][description]" rows="2" class="form-control-metis">{{ $day['description'] ?? '' }}</textarea>
+                                <textarea name="itineraries[{{ $idx }}][description]" rows="2" class="form-control-metis tt-rich-editor">{{ $day['description'] ?? '' }}</textarea>
                             </div>
                         </div>
                     </div>
@@ -195,9 +195,10 @@
             div.innerHTML = '<div class="form-grid">'
                 + '<div class="form-field"><label>Day Title</label><input type="text" name="itineraries[' + dayIdx + '][day_title]" class="form-control-metis" placeholder="Day ' + (dayIdx + 1) + ': ..."></div>'
                 + '<div class="form-field"><label>Accommodation / Meals</label><div style="display:flex;gap:8px;"><input type="text" name="itineraries[' + dayIdx + '][accommodation]" placeholder="Accommodation" class="form-control-metis"><input type="text" name="itineraries[' + dayIdx + '][meals]" placeholder="Meals" class="form-control-metis"></div></div>'
-                + '<div class="form-field full" style="margin-bottom:0;"><label>Description</label><textarea name="itineraries[' + dayIdx + '][description]" rows="2" class="form-control-metis"></textarea></div>'
+                + '<div class="form-field full" style="margin-bottom:0;"><label>Description</label><textarea name="itineraries[' + dayIdx + '][description]" rows="2" class="form-control-metis tt-rich-editor"></textarea></div>'
                 + '</div>';
             wrap.appendChild(div);
+            if (window.ttInitRichEditors) window.ttInitRichEditors(div);
             dayIdx++;
         });
     </script>

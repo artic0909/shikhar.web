@@ -22,7 +22,7 @@
             </div>
             <div class="form-field full">
                 <label>Content *</label>
-                <textarea name="content" rows="8" class="form-control-metis" required>{{ old('content', $page->content) }}</textarea>
+                <textarea name="content" rows="8" class="form-control-metis tt-rich-editor" required>{{ old('content', $page->content) }}</textarea>
             </div>
             <div class="form-field">
                 <label>Meta Title</label>

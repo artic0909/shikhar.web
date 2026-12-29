@@ -26,7 +26,7 @@
             </div>
             <div class="form-field full">
                 <label>Description</label>
-                <textarea name="description" rows="3" class="form-control-metis">{{ old('description', $destination->description) }}</textarea>
+                <textarea name="description" rows="3" class="form-control-metis tt-rich-editor">{{ old('description', $destination->description) }}</textarea>
             </div>
             @include('admin.includes.multi-image-uploader', [
                 'primaryImage' => $destination->image,

@@ -8,6 +8,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="https://cdn.quilljs.com/1.3.7/quill.snow.css">
     <style>
         *, *::before, *::after { box-sizing: border-box; }
         html, body {
@@ -713,6 +714,30 @@
         .tt-confirm-ok:hover {
             background: #b91c1c;
         }
+        /* Rich Text Editor (Quill Metis Theme) */
+        .tt-quill-wrap .ql-toolbar.ql-snow {
+            border: 1px solid #d1d5db;
+            border-bottom: none;
+            border-radius: 8px 8px 0 0;
+            background: #f9fafb;
+            font-family: inherit;
+        }
+        .tt-quill-wrap .ql-container.ql-snow {
+            border: 1px solid #d1d5db;
+            border-radius: 0 0 8px 8px;
+            background: #ffffff;
+            font-family: inherit;
+            font-size: 13.5px;
+            min-height: 130px;
+        }
+        .tt-quill-wrap .ql-editor {
+            min-height: 130px;
+            line-height: 1.6;
+        }
+        .tt-quill-wrap.tt-quill-sm .ql-container.ql-snow,
+        .tt-quill-wrap.tt-quill-sm .ql-editor {
+            min-height: 95px;
+        }
         @media (max-width: 991.98px) {
             .form-grid { grid-template-columns: 1fr; }
             .page-head {
@@ -995,6 +1020,7 @@
         </div>
     </div>
 
+    <script src="https://cdn.quilljs.com/1.3.7/quill.min.js"></script>
     <script>
         (function() {
             var sidebar = document.getElementById('adminSidebar');
@@ -1178,6 +1204,54 @@
                     });
                 });
             });
+
+            window.ttInitRichEditor = function(textarea) {
+                if (!textarea || textarea.dataset.ttEditorInit === '1' || typeof Quill === 'undefined') {
+                    return;
+                }
+                textarea.dataset.ttEditorInit = '1';
+                textarea.removeAttribute('required');
+
+                var wrap = document.createElement('div');
+                wrap.className = 'tt-quill-wrap' + (textarea.rows && textarea.rows <= 2 ? ' tt-quill-sm' : '');
+                var editorDiv = document.createElement('div');
+                wrap.appendChild(editorDiv);
+
+                textarea.parentNode.insertBefore(wrap, textarea);
+                textarea.style.display = 'none';
+
+                var quill = new Quill(editorDiv, {
+                    theme: 'snow',
+                    placeholder: textarea.getAttribute('placeholder') || 'Write content here...',
+                    modules: {
+                        toolbar: [
+                            [{ header: [2, 3, false] }],
+                            ['bold', 'italic', 'underline', 'strike'],
+                            [{ list: 'ordered' }, { list: 'bullet' }],
+                            ['blockquote', 'link'],
+                            ['clean']
+                        ]
+                    }
+                });
+
+                if (textarea.value && textarea.value.trim() !== '') {
+                    quill.clipboard.dangerouslyPasteHTML(textarea.value);
+                }
+
+                quill.on('text-change', function() {
+                    var isEmpty = quill.getText().trim() === '' && !quill.root.querySelector('img');
+                    textarea.value = isEmpty ? '' : quill.root.innerHTML;
+                    textarea.dispatchEvent(new Event('input', { bubbles: true }));
+                });
+            };
+
+            window.ttInitRichEditors = function(scope) {
+                (scope || document).querySelectorAll('textarea.tt-rich-editor').forEach(function(ta) {
+                    window.ttInitRichEditor(ta);
+                });
+            };
+
+            window.ttInitRichEditors(document);
         })();
     </script>
     @stack('scripts')

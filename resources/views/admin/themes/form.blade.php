@@ -31,15 +31,15 @@
             ])
             <div class="form-field full">
                 <label>Short Description</label>
-                <textarea name="description" rows="2" class="form-control-metis">{{ old('description', $theme->description) }}</textarea>
+                <textarea name="description" rows="2" class="form-control-metis tt-rich-editor">{{ old('description', $theme->description) }}</textarea>
             </div>
             <div class="form-field full">
                 <label>Introduction</label>
-                <textarea name="intro" rows="3" class="form-control-metis">{{ old('intro', $theme->intro) }}</textarea>
+                <textarea name="intro" rows="3" class="form-control-metis tt-rich-editor">{{ old('intro', $theme->intro) }}</textarea>
             </div>
             <div class="form-field full">
                 <label>Read More Text (HTML allowed)</label>
-                <textarea name="moretext" rows="4" class="form-control-metis">{{ old('moretext', $theme->moretext) }}</textarea>
+                <textarea name="moretext" rows="4" class="form-control-metis tt-rich-editor">{{ old('moretext', $theme->moretext) }}</textarea>
             </div>
             <div class="form-field">
                 <label>Sort Order</label>
