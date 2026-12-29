@@ -104,16 +104,18 @@
                     <input type="email" name="email" value="{{ old('email', auth()->user()->email) }}" class="form-control-metis" required>
                 </div>
                 <div class="form-field">
-                    <label>Current Password *</label>
-                    <input type="password" name="current_password" class="form-control-metis" required placeholder="Enter current password to confirm">
-                </div>
-                <div class="form-field">
                     <label>New Password (leave blank to keep current)</label>
-                    <input type="password" name="password" class="form-control-metis" minlength="8" placeholder="Minimum 8 characters">
+                    <div class="tt-password-wrap">
+                        <input type="password" name="password" class="form-control-metis" minlength="8" placeholder="Minimum 8 characters">
+                        <button type="button" class="tt-password-toggle" aria-label="Toggle password visibility"><i class="fa fa-eye"></i></button>
+                    </div>
                 </div>
                 <div class="form-field">
                     <label>Confirm New Password</label>
-                    <input type="password" name="password_confirmation" class="form-control-metis" minlength="8" placeholder="Re-enter new password">
+                    <div class="tt-password-wrap">
+                        <input type="password" name="password_confirmation" class="form-control-metis" minlength="8" placeholder="Re-enter new password">
+                        <button type="button" class="tt-password-toggle" aria-label="Toggle password visibility"><i class="fa fa-eye"></i></button>
+                    </div>
                 </div>
             </div>
             <button type="submit" class="btn-primary-metis">Update Admin Email &amp; Password</button>

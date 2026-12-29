@@ -7,6 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     <style>
         *, *::before, *::after { box-sizing: border-box; }
         body {
@@ -73,16 +74,35 @@
             margin-bottom: 6px;
         }
         input[type="email"],
-        input[type="password"] {
+        input[type="password"],
+        input[type="text"].tt-pass-input {
             width: 100%;
             height: 40px;
-            padding: 0 12px;
+            padding: 0 38px 0 12px;
             border: 1px solid #d1d5db;
             border-radius: 8px;
             font-size: 14px;
             color: #111827;
             background: #ffffff;
             outline: none;
+        }
+        .tt-password-wrap {
+            position: relative;
+        }
+        .tt-password-toggle {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            color: #6b7280;
+            cursor: pointer;
+            padding: 4px;
+            font-size: 14px;
+        }
+        .tt-password-toggle:hover {
+            color: #111827;
         }
         input[type="email"]:focus,
         input[type="password"]:focus {
@@ -166,7 +186,10 @@
 
             <div class="form-group">
                 <label for="password">Password</label>
-                <input type="password" id="password" name="password" placeholder="••••••••" required>
+                <div class="tt-password-wrap">
+                    <input type="password" id="password" name="password" class="tt-pass-input" placeholder="••••••••" required>
+                    <button type="button" class="tt-password-toggle" id="loginPassToggle" aria-label="Toggle password visibility"><i class="fa fa-eye"></i></button>
+                </div>
             </div>
 
             <div class="remember-row">
@@ -180,5 +203,20 @@
 
         <a href="{{ route('home') }}" class="back-link">&larr; Back to Tibet Trekking Tour</a>
     </div>
+
+    <script>
+        (function () {
+            var btn = document.getElementById('loginPassToggle');
+            var input = document.getElementById('password');
+            if (btn && input) {
+                btn.addEventListener('click', function () {
+                    var isPass = input.getAttribute('type') === 'password';
+                    input.setAttribute('type', isPass ? 'text' : 'password');
+                    var icon = btn.querySelector('i');
+                    if (icon) icon.className = isPass ? 'fa fa-eye-slash' : 'fa fa-eye';
+                });
+            }
+        })();
+    </script>
 </body>
 </html>

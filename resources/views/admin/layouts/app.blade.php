@@ -738,6 +738,30 @@
         .tt-quill-wrap.tt-quill-sm .ql-editor {
             min-height: 95px;
         }
+        .tt-password-wrap {
+            position: relative;
+        }
+        .tt-password-wrap .form-control-metis {
+            padding-right: 38px;
+        }
+        .tt-password-toggle {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            color: #6b7280;
+            cursor: pointer;
+            padding: 4px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+        .tt-password-toggle:hover {
+            color: #111827;
+        }
         @media (max-width: 991.98px) {
             .form-grid { grid-template-columns: 1fr; }
             .page-head {
@@ -1296,6 +1320,20 @@
             };
 
             window.ttInitRichEditors(document);
+
+            document.addEventListener('click', function(e) {
+                var btn = e.target.closest('.tt-password-toggle');
+                if (!btn) return;
+                var wrap = btn.closest('.tt-password-wrap');
+                var input = wrap ? wrap.querySelector('input') : null;
+                if (!input) return;
+                var isPassword = input.getAttribute('type') === 'password';
+                input.setAttribute('type', isPassword ? 'text' : 'password');
+                var icon = btn.querySelector('i');
+                if (icon) {
+                    icon.className = isPassword ? 'fa fa-eye-slash' : 'fa fa-eye';
+                }
+            });
         })();
     </script>
     @stack('scripts')

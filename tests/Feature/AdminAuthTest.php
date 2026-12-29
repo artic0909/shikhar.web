@@ -95,7 +95,6 @@ test('admin can update email and password from settings', function () {
         ->put(route('admin.settings.account'), [
             'name' => 'Super Admin',
             'email' => 'newadmin@mail.com',
-            'current_password' => '12345678',
             'password' => 'newpass123',
             'password_confirmation' => 'newpass123',
         ])
