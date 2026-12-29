@@ -10,6 +10,10 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     <style>
         *, *::before, *::after { box-sizing: border-box; }
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
         body {
             margin: 0;
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -20,6 +24,9 @@
         .admin-shell {
             display: flex;
             min-height: 100vh;
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
         }
         /* Sidebar (Metis Style) */
         .admin-sidebar {
@@ -345,9 +352,9 @@
         }
         .admin-content {
             padding: 24px;
-            max-width: 1440px;
             width: 100%;
-            margin: 0 auto;
+            max-width: 100%;
+            min-width: 0;
         }
         /* Shared Metis Cards & Tables */
         .page-head {
@@ -412,9 +419,13 @@
             border: 1px solid #e5e7eb;
             border-radius: 12px;
             padding: 18px 20px;
+            width: 100%;
+            max-width: 100%;
+            min-width: 0;
         }
         .metis-table {
             width: 100%;
+            max-width: 100%;
             border-collapse: collapse;
         }
         .metis-table th {
@@ -424,14 +435,24 @@
             text-transform: uppercase;
             letter-spacing: 0.04em;
             color: #6b7280;
-            padding: 10px 12px;
+            padding: 10px 10px;
             border-bottom: 1px solid #e5e7eb;
         }
         .metis-table td {
-            padding: 12px;
+            padding: 10px;
             border-bottom: 1px solid #f1f5f9;
             font-size: 13.5px;
             color: #1f2937;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+            vertical-align: middle;
+        }
+        @media (max-width: 1280px) {
+            .metis-table th,
+            .metis-table td {
+                padding: 8px 7px;
+                font-size: 12.5px;
+            }
         }
         .metis-table tr:last-child td {
             border-bottom: none;
@@ -608,8 +629,81 @@
             color: #6b7280;
             font-weight: 600;
         }
-        @media (max-width: 767.98px) {
+        @media (max-width: 991.98px) {
             .form-grid { grid-template-columns: 1fr; }
+            .page-head {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .tt-toolbar-row,
+            .tt-toolbar-filters,
+            .tt-bulk-form {
+                width: 100%;
+            }
+            .tt-toolbar-search,
+            .tt-toolbar-select,
+            .tt-toolbar-perpage,
+            .tt-bulk-delete-btn {
+                width: 100%;
+                max-width: 100%;
+            }
+            .admin-pagination-wrap {
+                justify-content: center;
+                text-align: center;
+            }
+            .metis-table thead {
+                display: none;
+            }
+            .metis-table,
+            .metis-table tbody,
+            .metis-table tr,
+            .metis-table td {
+                display: block;
+                width: 100%;
+            }
+            .metis-table tr {
+                border: 1px solid #e5e7eb;
+                border-radius: 10px;
+                padding: 8px 12px;
+                margin-bottom: 12px;
+                background: #ffffff;
+            }
+            .metis-table td {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 12px;
+                padding: 8px 0;
+                text-align: right;
+                border-bottom: 1px solid #f1f5f9;
+                max-width: 100% !important;
+                word-break: break-word;
+            }
+            .metis-table td:last-child {
+                border-bottom: none;
+            }
+            .metis-table td::before {
+                content: attr(data-label);
+                font-size: 11px;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 0.04em;
+                color: #6b7280;
+                text-align: left;
+                flex: 0 0 auto;
+            }
+            .metis-table td.tt-check-col,
+            .metis-table td.tt-index-col {
+                width: 100%;
+                text-align: right;
+            }
+            .metis-table td[colspan]::before {
+                display: none;
+            }
+            .metis-table td[colspan] {
+                justify-content: center;
+                text-align: center;
+            }
         }
         @media (max-width: 991.98px) {
             .admin-sidebar {
@@ -885,6 +979,23 @@
                 if (count === 0) return false;
                 return confirm('Delete ' + count + ' selected item(s)? This cannot be undone.');
             };
+
+            document.querySelectorAll('.metis-table').forEach(function(table) {
+                var headers = Array.prototype.slice.call(table.querySelectorAll('thead th')).map(function(th, idx) {
+                    if (th.classList.contains('tt-check-col')) return 'Select';
+                    var text = (th.textContent || '').trim();
+                    return text || ('Col ' + (idx + 1));
+                });
+                table.querySelectorAll('tbody tr').forEach(function(tr) {
+                    var cells = tr.querySelectorAll('td');
+                    if (cells.length === 1 && cells[0].hasAttribute('colspan')) return;
+                    cells.forEach(function(td, idx) {
+                        if (!td.hasAttribute('data-label') && headers[idx]) {
+                            td.setAttribute('data-label', headers[idx]);
+                        }
+                    });
+                });
+            });
         })();
     </script>
     @stack('scripts')
