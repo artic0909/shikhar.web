@@ -86,9 +86,21 @@ test('admin index tables support latest-first, continuous indexing, per-page opt
         'admin.testimonials.index',
         'admin.hero-slides.index',
         'admin.enquiries.index',
+        'admin.pages.home',
         'admin.pages.index',
         'admin.partners.index',
     ] as $routeName) {
         $this->actingAs($admin)->get(route($routeName, ['per_page' => 'all']))->assertOk();
     }
+
+    $this->actingAs($admin)
+        ->put(route('admin.pages.home.update'), [
+            'sections' => [
+                'find_tour' => ['title' => 'Find Your Tibet Trip', 'subtitle' => 'Search by region or days'],
+            ],
+        ])
+        ->assertRedirect(route('admin.pages.home'));
+
+    $savedHome = json_decode((string) \App\Models\SiteSetting::where('key', 'home_sections')->value('value'), true);
+    expect($savedHome['find_tour']['title'])->toBe('Find Your Tibet Trip');
 });

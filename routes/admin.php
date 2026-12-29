@@ -40,6 +40,8 @@ Route::middleware('admin.auth')->group(function () {
     Route::resource('hero-slides', HeroSlideController::class)->except(['show']);
 
     Route::get('/pages', [PageController::class, 'index'])->name('pages.index');
+    Route::get('/pages/home', [PageController::class, 'editHome'])->name('pages.home');
+    Route::put('/pages/home', [PageController::class, 'updateHome'])->name('pages.home.update');
     Route::post('/pages/bulk-destroy', [PageController::class, 'bulkDestroy'])->name('pages.bulk-destroy');
     Route::get('/pages/{page}/edit', [PageController::class, 'edit'])->name('pages.edit');
     Route::put('/pages/{page}', [PageController::class, 'update'])->name('pages.update');

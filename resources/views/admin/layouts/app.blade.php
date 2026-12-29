@@ -926,9 +926,36 @@
                     <span class="sidebar-link-left"><i class="fa fa-comment-o"></i> Enquiries</span>
                 </a>
 
-                <a href="{{ route('admin.pages.index') }}" class="sidebar-link {{ request()->routeIs('admin.pages.*') ? 'active' : '' }}">
-                    <span class="sidebar-link-left"><i class="fa fa-file-text-o"></i> Pages</span>
-                </a>
+                @php
+                    $isPagesRoute = request()->routeIs('admin.pages.*');
+                    $currentPageId = request()->route('page') instanceof \App\Models\Page ? request()->route('page')->id : null;
+                    try {
+                        $sidebarPages = \Illuminate\Support\Facades\Schema::hasTable('pages')
+                            ? \App\Models\Page::orderBy('id')->get(['id', 'title', 'slug'])
+                            : collect();
+                    } catch (\Throwable $e) {
+                        $sidebarPages = collect();
+                    }
+                @endphp
+                <div class="sidebar-group {{ $isPagesRoute ? 'is-open' : '' }}" data-sidebar-group>
+                    <button type="button" class="sidebar-link sidebar-group-toggle {{ $isPagesRoute ? 'active' : '' }}" aria-expanded="{{ $isPagesRoute ? 'true' : 'false' }}">
+                        <span class="sidebar-link-left"><i class="fa fa-file-text-o"></i> Pages</span>
+                        <span style="display:flex;align-items:center;gap:6px;">
+                            <span class="pill-badge pill-blue">{{ $sidebarPages->count() + 1 }}</span>
+                            <i class="fa fa-chevron-down sidebar-group-chevron"></i>
+                        </span>
+                    </button>
+                    <div class="sidebar-subnav">
+                        <a href="{{ route('admin.pages.home') }}" class="sidebar-sublink {{ request()->routeIs('admin.pages.home') ? 'active' : '' }}">
+                            <span>Home Page</span>
+                        </a>
+                        @foreach($sidebarPages as $sp)
+                            <a href="{{ route('admin.pages.edit', $sp) }}" class="sidebar-sublink {{ request()->routeIs('admin.pages.edit') && (int) $currentPageId === (int) $sp->id ? 'active' : '' }}">
+                                <span>{{ $sp->title }}</span>
+                            </a>
+                        @endforeach
+                    </div>
+                </div>
 
                 <a href="{{ route('admin.partners.index') }}" class="sidebar-link {{ request()->routeIs('admin.partners.*') ? 'active' : '' }}">
                     <span class="sidebar-link-left"><i class="fa fa-handshake-o"></i> Partners &amp; News</span>

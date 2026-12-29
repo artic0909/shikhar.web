@@ -5,7 +5,7 @@
 @section('content')
     <div class="page-head">
         <div><h1>Edit Page: {{ $page->title }}</h1></div>
-        <div class="head-actions"><a href="{{ route('admin.pages.index') }}" class="btn-sm-metis">&larr; Back</a></div>
+        <div class="head-actions"><a href="{{ route('admin.pages.home') }}" class="btn-sm-metis">Home Page Sections</a></div>
     </div>
 
     <form method="POST" action="{{ route('admin.pages.update', $page) }}" class="metis-card">
