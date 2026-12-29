@@ -2,8 +2,19 @@
 
 namespace App\Http\Controllers\frontend;
 
+use App\Http\Controllers\Admin\PageController as AdminPageController;
 use App\Http\Controllers\Controller;
+use App\Models\Destination;
+use App\Models\Enquiry;
+use App\Models\HeroSlide;
+use App\Models\NewsletterSubscriber;
+use App\Models\Page;
+use App\Models\SiteSetting;
+use App\Models\Testimonial;
+use App\Models\Tour;
+use App\Models\TripTheme;
 use Illuminate\Contracts\View\View;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
@@ -62,11 +73,41 @@ class IndexController extends Controller
     }
 
     /**
+     * Load dynamic CMS pages, Why Choose Us items, and Top Tibet Regions for the About views.
+     */
+    private function renderAboutSection(string $activeSection): View
+    {
+        $slugs = ['our-story', 'why-travel-with-us', 'tibet-permit-guide', 'altitude-safety'];
+        $aboutPages = Page::whereIn('slug', $slugs)
+            ->where('is_active', true)
+            ->get()
+            ->keyBy('slug');
+
+        $savedRaw = SiteSetting::where('key', 'home_sections')->value('value');
+        $saved = $savedRaw ? json_decode($savedRaw, true) : [];
+        $whyItems = $saved['why_choose_us']['items']
+            ?? AdminPageController::HOME_SECTIONS['why_choose_us']['items'];
+
+        $topRegions = Destination::where('is_active', true)
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->take(6)
+            ->get();
+
+        return view('frontend.pages.about', [
+            'activeSection' => $activeSection,
+            'aboutPages' => $aboutPages,
+            'whyItems' => $whyItems,
+            'topRegions' => $topRegions,
+        ]);
+    }
+
+    /**
      * Display the combined About Us page with all 4 guides.
      */
     public function about(): View
     {
-        return view('frontend.pages.about', ['activeSection' => 'all']);
+        return $this->renderAboutSection('all');
     }
 
     /**
@@ -74,7 +115,7 @@ class IndexController extends Controller
      */
     public function ourStory(): View
     {
-        return view('frontend.pages.about', ['activeSection' => 'our-story']);
+        return $this->renderAboutSection('our-story');
     }
 
     /**
@@ -82,7 +123,7 @@ class IndexController extends Controller
      */
     public function whyTravelWithUs(): View
     {
-        return view('frontend.pages.about', ['activeSection' => 'why-travel-with-us']);
+        return $this->renderAboutSection('why-travel-with-us');
     }
 
     /**
@@ -90,7 +131,7 @@ class IndexController extends Controller
      */
     public function tibetPermitGuide(): View
     {
-        return view('frontend.pages.about', ['activeSection' => 'tibet-permit-guide']);
+        return $this->renderAboutSection('tibet-permit-guide');
     }
 
     /**
@@ -98,7 +139,7 @@ class IndexController extends Controller
      */
     public function altitudeSafety(): View
     {
-        return view('frontend.pages.about', ['activeSection' => 'altitude-safety']);
+        return $this->renderAboutSection('altitude-safety');
     }
 
     /**

@@ -2,9 +2,15 @@
 
 namespace App\Providers;
 
+use App\Models\Destination;
+use App\Models\Partner;
+use App\Models\SiteSetting;
+use App\Models\TourCollection;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
 
@@ -24,6 +30,71 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->configureDefaults();
+        $this->registerFrontendViewComposer();
+    }
+
+    /**
+     * Share global navigation, footer, and contact settings with frontend views.
+     */
+    protected function registerFrontendViewComposer(): void
+    {
+        View::composer('frontend.*', function ($view) {
+            $settings = [];
+            $privateCols = collect();
+            $groupCols = collect();
+            $footerDestinations = collect();
+            $footerPartners = collect();
+
+            try {
+                if (Schema::hasTable('site_settings')) {
+                    $settings = SiteSetting::pluck('value', 'key')->all();
+                }
+                if (Schema::hasTable('tour_collections')) {
+                    $privateCols = TourCollection::where('group_type', 'private')
+                        ->where('is_active', true)
+                        ->orderBy('sort_order')
+                        ->orderBy('id')
+                        ->get();
+                    $groupCols = TourCollection::where('group_type', 'group')
+                        ->where('is_active', true)
+                        ->orderBy('sort_order')
+                        ->orderBy('id')
+                        ->get();
+                }
+                if (Schema::hasTable('destinations')) {
+                    $footerDestinations = Destination::where('is_active', true)
+                        ->orderBy('sort_order')
+                        ->orderBy('id')
+                        ->take(6)
+                        ->get();
+                }
+                if (Schema::hasTable('partners')) {
+                    $footerPartners = Partner::where('is_active', true)
+                        ->orderBy('sort_order')
+                        ->orderBy('id')
+                        ->get();
+                }
+            } catch (\Throwable $e) {
+                // Keep empty fallbacks when database is not yet migrated.
+            }
+
+            $rawWa = trim((string) ($settings['whatsapp_number'] ?? ''));
+            if (str_starts_with($rawWa, 'http')) {
+                $whatsappHref = $rawWa;
+            } else {
+                $digits = preg_replace('/\D+/', '', $rawWa);
+                $whatsappHref = $digits ? 'https://wa.me/'.$digits : route('contact');
+            }
+
+            $view->with([
+                'siteSettings' => $settings,
+                'navPrivateCollections' => $privateCols,
+                'navGroupCollections' => $groupCols,
+                'footerDestinations' => $footerDestinations,
+                'footerPartners' => $footerPartners,
+                'whatsappHref' => $whatsappHref,
+            ]);
+        });
     }
 
     /**
