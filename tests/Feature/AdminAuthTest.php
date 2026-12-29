@@ -86,3 +86,23 @@ test('admin can log in and access all admin crud pages', function () {
 
     $this->assertGuest();
 });
+
+test('admin can update email and password from settings', function () {
+    $this->seed(\Database\Seeders\DatabaseSeeder::class);
+    $admin = User::where('email', 'admin@mail.com')->firstOrFail();
+
+    $this->actingAs($admin)
+        ->put(route('admin.settings.account'), [
+            'name' => 'Super Admin',
+            'email' => 'newadmin@mail.com',
+            'current_password' => '12345678',
+            'password' => 'newpass123',
+            'password_confirmation' => 'newpass123',
+        ])
+        ->assertRedirect(route('admin.settings'));
+
+    $admin->refresh();
+    expect($admin->name)->toBe('Super Admin');
+    expect($admin->email)->toBe('newadmin@mail.com');
+    expect(\Illuminate\Support\Facades\Hash::check('newpass123', $admin->password))->toBeTrue();
+});

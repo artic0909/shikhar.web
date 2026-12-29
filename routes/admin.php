@@ -61,6 +61,7 @@ Route::middleware('admin.auth')->group(function () {
 
     Route::get('/settings', [SettingController::class, 'index'])->name('settings');
     Route::put('/settings', [SettingController::class, 'update'])->name('settings.update');
+    Route::put('/settings/account', [SettingController::class, 'updateAccount'])->name('settings.account');
 
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 });

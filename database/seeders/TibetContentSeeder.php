@@ -209,9 +209,11 @@ class TibetContentSeeder extends Seeder
             ['slug' => 'why-travel-with-us', 'title' => 'Why Travel With Us', 'subtitle' => 'Licensed local guides, transparent pricing and full support throughout your trip', 'content' => 'We are a direct local operator based in Lhasa, with no third-party subcontractors and no hidden middleman markup.'],
             ['slug' => 'tibet-permit-guide', 'title' => 'Tibet Travel Permit Guide', 'subtitle' => 'Everything international travellers need to know before entering Tibet', 'content' => 'The Tibet Travel Permit is the essential official document required for all foreign passport holders to enter and travel within Tibet. Send your documents 15 to 20 working days before arrival.'],
             ['slug' => 'altitude-safety', 'title' => 'Altitude & Safety Guide', 'subtitle' => 'How to prepare for high elevation and travel safely on the Tibetan plateau', 'content' => 'Tibet sits on the world\'s highest plateau, and altitude is the most important factor to plan for before and during your journey.'],
+            ['slug' => 'terms-and-conditions', 'title' => 'Terms & Conditions', 'subtitle' => 'Booking terms, permit processing, payment schedule & cancellation policy', 'content' => '<p>All bookings with Tibet Trekking Tour require valid passport and visa documentation submitted at least 15–20 working days prior to departure for Tibet Travel Permit processing.</p><p>Itineraries in high-altitude regions of Tibet may be adjusted by our Lhasa operations team for weather, road conditions, or traveler safety.</p>'],
+            ['slug' => 'privacy-policy', 'title' => 'Privacy Policy', 'subtitle' => 'How we protect your personal, passport & travel permit information', 'content' => '<p>Tibet Trekking Tour collects personal and passport details solely for arranging Tibet Travel Permits, Alien’s Travel Permits, hotel reservations, train/flight tickets, and guided tour logistics.</p><p>We never sell or share traveler information with unauthorized third parties.</p>'],
         ];
         foreach ($pages as $p) {
-            Page::updateOrCreate(['slug' => $p['slug']], $p + ['is_active' => true]);
+            Page::firstOrCreate(['slug' => $p['slug']], $p + ['is_active' => true]);
         }
 
         // 8. Seed Partners from public/partner
