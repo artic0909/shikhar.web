@@ -1,30 +1,38 @@
 @extends('admin.layouts.app')
 
-@section('title', 'Private & Group Collections | Tibet Admin')
+@php
+    $pageLabel = match ($activeGroupType ?? null) {
+        'private' => 'Private Tours',
+        'group' => 'Group Tours',
+        default => 'Private & Group Collections',
+    };
+    $addBtnLabel = match ($activeGroupType ?? null) {
+        'private' => 'Add Private Tour',
+        'group' => 'Add Group Tour',
+        default => 'Add Collection',
+    };
+@endphp
+
+@section('title', $pageLabel . ' | Tibet Admin')
 
 @section('content')
     <div class="page-head">
         <div>
-            <h1>Private &amp; Group Collections ({{ $collections->total() }})</h1>
+            <h1>{{ $pageLabel }} ({{ $collections->total() }})</h1>
             <p>Manage Private Tours &amp; Group Tours dropdown categories and assigned packages</p>
         </div>
         <div class="head-actions">
-            <a href="{{ route('admin.collections.create') }}" class="btn-primary-metis"><i class="fa fa-plus"></i> Add Collection</a>
+            <a href="{{ route('admin.collections.create', $activeGroupType ? ['group_type' => $activeGroupType] : []) }}" class="btn-primary-metis"><i class="fa fa-plus"></i> {{ $addBtnLabel }}</a>
         </div>
     </div>
 
     @include('admin.includes.table-toolbar', [
         'action' => route('admin.collections.index'),
+        'resetUrl' => route('admin.collections.index', $activeGroupType ? ['group_type' => $activeGroupType] : []),
+        'hiddenParams' => ['group_type' => $activeGroupType],
         'searchPlaceholder' => 'Search title or slug...',
         'bulkRoute' => route('admin.collections.bulk-destroy'),
         'bulkTarget' => 'collections-table',
-        'extraSelects' => [
-            [
-                'name' => 'group_type',
-                'placeholder' => 'All Types',
-                'options' => ['private' => 'Private Tours', 'group' => 'Group Tours'],
-            ],
-        ],
     ])
 
     <div class="metis-card" style="overflow-x: auto;">

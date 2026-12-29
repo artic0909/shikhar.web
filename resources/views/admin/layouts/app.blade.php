@@ -759,9 +759,27 @@
                     <span class="sidebar-link-left"><i class="fa fa-map-marker"></i> Destinations</span>
                 </a>
 
-                <a href="{{ route('admin.collections.index') }}" class="sidebar-link {{ request()->routeIs('admin.collections.*') ? 'active' : '' }}">
-                    <span class="sidebar-link-left"><i class="fa fa-compass"></i> Private &amp; Group</span>
-                </a>
+                @php
+                    $isCollectionsRoute = request()->routeIs('admin.collections.*');
+                    $currentCollectionType = request()->query('group_type') ?? (isset($collection) && $collection instanceof \App\Models\TourCollection ? $collection->group_type : null);
+                @endphp
+                <div class="sidebar-group {{ $isCollectionsRoute ? 'is-open' : '' }}" data-sidebar-group>
+                    <button type="button" class="sidebar-link sidebar-group-toggle {{ $isCollectionsRoute ? 'active' : '' }}" aria-expanded="{{ $isCollectionsRoute ? 'true' : 'false' }}">
+                        <span class="sidebar-link-left"><i class="fa fa-compass"></i> Private &amp; Group</span>
+                        <span style="display:flex;align-items:center;gap:6px;">
+                            <span class="pill-badge pill-blue">2</span>
+                            <i class="fa fa-chevron-down sidebar-group-chevron"></i>
+                        </span>
+                    </button>
+                    <div class="sidebar-subnav">
+                        <a href="{{ route('admin.collections.index', ['group_type' => 'private']) }}" class="sidebar-sublink {{ $isCollectionsRoute && $currentCollectionType === 'private' ? 'active' : '' }}">
+                            <span>Private Tours</span>
+                        </a>
+                        <a href="{{ route('admin.collections.index', ['group_type' => 'group']) }}" class="sidebar-sublink {{ $isCollectionsRoute && $currentCollectionType === 'group' ? 'active' : '' }}">
+                            <span>Group Tours</span>
+                        </a>
+                    </div>
+                </div>
 
                 @php
                     $isTestimonialsRoute = request()->routeIs('admin.testimonials.*');

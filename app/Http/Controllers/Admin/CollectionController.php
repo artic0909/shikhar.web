@@ -17,17 +17,23 @@ class CollectionController extends Controller
 
     public function index(Request $request): View
     {
+        $activeGroupType = $request->query('group_type');
+        if (! in_array($activeGroupType, ['private', 'group'], true)) {
+            $activeGroupType = null;
+        }
+
         $query = TourCollection::withCount('tours')->orderByDesc('id');
 
         $this->applySearchFilter($query, $request, ['title', 'slug', 'intro']);
         $this->applyActiveStatusFilter($query, $request);
 
-        if ($groupType = $request->query('group_type')) {
-            $query->where('group_type', $groupType);
+        if ($activeGroupType) {
+            $query->where('group_type', $activeGroupType);
         }
 
         return view('admin.collections.index', [
             'collections' => $this->paginateIndex($query, $request, 10),
+            'activeGroupType' => $activeGroupType,
         ]);
     }
 
@@ -36,10 +42,15 @@ class CollectionController extends Controller
         return $this->bulkDeleteModel($request, TourCollection::class, 'collection(s)');
     }
 
-    public function create(): View
+    public function create(Request $request): View
     {
+        $groupType = $request->query('group_type', 'private');
+        if (! in_array($groupType, ['private', 'group'], true)) {
+            $groupType = 'private';
+        }
+
         return view('admin.collections.form', [
-            'collection' => new TourCollection(['group_type' => 'private', 'is_active' => true, 'sort_order' => 0]),
+            'collection' => new TourCollection(['group_type' => $groupType, 'is_active' => true, 'sort_order' => 0]),
             'tours' => Tour::orderBy('title')->get(),
         ]);
     }
@@ -49,7 +60,9 @@ class CollectionController extends Controller
         $collection = TourCollection::create($this->validated($request));
         $collection->tours()->sync($request->input('tours', []));
 
-        return redirect()->route('admin.collections.index')->with('success', 'Collection created.');
+        return redirect()
+            ->route('admin.collections.index', ['group_type' => $collection->group_type])
+            ->with('success', 'Collection created.');
     }
 
     public function edit(TourCollection $collection): View
@@ -67,14 +80,19 @@ class CollectionController extends Controller
         $collection->update($this->validated($request, $collection->id));
         $collection->tours()->sync($request->input('tours', []));
 
-        return redirect()->route('admin.collections.index')->with('success', 'Collection updated.');
+        return redirect()
+            ->route('admin.collections.index', ['group_type' => $collection->group_type])
+            ->with('success', 'Collection updated.');
     }
 
     public function destroy(TourCollection $collection): RedirectResponse
     {
+        $groupType = $collection->group_type;
         $collection->delete();
 
-        return redirect()->route('admin.collections.index')->with('success', 'Collection deleted.');
+        return redirect()
+            ->route('admin.collections.index', ['group_type' => $groupType])
+            ->with('success', 'Collection deleted.');
     }
 
     private function validated(Request $request, ?int $ignoreId = null): array
