@@ -43,7 +43,7 @@
                         <input type="text" name="sections[{{ $key }}][subtitle]" value="{{ old('sections.'.$key.'.subtitle', $sec['subtitle']) }}" class="form-control-metis" placeholder="Optional subtitle shown below section heading">
                     </div>
 
-                    <div class="form-field full" style="margin-bottom: 0;">
+                    <div class="form-field full" style="margin-bottom: {{ is_array($sec['items'] ?? null) ? '14px' : '0' }};">
                         <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
                             <img id="bgPreview_{{ $key }}"
                                  src="{{ !empty($sec['bg_image']) ? (str_starts_with($sec['bg_image'], 'http') ? $sec['bg_image'] : asset($sec['bg_image'])) : '' }}"
@@ -56,6 +56,34 @@
                             @endif
                         </div>
                     </div>
+
+                    @if(is_array($sec['items'] ?? null))
+                        <div class="form-field full" style="margin-bottom: 0; padding-top: 14px; border-top: 1px solid #f1f5f9;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                                <label style="margin: 0;">Feature Items (Multiple Title &amp; Content)</label>
+                                <button type="button" class="btn-sm-metis tt-add-section-item" data-target="itemsWrap_{{ $key }}" data-key="{{ $key }}">+ Add Item</button>
+                            </div>
+                            <div id="itemsWrap_{{ $key }}" data-next-idx="{{ count($sec['items']) }}">
+                                @foreach($sec['items'] as $idx => $item)
+                                    <div class="tt-section-item-row" style="border: 1px solid #e5e7eb; border-radius: 8px; padding: 12px; margin-bottom: 10px; background: #f9fafb;">
+                                        <div class="form-grid" style="align-items: start;">
+                                            <div class="form-field" style="margin-bottom: 0;">
+                                                <label>Item Title</label>
+                                                <input type="text" name="sections[{{ $key }}][items][{{ $idx }}][title]" value="{{ $item['title'] ?? '' }}" class="form-control-metis" placeholder="e.g., Direct Local Lhasa Operator">
+                                            </div>
+                                            <div class="form-field" style="margin-bottom: 0;">
+                                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                                    <label>Item Content</label>
+                                                    <button type="button" class="btn-sm-metis btn-sm-danger tt-remove-section-item" style="padding: 2px 8px; font-size: 11px;">Remove</button>
+                                                </div>
+                                                <input type="text" name="sections[{{ $key }}][items][{{ $idx }}][content]" value="{{ $item['content'] ?? '' }}" class="form-control-metis" placeholder="Short description...">
+                                            </div>
+                                        </div>
+                                    </div>
+                                @endforeach
+                            </div>
+                        </div>
+                    @endif
                 </div>
             </div>
         @endforeach
@@ -80,6 +108,42 @@
                 };
                 reader.readAsDataURL(file);
             });
+        });
+
+        document.querySelectorAll('.tt-add-section-item').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var wrap = document.getElementById(this.getAttribute('data-target'));
+                var secKey = this.getAttribute('data-key');
+                if (!wrap || !secKey) return;
+                var idx = parseInt(wrap.getAttribute('data-next-idx') || '0', 10);
+                wrap.setAttribute('data-next-idx', String(idx + 1));
+
+                var row = document.createElement('div');
+                row.className = 'tt-section-item-row';
+                row.style.cssText = 'border: 1px solid #e5e7eb; border-radius: 8px; padding: 12px; margin-bottom: 10px; background: #f9fafb;';
+                row.innerHTML =
+                    '<div class="form-grid" style="align-items: start;">' +
+                        '<div class="form-field" style="margin-bottom: 0;">' +
+                            '<label>Item Title</label>' +
+                            '<input type="text" name="sections[' + secKey + '][items][' + idx + '][title]" class="form-control-metis" placeholder="Item title">' +
+                        '</div>' +
+                        '<div class="form-field" style="margin-bottom: 0;">' +
+                            '<div style="display: flex; justify-content: space-between; align-items: center;">' +
+                                '<label>Item Content</label>' +
+                                '<button type="button" class="btn-sm-metis btn-sm-danger tt-remove-section-item" style="padding: 2px 8px; font-size: 11px;">Remove</button>' +
+                            '</div>' +
+                            '<input type="text" name="sections[' + secKey + '][items][' + idx + '][content]" class="form-control-metis" placeholder="Short description...">' +
+                        '</div>' +
+                    '</div>';
+                wrap.appendChild(row);
+            });
+        });
+
+        document.addEventListener('click', function (e) {
+            if (e.target.classList.contains('tt-remove-section-item')) {
+                var row = e.target.closest('.tt-section-item-row');
+                if (row) row.remove();
+            }
         });
     });
 </script>

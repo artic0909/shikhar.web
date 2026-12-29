@@ -97,10 +97,19 @@ test('admin index tables support latest-first, continuous indexing, per-page opt
         ->put(route('admin.pages.home.update'), [
             'sections' => [
                 'find_tour' => ['title' => 'Find Your Tibet Trip', 'subtitle' => 'Search by region or days'],
+                'why_choose_us' => [
+                    'title' => 'Why Travel With Us',
+                    'subtitle' => 'Local expertise',
+                    'items' => [
+                        ['title' => 'Direct Operator', 'content' => 'Zero middlemen.'],
+                        ['title' => 'Tibetan Guides', 'content' => 'Fluent local guides.'],
+                    ],
+                ],
             ],
         ])
         ->assertRedirect(route('admin.pages.home'));
 
     $savedHome = json_decode((string) \App\Models\SiteSetting::where('key', 'home_sections')->value('value'), true);
     expect($savedHome['find_tour']['title'])->toBe('Find Your Tibet Trip');
+    expect($savedHome['why_choose_us']['items'])->toHaveCount(2);
 });

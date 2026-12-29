@@ -53,6 +53,14 @@ class PageController extends Controller
             'title' => 'Why Travelers Choose Tibet Trekking Tour',
             'subtitle' => 'Locally owned Lhasa operator – licensed guides, transparent pricing, and altitude-first care',
             'bg_image' => '',
+            'items' => [
+                ['title' => 'Direct Local Lhasa Operator', 'content' => 'No third-party middlemen or hidden markups – direct service from start to finish.'],
+                ['title' => 'Licensed Native Tibetan Guides', 'content' => 'Fluent English-speaking guides with deep knowledge of monasteries, rituals & culture.'],
+                ['title' => 'Official Tibet & Border Permits', 'content' => 'Tibet Travel Permits and Alien’s Travel Permits handled in-house (15–20 working days).'],
+                ['title' => 'Altitude-First Safety Protocol', 'content' => 'Gradual acclimatisation routes, pulse oximeters, first-aid kits & emergency oxygen.'],
+                ['title' => 'Experienced Highland Drivers', 'content' => 'Careful plateau drivers and well-maintained 4WD Land Cruisers & tourist coaches.'],
+                ['title' => '24-Hour Local Support', 'content' => 'Round-the-clock assistance from our Lhasa team throughout your stay in Tibet.'],
+            ],
         ],
         'sacred_regions' => [
             'label' => "Discover Tibet's Sacred Regions",
@@ -108,6 +116,7 @@ class PageController extends Controller
                 'title' => $row['title'] ?? $defaults['title'],
                 'subtitle' => $row['subtitle'] ?? $defaults['subtitle'],
                 'bg_image' => $row['bg_image'] ?? $defaults['bg_image'],
+                'items' => isset($defaults['items']) ? (is_array($row['items'] ?? null) ? $row['items'] : $defaults['items']) : null,
             ];
         }
 
@@ -146,11 +155,25 @@ class PageController extends Controller
                 $bgImage = $this->storeUploadedImage($uploadedFiles[$key], 'img/uploads');
             }
 
-            $updated[$key] = [
+            $entry = [
                 'title' => trim((string) ($row['title'] ?? $defaults['title'])),
                 'subtitle' => trim((string) ($row['subtitle'] ?? $defaults['subtitle'])),
                 'bg_image' => $bgImage,
             ];
+
+            if (isset($defaults['items'])) {
+                $rawItems = is_array($row['items'] ?? null) ? $row['items'] : [];
+                $entry['items'] = collect($rawItems)
+                    ->map(fn ($item) => [
+                        'title' => trim((string) ($item['title'] ?? '')),
+                        'content' => trim((string) ($item['content'] ?? '')),
+                    ])
+                    ->filter(fn ($item) => $item['title'] !== '' || $item['content'] !== '')
+                    ->values()
+                    ->all();
+            }
+
+            $updated[$key] = $entry;
         }
 
         SiteSetting::updateOrCreate(['key' => 'home_sections'], ['value' => json_encode($updated)]);
