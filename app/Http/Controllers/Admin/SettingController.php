@@ -21,9 +21,23 @@ class SettingController extends Controller
 
     public function update(Request $request): RedirectResponse
     {
-        $keys = ['site_name', 'contact_email', 'contact_phone', 'lhasa_address', 'kathmandu_address', 'theme_color'];
+        $keys = [
+            'site_name',
+            'contact_email',
+            'contact_phone',
+            'whatsapp_number',
+            'lhasa_address',
+            'kathmandu_address',
+            'facebook_url',
+            'instagram_url',
+            'youtube_url',
+            'twitter_url',
+            'tripadvisor_url',
+            'trustpilot_url',
+            'google_reviews_url',
+        ];
         foreach ($keys as $key) {
-            SiteSetting::updateOrCreate(['key' => $key], ['value' => (string) $request->input($key, '')]);
+            SiteSetting::updateOrCreate(['key' => $key], ['value' => trim((string) $request->input($key, ''))]);
         }
 
         return back()->with('success', 'Site settings updated.');
