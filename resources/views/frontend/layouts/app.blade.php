@@ -842,8 +842,6 @@
             position: relative;
             width: 100%;
             padding: 10px 0;
-            mask-image: linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%);
-            -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%);
         }
         .tt-marquee-track {
             display: flex;
@@ -852,10 +850,10 @@
             will-change: transform;
         }
         .tt-marquee-ltr {
-            animation: tt-scroll-ltr 42s linear infinite;
+            animation: tt-scroll-ltr 18s linear infinite;
         }
         .tt-marquee-rtl {
-            animation: tt-scroll-rtl 42s linear infinite;
+            animation: tt-scroll-rtl 18s linear infinite;
         }
         .tt-marquee-wrap:hover .tt-marquee-track {
             animation-play-state: paused;

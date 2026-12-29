@@ -61,11 +61,23 @@
 
     <div class="tt-modern-section">
         <div class="container">
+            @php
+                $fillRow = function (array $items, int $min = 6): array {
+                    if (empty($items)) {
+                        return [];
+                    }
+                    $out = $items;
+                    while (count($out) < $min) {
+                        $out = array_merge($out, $items);
+                    }
+                    return $out;
+                };
+            @endphp
             @if($activeType === 'client-feedback')
                 @php
                     $fbHalf = (int) ceil(count($clientFeedback) / 2);
-                    $fbRow1 = array_slice($clientFeedback, 0, $fbHalf);
-                    $fbRow2 = array_slice($clientFeedback, $fbHalf);
+                    $fbRow1 = $fillRow(array_slice($clientFeedback, 0, $fbHalf));
+                    $fbRow2 = $fillRow(array_slice($clientFeedback, $fbHalf));
                 @endphp
                 {{-- Row 1: Left to Right --}}
                 <div class="tt-marquee-wrap mb-3">
@@ -127,11 +139,15 @@
                     </div>
                 </div>
             @elseif($activeType === 'video-feedback')
+                @php
+                    $vfRow1 = $fillRow($videoFeedback);
+                    $vfRow2 = $fillRow(array_reverse($videoFeedback));
+                @endphp
                 {{-- Row 1: Left to Right --}}
                 <div class="tt-marquee-wrap mb-3">
                     <div class="tt-marquee-track tt-marquee-ltr">
                         @for($dup = 0; $dup < 2; $dup++)
-                            @foreach($videoFeedback as $video)
+                            @foreach($vfRow1 as $video)
                                 <div class="tt-marquee-item">
                                     <div class="tt-modern-card p-0 overflow-hidden h-100">
                                         <div class="tt-video-thumb">
@@ -158,7 +174,7 @@
                 <div class="tt-marquee-wrap">
                     <div class="tt-marquee-track tt-marquee-rtl">
                         @for($dup = 0; $dup < 2; $dup++)
-                            @foreach(array_reverse($videoFeedback) as $video)
+                            @foreach($vfRow2 as $video)
                                 <div class="tt-marquee-item">
                                     <div class="tt-modern-card p-0 overflow-hidden h-100">
                                         <div class="tt-video-thumb">
@@ -183,8 +199,8 @@
             @elseif($activeType === 'travel-stories')
                 @php
                     $stHalf = (int) ceil(count($travelStories) / 2);
-                    $stRow1 = array_slice($travelStories, 0, $stHalf);
-                    $stRow2 = array_slice($travelStories, $stHalf);
+                    $stRow1 = $fillRow(array_slice($travelStories, 0, $stHalf));
+                    $stRow2 = $fillRow(array_slice($travelStories, $stHalf));
                 @endphp
                 {{-- Row 1: Left to Right --}}
                 <div class="tt-marquee-wrap mb-3">
@@ -255,8 +271,8 @@
 
                 @php
                     $taHalf = (int) ceil(count($tripadvisorReviews) / 2);
-                    $taRow1 = array_slice($tripadvisorReviews, 0, $taHalf);
-                    $taRow2 = array_slice($tripadvisorReviews, $taHalf);
+                    $taRow1 = $fillRow(array_slice($tripadvisorReviews, 0, $taHalf));
+                    $taRow2 = $fillRow(array_slice($tripadvisorReviews, $taHalf));
                 @endphp
                 {{-- Row 1: Left to Right --}}
                 <div class="tt-marquee-wrap mb-3">
