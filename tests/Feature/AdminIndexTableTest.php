@@ -89,6 +89,7 @@ test('admin index tables support latest-first, continuous indexing, per-page opt
         'admin.pages.home',
         'admin.pages.index',
         'admin.partners.index',
+        'admin.subscribers.index',
     ] as $routeName) {
         $this->actingAs($admin)->get(route($routeName, ['per_page' => 'all']))->assertOk();
     }

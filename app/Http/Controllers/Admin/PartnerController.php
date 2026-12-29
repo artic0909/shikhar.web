@@ -19,15 +19,21 @@ class PartnerController extends Controller
     public function index(Request $request): View
     {
         $partnerQuery = Partner::orderByDesc('id');
-        $this->applySearchFilter($partnerQuery, $request, ['name', 'image'], 'partner_search');
-        $this->applyActiveStatusFilter($partnerQuery, $request, 'partner_status');
-
-        $subscriberQuery = NewsletterSubscriber::orderByDesc('id');
-        $this->applySearchFilter($subscriberQuery, $request, ['email'], 'sub_search');
+        $this->applySearchFilter($partnerQuery, $request, ['name', 'image']);
+        $this->applyActiveStatusFilter($partnerQuery, $request);
 
         return view('admin.partners.index', [
-            'partners' => $this->paginateIndex($partnerQuery, $request, 10, 'partner_page', 'partner_per_page'),
-            'subscribers' => $this->paginateIndex($subscriberQuery, $request, 10, 'sub_page', 'sub_per_page'),
+            'partners' => $this->paginateIndex($partnerQuery, $request, 10),
+        ]);
+    }
+
+    public function subscribers(Request $request): View
+    {
+        $subscriberQuery = NewsletterSubscriber::orderByDesc('id');
+        $this->applySearchFilter($subscriberQuery, $request, ['email']);
+
+        return view('admin.partners.subscribers', [
+            'subscribers' => $this->paginateIndex($subscriberQuery, $request, 10),
         ]);
     }
 

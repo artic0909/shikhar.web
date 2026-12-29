@@ -55,6 +55,7 @@ Route::middleware('admin.auth')->group(function () {
     Route::post('/partners', [PartnerController::class, 'store'])->name('partners.store');
     Route::post('/partners/bulk-destroy', [PartnerController::class, 'bulkDestroy'])->name('partners.bulk-destroy');
     Route::delete('/partners/{partner}', [PartnerController::class, 'destroy'])->name('partners.destroy');
+    Route::get('/subscribers', [PartnerController::class, 'subscribers'])->name('subscribers.index');
     Route::post('/subscribers/bulk-destroy', [PartnerController::class, 'bulkDestroySubscribers'])->name('subscribers.bulk-destroy');
     Route::delete('/subscribers/{subscriber}', [PartnerController::class, 'destroySubscriber'])->name('subscribers.destroy');
 

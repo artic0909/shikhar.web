@@ -957,9 +957,26 @@
                     </div>
                 </div>
 
-                <a href="{{ route('admin.partners.index') }}" class="sidebar-link {{ request()->routeIs('admin.partners.*') ? 'active' : '' }}">
-                    <span class="sidebar-link-left"><i class="fa fa-handshake-o"></i> Partners &amp; News</span>
-                </a>
+                @php
+                    $isPartnersNewsRoute = request()->routeIs('admin.partners.*') || request()->routeIs('admin.subscribers.*');
+                @endphp
+                <div class="sidebar-group {{ $isPartnersNewsRoute ? 'is-open' : '' }}" data-sidebar-group>
+                    <button type="button" class="sidebar-link sidebar-group-toggle {{ $isPartnersNewsRoute ? 'active' : '' }}" aria-expanded="{{ $isPartnersNewsRoute ? 'true' : 'false' }}">
+                        <span class="sidebar-link-left"><i class="fa fa-handshake-o"></i> Partners &amp; News</span>
+                        <span style="display:flex;align-items:center;gap:6px;">
+                            <span class="pill-badge pill-blue">2</span>
+                            <i class="fa fa-chevron-down sidebar-group-chevron"></i>
+                        </span>
+                    </button>
+                    <div class="sidebar-subnav">
+                        <a href="{{ route('admin.partners.index') }}" class="sidebar-sublink {{ request()->routeIs('admin.partners.*') ? 'active' : '' }}">
+                            <span>Partners</span>
+                        </a>
+                        <a href="{{ route('admin.subscribers.index') }}" class="sidebar-sublink {{ request()->routeIs('admin.subscribers.*') ? 'active' : '' }}">
+                            <span>Newsletter</span>
+                        </a>
+                    </div>
+                </div>
 
                 <div class="nav-section-label">Admin</div>
 
