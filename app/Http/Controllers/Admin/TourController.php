@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Http\Controllers\Admin\Concerns\HandlesMediaUploads;
 use App\Http\Controllers\Controller;
 use App\Models\Destination;
 use App\Models\Tour;
@@ -14,6 +15,7 @@ use Illuminate\Support\Str;
 
 class TourController extends Controller
 {
+    use HandlesMediaUploads;
     public function index(Request $request): View
     {
         $query = Tour::with('tripTheme')->withCount('itineraries')->orderBy('sort_order')->orderBy('id');
@@ -104,17 +106,15 @@ class TourController extends Controller
             'travel_notice' => ['nullable', 'string'],
             'overview' => ['nullable', 'string'],
             'image' => ['nullable', 'string', 'max:255'],
+            'image_file' => ['nullable', 'image', 'max:5120'],
+            'gallery_files' => ['nullable', 'array'],
+            'gallery_files.*' => ['image', 'max:5120'],
             'tour_type' => ['required', 'in:private,group,both'],
             'featured_section' => ['nullable', 'in:featured,kailash,signature'],
             'sort_order' => ['nullable', 'integer', 'min:0'],
         ]);
 
-        if ($request->hasFile('image_file')) {
-            $file = $request->file('image_file');
-            $name = time().'_'.Str::slug(pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME)).'.'.$file->getClientOriginalExtension();
-            $file->move(public_path('img/uploads'), $name);
-            $data['image'] = 'img/uploads/'.$name;
-        }
+        $data = $this->resolveMediaFields($request, $data, 'img/uploads', true);
 
         $data['is_active'] = $request->boolean('is_active');
         $data['short_title'] = ($data['short_title'] ?? null) ?: $data['title'];

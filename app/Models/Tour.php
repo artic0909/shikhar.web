@@ -24,6 +24,7 @@ class Tour extends Model
         'travel_notice',
         'overview',
         'image',
+        'gallery_images',
         'tour_type',
         'featured_section',
         'included',
@@ -36,6 +37,7 @@ class Tour extends Model
     protected function casts(): array
     {
         return [
+            'gallery_images' => 'array',
             'included' => 'array',
             'excluded' => 'array',
             'remarks' => 'array',

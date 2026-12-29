@@ -11,6 +11,7 @@ class TripTheme extends Model
         'title',
         'slug',
         'image',
+        'gallery_images',
         'description',
         'intro',
         'moretext',
@@ -21,6 +22,7 @@ class TripTheme extends Model
     protected function casts(): array
     {
         return [
+            'gallery_images' => 'array',
             'is_active' => 'boolean',
         ];
     }

@@ -13,6 +13,7 @@ class Destination extends Model
         'subtitle',
         'description',
         'image',
+        'gallery_images',
         'sort_order',
         'is_active',
     ];
@@ -20,6 +21,7 @@ class Destination extends Model
     protected function casts(): array
     {
         return [
+            'gallery_images' => 'array',
             'is_active' => 'boolean',
         ];
     }

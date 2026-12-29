@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Http\Controllers\Admin\Concerns\HandlesMediaUploads;
 use App\Http\Controllers\Controller;
 use App\Models\TripTheme;
 use Illuminate\Contracts\View\View;
@@ -11,6 +12,7 @@ use Illuminate\Support\Str;
 
 class ThemeController extends Controller
 {
+    use HandlesMediaUploads;
     public function index(): View
     {
         return view('admin.themes.index', [
@@ -59,20 +61,18 @@ class ThemeController extends Controller
             'title' => ['required', 'string', 'max:255'],
             'slug' => ['nullable', 'string', 'max:255'],
             'image' => ['nullable', 'string', 'max:255'],
+            'image_file' => ['nullable', 'image', 'max:5120'],
+            'gallery_files' => ['nullable', 'array'],
+            'gallery_files.*' => ['image', 'max:5120'],
             'description' => ['nullable', 'string'],
             'intro' => ['nullable', 'string'],
             'moretext' => ['nullable', 'string'],
             'sort_order' => ['nullable', 'integer', 'min:0'],
         ]);
 
-        if ($request->hasFile('image_file')) {
-            $file = $request->file('image_file');
-            $name = time().'_'.Str::slug(pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME)).'.'.$file->getClientOriginalExtension();
-            $file->move(public_path('img/themes'), $name);
-            $data['image'] = 'img/themes/'.$name;
-        }
+        $data = $this->resolveMediaFields($request, $data, 'img/themes', true);
 
-        $slug = Str::slug($data['slug'] ?: $data['title']);
+        $slug = Str::slug(($data['slug'] ?? null) ?: $data['title']);
         $orig = $slug;
         $i = 1;
         while (TripTheme::where('slug', $slug)->when($ignoreId, fn ($q) => $q->where('id', '!=', $ignoreId))->exists()) {

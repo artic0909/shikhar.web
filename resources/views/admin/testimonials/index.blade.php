@@ -1,25 +1,41 @@
 @extends('admin.layouts.app')
 
-@section('title', 'Testimonials | Tibet Admin')
+@php
+    $currentMeta = $activeType && isset($typesMeta[$activeType]) ? $typesMeta[$activeType] : null;
+    $headingTitle = $currentMeta ? $currentMeta['label'] : 'All Testimonials';
+    $headingSubtitle = $currentMeta ? $currentMeta['subtitle'] : 'Manage Client Feedback, Video Feedback, Travel Stories & Tripadvisor Reviews';
+    $addLabel = $currentMeta ? 'Add ' . $currentMeta['singular'] : 'Add Testimonial';
+@endphp
+
+@section('title', $headingTitle . ' | Tibet Admin')
 
 @section('content')
     <div class="page-head">
         <div>
-            <h1>Testimonials ({{ $testimonials->count() }})</h1>
-            <p>Manage Client Feedback, Video Feedback, Travel Stories &amp; Tripadvisor Reviews</p>
+            <h1>{{ $headingTitle }} ({{ $testimonials->total() }})</h1>
+            <p>{{ $headingSubtitle }}</p>
         </div>
         <div class="head-actions">
-            <a href="{{ route('admin.testimonials.create') }}" class="btn-primary-metis"><i class="fa fa-plus"></i> Add Testimonial</a>
+            <a href="{{ route('admin.testimonials.create', $activeType ? ['type' => $activeType] : []) }}" class="btn-primary-metis"><i class="fa fa-plus"></i> {{ $addLabel }}</a>
         </div>
     </div>
 
     <div class="metis-card" style="margin-bottom: 16px;">
-        <div class="action-links">
-            <a href="{{ route('admin.testimonials.index') }}" class="btn-sm-metis">All</a>
-            <a href="{{ route('admin.testimonials.index', ['type' => 'client_feedback']) }}" class="btn-sm-metis">Client Feedback</a>
-            <a href="{{ route('admin.testimonials.index', ['type' => 'video_feedback']) }}" class="btn-sm-metis">Video Feedback</a>
-            <a href="{{ route('admin.testimonials.index', ['type' => 'travel_story']) }}" class="btn-sm-metis">Travel Stories</a>
-            <a href="{{ route('admin.testimonials.index', ['type' => 'tripadvisor']) }}" class="btn-sm-metis">Tripadvisor</a>
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: center;">
+            <div class="action-links">
+                <a href="{{ route('admin.testimonials.index') }}" class="btn-sm-metis" style="{{ !request('type') ? 'background:#2563eb;color:#fff;border-color:#2563eb;' : '' }}">All ({{ $typeCounts['all'] }})</a>
+                <a href="{{ route('admin.testimonials.index', ['type' => 'client_feedback']) }}" class="btn-sm-metis" style="{{ request('type') === 'client_feedback' ? 'background:#2563eb;color:#fff;border-color:#2563eb;' : '' }}">Client Feedback ({{ $typeCounts['client_feedback'] }})</a>
+                <a href="{{ route('admin.testimonials.index', ['type' => 'video_feedback']) }}" class="btn-sm-metis" style="{{ request('type') === 'video_feedback' ? 'background:#2563eb;color:#fff;border-color:#2563eb;' : '' }}">Video Feedback ({{ $typeCounts['video_feedback'] }})</a>
+                <a href="{{ route('admin.testimonials.index', ['type' => 'travel_story']) }}" class="btn-sm-metis" style="{{ request('type') === 'travel_story' ? 'background:#2563eb;color:#fff;border-color:#2563eb;' : '' }}">Travel Stories ({{ $typeCounts['travel_story'] }})</a>
+                <a href="{{ route('admin.testimonials.index', ['type' => 'tripadvisor']) }}" class="btn-sm-metis" style="{{ request('type') === 'tripadvisor' ? 'background:#2563eb;color:#fff;border-color:#2563eb;' : '' }}">Tripadvisor ({{ $typeCounts['tripadvisor'] }})</a>
+            </div>
+            <form method="GET" action="{{ route('admin.testimonials.index') }}" style="display: flex; gap: 8px; align-items: center;">
+                @if(request('type'))
+                    <input type="hidden" name="type" value="{{ request('type') }}">
+                @endif
+                <input type="text" name="search" value="{{ request('search') }}" placeholder="Search author, title, quote..." class="form-control-metis" style="width: 220px;">
+                <button type="submit" class="btn-sm-metis">Search</button>
+            </form>
         </div>
     </div>
 
@@ -27,20 +43,35 @@
         <table class="metis-table">
             <thead>
                 <tr>
+                    <th>Photo</th>
                     <th>Type</th>
                     <th>Author</th>
                     <th>Title / Tag</th>
+                    <th>Rating</th>
                     <th>Linked Tour</th>
                     <th>Status</th>
                     <th>Actions</th>
                 </tr>
             </thead>
             <tbody>
-                @foreach($testimonials as $item)
+                @forelse($testimonials as $item)
                     <tr>
+                        <td>
+                            @if($item->image)
+                                <img src="{{ str_starts_with($item->image, 'http') ? $item->image : asset($item->image) }}" alt="{{ $item->author_name }}" style="width: 44px; height: 34px; object-fit: cover; border-radius: 5px;">
+                            @else
+                                <span style="color: #9ca3af; font-size: 12px;">—</span>
+                            @endif
+                        </td>
                         <td><span class="pill-badge pill-blue">{{ str_replace('_', ' ', ucfirst($item->type)) }}</span></td>
                         <td><strong>{{ $item->author_name }}</strong><br><span style="font-size: 12px; color: #6b7280;">{{ $item->country }}</span></td>
-                        <td>{{ $item->title }}</td>
+                        <td>
+                            {{ $item->title ?: \Illuminate\Support\Str::limit($item->quote, 45) }}
+                            @if(!empty($item->gallery_images) && count($item->gallery_images) > 0)
+                                <span class="pill-badge pill-blue" style="margin-left: 4px;">+{{ count($item->gallery_images) }} imgs</span>
+                            @endif
+                        </td>
+                        <td>{{ str_repeat('★', (int) ($item->rating ?? 5)) }}</td>
                         <td>{{ $item->tour?->short_title ?? '—' }}</td>
                         <td><span class="pill-badge {{ $item->is_active ? 'pill-green' : 'pill-red' }}">{{ $item->is_active ? 'Active' : 'Hidden' }}</span></td>
                         <td>
@@ -53,8 +84,11 @@
                             </div>
                         </td>
                     </tr>
-                @endforeach
+                @empty
+                    <tr><td colspan="8" style="text-align: center; color: #6b7280; padding: 24px;">No testimonials found.</td></tr>
+                @endforelse
             </tbody>
         </table>
+        {{ $testimonials->links('admin.includes.pagination') }}
     </div>
 @endsection

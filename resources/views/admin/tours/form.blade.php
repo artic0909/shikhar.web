@@ -70,14 +70,11 @@
                     <label>Overview</label>
                     <textarea name="overview" rows="3" class="form-control-metis">{{ old('overview', $tour->overview) }}</textarea>
                 </div>
-                <div class="form-field">
-                    <label>Image Path (e.g. img/Potala.webp)</label>
-                    <input type="text" name="image" value="{{ old('image', $tour->image) }}" class="form-control-metis">
-                </div>
-                <div class="form-field">
-                    <label>Or Upload New Image</label>
-                    <input type="file" name="image_file" class="form-control-metis" accept="image/*">
-                </div>
+                @include('admin.includes.multi-image-uploader', [
+                    'primaryImage' => $tour->image,
+                    'galleryImages' => $tour->gallery_images ?? [],
+                    'galleryLabel' => 'Tour Slider / Gallery Images (Multiple Uploader)',
+                ])
                 <div class="form-field">
                     <label>Highlights</label>
                     <input type="text" name="highlights" value="{{ old('highlights', $tour->highlights) }}" class="form-control-metis">

@@ -17,6 +17,7 @@ class Testimonial extends Model
         'date_label',
         'rating',
         'image',
+        'gallery_images',
         'video_url',
         'duration',
         'read_time',
@@ -27,6 +28,7 @@ class Testimonial extends Model
     protected function casts(): array
     {
         return [
+            'gallery_images' => 'array',
             'is_active' => 'boolean',
         ];
     }

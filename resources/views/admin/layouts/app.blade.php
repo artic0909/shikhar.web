@@ -133,6 +133,52 @@
             border-radius: 999px;
             line-height: 1.2;
         }
+        .sidebar-group-toggle {
+            width: 100%;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            text-align: left;
+            font-family: inherit;
+        }
+        .sidebar-group-chevron {
+            font-size: 12px;
+            color: #9ca3af;
+            transition: transform 0.18s ease;
+        }
+        .sidebar-group.is-open .sidebar-group-chevron {
+            transform: rotate(180deg);
+        }
+        .sidebar-subnav {
+            display: none;
+            padding-left: 26px;
+            margin-bottom: 4px;
+        }
+        .sidebar-group.is-open .sidebar-subnav {
+            display: block;
+        }
+        .sidebar-sublink {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 7px 10px;
+            border-radius: 7px;
+            color: #4b5563;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 2px;
+            transition: background 0.15s, color 0.15s;
+        }
+        .sidebar-sublink:hover {
+            background: #f9fafb;
+            color: #111827;
+        }
+        .sidebar-sublink.active {
+            background: #eff6ff;
+            color: #2563eb;
+            font-weight: 600;
+        }
         .pill-red { background: #ef4444; color: #ffffff; }
         .pill-green { background: #10b981; color: #ffffff; }
         .pill-blue { background: #2563eb; color: #ffffff; }
@@ -584,10 +630,33 @@
                     <span class="sidebar-link-left"><i class="fa fa-compass"></i> Private &amp; Group</span>
                 </a>
 
-                <a href="{{ route('admin.testimonials.index') }}" class="sidebar-link {{ request()->routeIs('admin.testimonials.*') ? 'active' : '' }}">
-                    <span class="sidebar-link-left"><i class="fa fa-star-o"></i> Testimonials</span>
-                    <span class="pill-badge pill-blue">New</span>
-                </a>
+                @php
+                    $isTestimonialsRoute = request()->routeIs('admin.testimonials.*');
+                    $currentTestimonialType = request()->query('type') ?? (isset($testimonial) && $testimonial instanceof \App\Models\Testimonial ? $testimonial->type : null);
+                @endphp
+                <div class="sidebar-group {{ $isTestimonialsRoute ? 'is-open' : '' }}" data-sidebar-group>
+                    <button type="button" class="sidebar-link sidebar-group-toggle {{ $isTestimonialsRoute ? 'active' : '' }}" aria-expanded="{{ $isTestimonialsRoute ? 'true' : 'false' }}">
+                        <span class="sidebar-link-left"><i class="fa fa-star-o"></i> Testimonials</span>
+                        <span style="display:flex;align-items:center;gap:6px;">
+                            <span class="pill-badge pill-blue">4</span>
+                            <i class="fa fa-chevron-down sidebar-group-chevron"></i>
+                        </span>
+                    </button>
+                    <div class="sidebar-subnav">
+                        <a href="{{ route('admin.testimonials.index', ['type' => 'client_feedback']) }}" class="sidebar-sublink {{ $isTestimonialsRoute && $currentTestimonialType === 'client_feedback' ? 'active' : '' }}">
+                            <span>Client Feedback</span>
+                        </a>
+                        <a href="{{ route('admin.testimonials.index', ['type' => 'video_feedback']) }}" class="sidebar-sublink {{ $isTestimonialsRoute && $currentTestimonialType === 'video_feedback' ? 'active' : '' }}">
+                            <span>Video Feedback</span>
+                        </a>
+                        <a href="{{ route('admin.testimonials.index', ['type' => 'travel_story']) }}" class="sidebar-sublink {{ $isTestimonialsRoute && $currentTestimonialType === 'travel_story' ? 'active' : '' }}">
+                            <span>Travel Stories</span>
+                        </a>
+                        <a href="{{ route('admin.testimonials.index', ['type' => 'tripadvisor']) }}" class="sidebar-sublink {{ $isTestimonialsRoute && $currentTestimonialType === 'tripadvisor' ? 'active' : '' }}">
+                            <span>Tripadvisor Review</span>
+                        </a>
+                    </div>
+                </div>
 
                 <a href="{{ route('admin.hero-slides.index') }}" class="sidebar-link {{ request()->routeIs('admin.hero-slides.*') ? 'active' : '' }}">
                     <span class="sidebar-link-left"><i class="fa fa-picture-o"></i> Hero Slides</span>
@@ -695,6 +764,15 @@
 
             if (topBtn) topBtn.addEventListener('click', toggleSidebar);
             if (sideBtn) sideBtn.addEventListener('click', toggleSidebar);
+
+            document.querySelectorAll('[data-sidebar-group] .sidebar-group-toggle').forEach(function(btn) {
+                btn.addEventListener('click', function() {
+                    var group = this.closest('[data-sidebar-group]');
+                    if (!group) return;
+                    var isOpen = group.classList.toggle('is-open');
+                    this.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+                });
+            });
 
             var userBtn = document.getElementById('adminUserBtn');
             var userDrop = document.getElementById('adminUserDropdown');

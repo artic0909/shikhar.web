@@ -28,14 +28,11 @@
                 <label>Description</label>
                 <textarea name="description" rows="3" class="form-control-metis">{{ old('description', $destination->description) }}</textarea>
             </div>
-            <div class="form-field">
-                <label>Image Path</label>
-                <input type="text" name="image" value="{{ old('image', $destination->image) }}" class="form-control-metis">
-            </div>
-            <div class="form-field">
-                <label>Upload Image</label>
-                <input type="file" name="image_file" class="form-control-metis" accept="image/*">
-            </div>
+            @include('admin.includes.multi-image-uploader', [
+                'primaryImage' => $destination->image,
+                'galleryImages' => $destination->gallery_images ?? [],
+                'galleryLabel' => 'Destination Gallery Images (Multiple Uploader)',
+            ])
             <div class="form-field">
                 <label>Sort Order</label>
                 <input type="number" name="sort_order" value="{{ old('sort_order', $destination->sort_order ?? 0) }}" class="form-control-metis">

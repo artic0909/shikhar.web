@@ -19,8 +19,8 @@
                 <input type="text" name="name" class="form-control-metis" required>
             </div>
             <div class="form-field">
-                <label>Image Path or Upload</label>
-                <input type="file" name="image_file" class="form-control-metis" accept="image/*">
+                <label>Upload Logo(s) — Multiple Supported</label>
+                <input type="file" name="image_files[]" class="form-control-metis" accept="image/*" multiple>
             </div>
             <div class="form-field">
                 <button type="submit" class="btn-primary-metis">Add Partner</button>

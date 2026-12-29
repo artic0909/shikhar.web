@@ -24,14 +24,11 @@
                 <label>Slug</label>
                 <input type="text" name="slug" value="{{ old('slug', $theme->slug) }}" class="form-control-metis">
             </div>
-            <div class="form-field">
-                <label>Image Path</label>
-                <input type="text" name="image" value="{{ old('image', $theme->image) }}" class="form-control-metis">
-            </div>
-            <div class="form-field">
-                <label>Upload Image</label>
-                <input type="file" name="image_file" class="form-control-metis" accept="image/*">
-            </div>
+            @include('admin.includes.multi-image-uploader', [
+                'primaryImage' => $theme->image,
+                'galleryImages' => $theme->gallery_images ?? [],
+                'galleryLabel' => 'Theme Gallery Images (Multiple Uploader)',
+            ])
             <div class="form-field full">
                 <label>Short Description</label>
                 <textarea name="description" rows="2" class="form-control-metis">{{ old('description', $theme->description) }}</textarea>
