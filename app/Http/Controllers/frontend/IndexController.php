@@ -125,10 +125,9 @@ class IndexController extends Controller
         }
 
         $homeTestimonials = Testimonial::where('is_active', true)
-            ->whereIn('type', ['client_feedback', 'tripadvisor'])
+            ->where('type', 'client_feedback')
             ->orderBy('sort_order')
             ->orderByDesc('id')
-            ->take(8)
             ->get();
 
         return view('frontend.pages.index', [
