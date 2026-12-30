@@ -340,11 +340,16 @@
     </div>
 
     {{-- 10. Quick Enquiry (shikhar.com shi-addressform UI) --}}
-    <div class="shi-addressform sec-slide-effect">
+    <div id="quick-enquiry" class="shi-addressform sec-slide-effect">
         <div class="container">
             <div class="shi-headtxt colyellow">{{ $homeSections['quick_enquiry']['title'] ?? 'Quick Enquiry' }}</div>
             @if(session('enquiry_success'))
                 <div class="alert alert-success text-center mb-3">{{ session('enquiry_success') }}</div>
+            @endif
+            @if($errors->any())
+                <div class="alert alert-danger text-center mb-3">
+                    {{ $errors->first() }}
+                </div>
             @endif
             <form method="post" action="{{ route('enquiry.store') }}" name="quickform" autocomplete="off" role="form" id="quickform">
                 @csrf
@@ -364,17 +369,10 @@
                         </div>
                         <div class="shi-frm">
                             <select name="country" id="country" class="form-control" required="required">
-                                <option selected="" value="">Select Your Country</option>
-                                <option value="Australia">Australia</option>
-                                <option value="Canada">Canada</option>
-                                <option value="France">France</option>
-                                <option value="Germany">Germany</option>
-                                <option value="India">India</option>
-                                <option value="Japan">Japan</option>
-                                <option value="Nepal">Nepal</option>
-                                <option value="Singapore">Singapore</option>
-                                <option value="United Kingdom">United Kingdom</option>
-                                <option value="United States">United States</option>
+                                <option value="" @selected(!old('country'))>Select Your Country</option>
+                                @foreach(['Australia', 'Canada', 'France', 'Germany', 'India', 'Japan', 'Nepal', 'Singapore', 'United Kingdom', 'United States'] as $cName)
+                                    <option value="{{ $cName }}" @selected(old('country') === $cName)>{{ $cName }}</option>
+                                @endforeach
                             </select>
                         </div>
                     </li>
