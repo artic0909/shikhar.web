@@ -17,11 +17,20 @@
     <div class="staicblk">
         <div class="container">
             <div class="frmblkleft">
-                <h1>Contact Our Lhasa &amp; Kathmandu Team</h1>
-                <p>Send us your preferred Tibet dates, group size, and route (Lhasa, Nyingchi, Yamdrok, Namtso, Everest Base Camp, or Mount Kailash). Our local specialists reply within 12 hours.</p>
+                <h1>{{ $contactPage->title ?? 'Contact Our Lhasa & Kathmandu Team' }}</h1>
+                <p>{{ $contactPage->subtitle ?? 'Send us your preferred Tibet dates, group size, and route (Lhasa, Nyingchi, Yamdrok, Namtso, Everest Base Camp, or Mount Kailash). Our local specialists reply within 12 hours.' }}</p>
 
                 @if(session('enquiry_success'))
                     <div class="alert alert-success mt-3">{{ session('enquiry_success') }}</div>
+                @endif
+                @if($errors->any())
+                    <div class="alert alert-danger mt-3">
+                        <ul class="mb-0 pl-3">
+                            @foreach($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
                 @endif
                 <form method="POST" action="{{ route('enquiry.store') }}" class="mt-4">
                     @csrf
@@ -44,7 +53,7 @@
                             <select name="tour_code" class="form-control">
                                 <option value="">Select a Tour (Optional)</option>
                                 @foreach($tours as $tour)
-                                    <option value="{{ $tour['code'] }}">{{ $tour['code'] }} &mdash; {{ $tour['short_title'] }}</option>
+                                    <option value="{{ $tour['code'] }}" @selected(old('tour_code') === $tour['code'])>{{ $tour['code'] }} &mdash; {{ $tour['short_title'] }}</option>
                                 @endforeach
                             </select>
                         </div>
@@ -73,7 +82,7 @@
                 <div class="shi-backleft">
                     <div class="shileft-head">Permit Reminder</div>
                     <p class="small mb-0" style="padding: 10px 12px; color: #334155;">
-                        Please send your passport copy and itinerary <strong>15 to 20 working days</strong> before arrival in Lhasa for Tibet Travel Permit processing.
+                        {{ $contactPage->content ?? 'Please send your passport copy and itinerary 15 to 20 working days before arrival in Lhasa for Tibet Travel Permit processing.' }}
                     </p>
                 </div>
             </div>

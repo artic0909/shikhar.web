@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Http\Controllers\Admin\PageController as AdminPageController;
+use App\Models\Page;
 use App\Models\Partner;
 use App\Models\SiteSetting;
 use App\Models\Tour;
@@ -85,6 +86,16 @@ class FrontendDataSeeder extends Seeder
                 ]);
             }
         }
+
+        Page::firstOrCreate(
+            ['slug' => 'contact-us'],
+            [
+                'title' => 'Contact Our Lhasa & Kathmandu Team',
+                'subtitle' => 'Send us your preferred Tibet dates, group size, and route (Lhasa, Nyingchi, Yamdrok, Namtso, Everest Base Camp, or Mount Kailash). Our local specialists reply within 12 hours.',
+                'content' => 'Please send your passport copy and itinerary 15 to 20 working days before arrival in Lhasa for Tibet Travel Permit processing.',
+                'is_active' => true,
+            ]
+        );
 
         $this->call(TestimonialSeeder::class);
     }

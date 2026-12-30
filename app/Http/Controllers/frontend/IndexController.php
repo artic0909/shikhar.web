@@ -628,8 +628,13 @@ class IndexController extends Controller
             ->map(fn (Tour $t) => $this->formatTour($t))
             ->all();
 
+        $contactPage = Page::where('slug', 'contact-us')
+            ->where('is_active', true)
+            ->first();
+
         return view('frontend.pages.contact', [
             'tours' => $tours,
+            'contactPage' => $contactPage,
         ]);
     }
 
