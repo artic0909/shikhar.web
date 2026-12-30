@@ -80,7 +80,7 @@
         <div class="overley">
             <div class="bgt">
                 <h1>{{ $pageTitle }}</h1>
-                <p>{{ $pageIntro }}</p>
+                <p>{!! strip_tags((string) $pageIntro, '<strong><em><b><i><u><br><span>') !!}</p>
                 <p class="moretext">
                     @if(!empty($pageMoreIntro))
                         {!! $pageMoreIntro !!}

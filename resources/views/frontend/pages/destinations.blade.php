@@ -44,7 +44,7 @@
                             <h2 title="{{ $destination['title'] }}">
                                 <a href="{{ route('tours.index', ['destination' => $destination['slug']]) }}">{{ $destination['title'] }}</a>
                             </h2>
-                            <p>{{ $destination['description'] }}</p>
+                            <p>{!! strip_tags((string) $destination['description'], '<strong><em><b><i><u><br><span>') !!}</p>
                             <a href="{{ route('tours.index', ['destination' => $destination['slug']]) }}" class="info">
                                 View All Tours ({{ count($destination['tour_codes']) }})
                             </a>

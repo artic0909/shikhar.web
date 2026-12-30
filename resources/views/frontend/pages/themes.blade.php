@@ -45,7 +45,7 @@
                             <h2 title="{{ $theme['title'] }}">
                                 <a href="{{ route('themes.show', $theme['slug']) }}">{{ $theme['title'] }}</a>
                             </h2>
-                            <p>{{ $theme['description'] }}</p>
+                            <p>{!! strip_tags((string) $theme['description'], '<strong><em><b><i><u><br><span>') !!}</p>
                             <a href="{{ route('themes.show', $theme['slug']) }}" class="info">
                                 View All Tours ({{ $theme['tour_count'] ?? 0 }})
                             </a>

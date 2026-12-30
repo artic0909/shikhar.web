@@ -244,7 +244,7 @@
                                     <img src="{{ asset($dest->image ?: 'img/Potala.webp') }}" alt="{{ $dest->title }}" />
                                 </a>
                             </div>
-                            <p>{{ \Illuminate\Support\Str::limit($dest->description, 130) }}</p>
+                            <p>{{ \Illuminate\Support\Str::limit(strip_tags((string) $dest->description), 130) }}</p>
                             <div class="shi-stip">
                                 <div class="blk"><a href="{{ route('tours.index', ['destination' => $dest->slug]) }}">View All Packages</a></div>
                             </div>
