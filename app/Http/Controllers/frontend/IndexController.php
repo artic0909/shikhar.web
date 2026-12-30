@@ -227,8 +227,8 @@ class IndexController extends Controller
             'tagline' => $tour->tagline ?? '',
             'duration' => $tour->duration ?? ($tour->days_count . ' Days'),
             'route' => $tour->route ?? '',
-            'theme' => $tour->theme?->title ?? 'Tibet Tour',
-            'theme_slug' => $tour->theme?->slug ?? '',
+            'theme' => $tour->tripTheme?->title ?? 'Tibet Tour',
+            'theme_slug' => $tour->tripTheme?->slug ?? '',
             'best_for' => $tour->best_for ?? 'All International Travelers',
             'highlights' => $tour->highlights ?? '',
             'travel_notice' => $tour->travel_notice ?? '',
@@ -329,7 +329,7 @@ class IndexController extends Controller
             ]);
         }
 
-        $tours = Tour::with('theme')
+        $tours = Tour::with('tripTheme')
             ->where('is_active', true)
             ->where('trip_theme_id', $theme->id)
             ->orderBy('sort_order')
@@ -371,7 +371,7 @@ class IndexController extends Controller
      */
     public function tours(Request $request, ?string $category = null): View
     {
-        $query = Tour::with(['theme', 'destinations'])
+        $query = Tour::with(['tripTheme', 'destinations'])
             ->where('is_active', true)
             ->orderBy('sort_order')
             ->orderBy('id');
@@ -446,14 +446,14 @@ class IndexController extends Controller
      */
     public function showTour(string $slug): View
     {
-        $dbTour = Tour::with(['theme', 'itineraries'])
+        $dbTour = Tour::with(['tripTheme', 'itineraries'])
             ->where('slug', $slug)
             ->where('is_active', true)
             ->first();
 
         if ($dbTour) {
             $tour = $this->formatTour($dbTour);
-            $otherTours = Tour::with('theme')
+            $otherTours = Tour::with('tripTheme')
                 ->where('is_active', true)
                 ->where('id', '!=', $dbTour->id)
                 ->orderBy('sort_order')
@@ -493,7 +493,7 @@ class IndexController extends Controller
         abort_if(! $current, 404);
 
         $tours = $current->tours()
-            ->with('theme')
+            ->with('tripTheme')
             ->where('tours.is_active', true)
             ->orderBy('tours.sort_order')
             ->get()
@@ -600,7 +600,7 @@ class IndexController extends Controller
      */
     public function brochures(): View
     {
-        $tours = Tour::with('theme')
+        $tours = Tour::with('tripTheme')
             ->where('is_active', true)
             ->orderBy('sort_order')
             ->orderBy('id')
@@ -619,7 +619,7 @@ class IndexController extends Controller
      */
     public function contact(): View
     {
-        $tours = Tour::with('theme')
+        $tours = Tour::with('tripTheme')
             ->where('is_active', true)
             ->orderBy('sort_order')
             ->orderBy('id')
