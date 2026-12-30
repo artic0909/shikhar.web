@@ -21,23 +21,9 @@
                         </a>
                         <div class="dropdown-menu dropdown-menu-right tt-mega-dropdown" aria-labelledby="navbarDropdownPrivateTours">
                             <div class="tt-mega-grid">
-                                @if(isset($navPrivateCollections) && $navPrivateCollections->isNotEmpty())
-                                    @foreach($navPrivateCollections as $col)
-                                        <a class="dropdown-item" href="{{ route('private-tours.show', $col->slug) }}"><span>{{ $col->title }}</span></a>
-                                    @endforeach
-                                @else
-                                    <a class="dropdown-item" href="{{ route('private-tours.show', 'top-5-tibet-tours') }}"><span>Top 5 Tibet Tours</span></a>
-                                    <a class="dropdown-item" href="{{ route('private-tours.show', 'mt-everest-adventures') }}"><span>Mt.Everest Adventures</span></a>
-                                    <a class="dropdown-item" href="{{ route('private-tours.show', 'cultural-and-spiritual-tour') }}"><span>Cultural &amp; Spiritual Tour</span></a>
-                                    <a class="dropdown-item" href="{{ route('private-tours.show', 'tibet-mt-kailash-tours') }}"><span>Tibet Mt.Kailash Tours</span></a>
-                                    <a class="dropdown-item" href="{{ route('private-tours.show', 'china-tibet-train-tours') }}"><span>China Tibet Train Tours</span></a>
-                                    <a class="dropdown-item" href="{{ route('private-tours.show', 'tibet-trekking-adventures') }}"><span>Tibet Trekking Adventures</span></a>
-                                    <a class="dropdown-item" href="{{ route('private-tours.show', 'overland-journeys') }}"><span>Overland Journeys</span></a>
-                                    <a class="dropdown-item" href="{{ route('private-tours.show', 'motorbike-and-mountain-bike-tours') }}"><span>Motorbike And Mountain Bike Tours</span></a>
-                                    <a class="dropdown-item" href="{{ route('private-tours.show', 'tibet-day-tours') }}"><span>Tibet Day Tours</span></a>
-                                    <a class="dropdown-item" href="{{ route('private-tours.show', 'tibet-winter-tour') }}"><span>Tibet Winter Tour</span></a>
-                                    <a class="dropdown-item" href="{{ route('private-tours.show', 'customise-a-tour') }}"><span>Customise A Tour</span></a>
-                                @endif
+                                @foreach($navPrivateCollections ?? [] as $col)
+                                    <a class="dropdown-item" href="{{ route('private-tours.show', $col->slug) }}"><span>{{ $col->title }}</span></a>
+                                @endforeach
                             </div>
                         </div>
                     </li>
@@ -47,18 +33,9 @@
                         </a>
                         <div class="dropdown-menu dropdown-menu-right tt-mega-dropdown" aria-labelledby="navbarDropdownGroupTours">
                             <div class="tt-mega-grid">
-                                @if(isset($navGroupCollections) && $navGroupCollections->isNotEmpty())
-                                    @foreach($navGroupCollections as $col)
-                                        <a class="dropdown-item" href="{{ route('group-tours.show', $col->slug) }}"><span>{{ $col->title }}</span></a>
-                                    @endforeach
-                                @else
-                                    <a class="dropdown-item" href="{{ route('group-tours.show', '4-days-tibet-lhasa-tour-package') }}"><span>4 Days Tibet Lhasa Tour Package</span></a>
-                                    <a class="dropdown-item" href="{{ route('group-tours.show', '6-days-tibet-culture-tour') }}"><span>6 Days Tibet Culture Tour</span></a>
-                                    <a class="dropdown-item" href="{{ route('group-tours.show', '7-days-lhasa-to-kathmandu-overland-tour') }}"><span>7 Days Lhasa To Kathmandu Overland Tour</span></a>
-                                    <a class="dropdown-item" href="{{ route('group-tours.show', '8-days-tibet-everest-base-camp-group-tour') }}"><span>8 Days Tibet Everest Base Camp Group Tour</span></a>
-                                    <a class="dropdown-item" href="{{ route('group-tours.show', '12-days-mount-kailash-and-nepal-border-tour') }}"><span>12 Days Mount Kailash And Nepal Border Tour</span></a>
-                                    <a class="dropdown-item" href="{{ route('group-tours.show', '15-days-kailash-mansarovar-tour') }}"><span>15 Days Kailash Mansarovar Tour</span></a>
-                                @endif
+                                @foreach($navGroupCollections ?? [] as $col)
+                                    <a class="dropdown-item" href="{{ route('group-tours.show', $col->slug) }}"><span>{{ $col->title }}</span></a>
+                                @endforeach
                             </div>
                         </div>
                     </li>
