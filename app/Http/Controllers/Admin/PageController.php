@@ -73,6 +73,14 @@ class PageController extends Controller
             'title' => 'Our Best Services',
             'subtitle' => 'Seamless Ground Operations, Permits & Altitude Safety Across Tibet',
             'bg_image' => '',
+            'items' => [
+                ['icon' => 'fa-file-text-o', 'title' => 'Official Tibet Travel Permits', 'content' => 'Complete processing of Tibet Travel Permits and Alien’s Travel Permits for Everest Base Camp, Mount Kailash, and Ngari (15–20 working days).'],
+                ['icon' => 'fa-car', 'title' => 'Private 4x4 Overland Fleet', 'content' => 'High-altitude-ready Land Cruisers and tourist vehicles with experienced plateau drivers for smooth mountain crossings.'],
+                ['icon' => 'fa-users', 'title' => 'Licensed Native Tibetan Guides', 'content' => 'Fluent English-speaking local professionals sharing authentic monastery history, Buddhist philosophy, and hidden valley trails.'],
+                ['icon' => 'fa-train', 'title' => 'Qinghai-Tibet Sky Train', 'content' => 'Confirmed soft-sleeper rail tickets from Xining, Chengdu, or Beijing into Lhasa along the world’s highest railway.'],
+                ['icon' => 'fa-medkit', 'title' => 'Altitude & Oxygen Safety Care', 'content' => 'Gradual acclimatisation itineraries, daily guide monitoring, first-aid kits, pulse oximeters, and emergency oxygen in every vehicle.'],
+                ['icon' => 'fa-phone', 'title' => '24-Hour Local Lhasa Support', 'content' => 'Round-the-clock assistance from our Lhasa team for route adjustments, hotel support, and responsible community travel.'],
+            ],
         ],
         'customers_review' => [
             'label' => 'Customers Review',

@@ -3,7 +3,7 @@
         <div class="col-12 col-md-4">
             <ul class="spi-topleft">
                 <li>
-                    <a href="#">
+                    <a href="{{ $whatsappHref ?? route('contact') }}" @if(isset($whatsappHref) && str_starts_with($whatsappHref, 'http')) target="_blank" rel="noopener" @endif>
                         <i class="fa fa-whatsapp fa-lg" aria-hidden="true"></i> Tibet Helpdesk
                     </a>
                 </li>

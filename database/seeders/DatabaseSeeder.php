@@ -34,6 +34,9 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        $this->call(TibetContentSeeder::class);
+        $this->call([
+            TibetContentSeeder::class,
+            FrontendDataSeeder::class,
+        ]);
     }
 }

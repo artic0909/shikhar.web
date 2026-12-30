@@ -49,12 +49,17 @@
                             </ul>
                         </div>
                         <div class="col-12 col-lg-5">
-                            <form method="POST" action="#" onsubmit="return false;" class="p-4 rounded" style="background: #f8fafc; border: 1px solid #e2e8f0;">
+                            @if(session('enquiry_success'))
+                                <div class="alert alert-success mb-2">{{ session('enquiry_success') }}</div>
+                            @endif
+                            <form method="POST" action="{{ route('enquiry.store') }}" class="p-4 rounded" style="background: #f8fafc; border: 1px solid #e2e8f0;">
+                                @csrf
+                                <input type="hidden" name="source" value="customise_tour" />
                                 <h5 class="font-weight-bold text-dark mb-3">Request Custom Itinerary</h5>
-                                <div class="mb-2"><input type="text" class="form-control" placeholder="Full Name *" required></div>
-                                <div class="mb-2"><input type="email" class="form-control" placeholder="Email Address *" required></div>
-                                <div class="mb-2"><input type="text" class="form-control" placeholder="Preferred Dates & Group Size"></div>
-                                <div class="mb-3"><textarea class="form-control" rows="3" placeholder="Tell us your preferred Tibet places & pace..."></textarea></div>
+                                <div class="mb-2"><input type="text" name="full_name" value="{{ old('full_name') }}" class="form-control" placeholder="Full Name *" required></div>
+                                <div class="mb-2"><input type="email" name="email" value="{{ old('email') }}" class="form-control" placeholder="Email Address *" required></div>
+                                <div class="mb-2"><input type="text" name="phone" value="{{ old('phone') }}" class="form-control" placeholder="Phone / WhatsApp"></div>
+                                <div class="mb-3"><textarea name="message" class="form-control" rows="3" placeholder="Tell us your preferred Tibet places, dates, group size & pace..." required>{{ old('message') }}</textarea></div>
                                 <button type="submit" class="shi-btn btncol btn-block text-center">Send Custom Request</button>
                             </form>
                         </div>

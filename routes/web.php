@@ -26,6 +26,8 @@ Route::get('/testimonials/{type?}', [IndexController::class, 'testimonials'])->n
 
 Route::get('/brochures', [IndexController::class, 'brochures'])->name('brochures.index');
 Route::get('/contact', [IndexController::class, 'contact'])->name('contact');
+Route::post('/enquiry', [IndexController::class, 'submitEnquiry'])->name('enquiry.store');
+Route::post('/newsletter', [IndexController::class, 'subscribeNewsletter'])->name('newsletter.subscribe');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::view('dashboard', 'dashboard')->name('dashboard');

@@ -43,9 +43,9 @@
                 <div class="shi-backleft">
                     <div class="shileft-head">Ask Our Experts</div>
                     <ul class="shi-destilist">
-                        <li><i class="fa fa-phone-square fa-lg"></i> <a href="tel:+97715550198">+977 1 555 0198</a></li>
-                        <li><i class="fa fa-whatsapp fa-lg"></i> <a href="#">WhatsApp Helpdesk</a></li>
-                        <li><i class="fa fa-envelope fa-lg"></i> <a href="mailto:info@tibettrekkingtour.com">info@tibettrekkingtour.com</a></li>
+                        <li><i class="fa fa-phone-square fa-lg"></i> <a href="tel:{{ preg_replace('/\s+/', '', $siteSettings['contact_phone'] ?? '+97715550198') }}">{{ $siteSettings['contact_phone'] ?? '+977 1 555 0198' }}</a></li>
+                        <li><i class="fa fa-whatsapp fa-lg"></i> <a href="{{ $whatsappHref ?? route('contact') }}" @if(isset($whatsappHref) && str_starts_with($whatsappHref, 'http')) target="_blank" rel="noopener" @endif>WhatsApp Helpdesk</a></li>
+                        <li><i class="fa fa-envelope fa-lg"></i> <a href="mailto:{{ $siteSettings['contact_email'] ?? 'info@tibettrekkingtour.com' }}">{{ $siteSettings['contact_email'] ?? 'info@tibettrekkingtour.com' }}</a></li>
                     </ul>
                 </div>
             </div>
