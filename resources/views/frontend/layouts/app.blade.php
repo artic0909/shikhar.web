@@ -983,6 +983,18 @@
                 font-size: 12px;
                 height: 32px;
             }
+            .shi-toppacknew .row {
+                margin-left: 0;
+                margin-right: 0;
+            }
+            .popupsliderblk,
+            .popupsliderblk .swiper-container,
+            .popupsliderblk .edublk {
+                width: 100% !important;
+                max-width: 100% !important;
+                margin-left: auto !important;
+                margin-right: auto !important;
+            }
         }
         @media (min-width: 992px) {
             .menubar .nav-item.dropdown:hover > .dropdown-menu {
