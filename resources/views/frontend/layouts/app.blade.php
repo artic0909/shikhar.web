@@ -948,11 +948,40 @@
                 background: #f8fafc;
                 padding-left: 10px;
             }
+            .shi-top-b {
+                padding: 2px 0 6px;
+                margin-bottom: 4px;
+            }
+            .shi-top-b .tt-topbar-row {
+                flex-wrap: nowrap;
+                gap: 8px;
+            }
             .shi-top-b ul.spi-topleft,
             .shi-top-b ul.spi-topright {
+                justify-content: flex-start;
+                flex-wrap: nowrap;
+                gap: 6px;
+                margin: 0;
+                padding: 0;
+            }
+            .shi-top-b ul.spi-topleft li a {
+                display: inline-flex;
+                align-items: center;
                 justify-content: center;
-                flex-wrap: wrap;
-                gap: 8px;
+                width: 32px;
+                height: 32px;
+                border-radius: 6px;
+                background: rgba(255, 255, 255, 0.45);
+            }
+            .shi-top-b #searchInput.form-control {
+                height: 32px;
+                padding: 4px 10px;
+                font-size: 12.5px;
+            }
+            .shi-top-b .tt-lang-btn {
+                padding: 4px 8px;
+                font-size: 12px;
+                height: 32px;
             }
         }
         @media (min-width: 992px) {
