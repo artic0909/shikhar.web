@@ -94,6 +94,12 @@ class PageController extends Controller
             'subtitle' => '',
             'bg_image' => '',
         ],
+        'partners' => [
+            'label' => 'Licensed Operations & Partners',
+            'title' => 'Licensed Tibet & Himalayan Operations',
+            'subtitle' => 'Authorized for Tibet Travel Permit processing, Mount Kailash overland expeditions, and high-altitude trekking logistics across the Tibetan plateau.',
+            'bg_image' => '',
+        ],
     ];
 
     public function index(Request $request): View

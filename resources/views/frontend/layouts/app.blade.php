@@ -1117,6 +1117,8 @@
                 spaceBetween: 20,
                 loop: true,
                 speed: 900,
+                preventClicks: false,
+                preventClicksPropagation: false,
                 autoplay: {
                     delay: 1800,
                     disableOnInteraction: false

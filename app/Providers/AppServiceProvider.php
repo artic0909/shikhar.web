@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Http\Controllers\Admin\PageController as AdminPageController;
 use App\Models\Destination;
 use App\Models\Partner;
 use App\Models\SiteSetting;
@@ -86,8 +87,17 @@ class AppServiceProvider extends ServiceProvider
                 $whatsappHref = $digits ? 'https://wa.me/'.$digits : route('contact');
             }
 
+            $homeSectionsRaw = isset($settings['home_sections']) ? json_decode((string) $settings['home_sections'], true) : [];
+            $partnersDefaults = AdminPageController::HOME_SECTIONS['partners'];
+            $partnersRow = is_array($homeSectionsRaw['partners'] ?? null) ? $homeSectionsRaw['partners'] : [];
+            $partnersSection = [
+                'title' => ! empty($partnersRow['title']) ? $partnersRow['title'] : $partnersDefaults['title'],
+                'subtitle' => ! empty($partnersRow['subtitle']) ? $partnersRow['subtitle'] : $partnersDefaults['subtitle'],
+            ];
+
             $view->with([
                 'siteSettings' => $settings,
+                'partnersSection' => $partnersSection,
                 'navPrivateCollections' => $privateCols,
                 'navGroupCollections' => $groupCols,
                 'footerDestinations' => $footerDestinations,

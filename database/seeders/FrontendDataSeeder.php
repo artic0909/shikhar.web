@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Http\Controllers\Admin\PageController as AdminPageController;
+use App\Models\Partner;
 use App\Models\SiteSetting;
 use App\Models\Tour;
 use App\Models\TripTheme;
@@ -39,14 +40,17 @@ class FrontendDataSeeder extends Seeder
             }
         }
 
-        // Seed home_sections in site_settings if not already saved
+        // Seed or merge home_sections in site_settings
         $existingHome = SiteSetting::where('key', 'home_sections')->first();
-        if (! $existingHome) {
-            SiteSetting::create([
-                'key' => 'home_sections',
-                'value' => json_encode(AdminPageController::HOME_SECTIONS, JSON_UNESCAPED_UNICODE),
-            ]);
+        $savedHome = $existingHome && $existingHome->value ? json_decode($existingHome->value, true) : [];
+        if (! is_array($savedHome)) {
+            $savedHome = [];
         }
+        $mergedHome = array_replace(AdminPageController::HOME_SECTIONS, $savedHome);
+        SiteSetting::updateOrCreate(
+            ['key' => 'home_sections'],
+            ['value' => json_encode($mergedHome, JSON_UNESCAPED_UNICODE)]
+        );
 
         $defaultSettings = [
             'whatsapp_number' => '+97715550198',
@@ -61,6 +65,25 @@ class FrontendDataSeeder extends Seeder
 
         foreach ($defaultSettings as $key => $value) {
             SiteSetting::firstOrCreate(['key' => $key], ['value' => $value]);
+        }
+
+        $partnerLinks = [
+            'partner/fonts-manifest.dev.png' => ['name' => 'Lonely Planet', 'url' => 'https://www.lonelyplanet.com'],
+            'partner/logo2.png' => ['name' => 'The Long Run', 'url' => 'https://www.thelongrun.org'],
+            'partner/logo3.png' => ['name' => 'CNN Travel', 'url' => 'https://edition.cnn.com/travel'],
+            'partner/logo4.png' => ['name' => 'Ecotravel Tibet Collective', 'url' => '/about'],
+            'partner/logo5.png' => ['name' => 'Tripadvisor', 'url' => 'https://www.tripadvisor.com'],
+            'partner/logo61.png' => ['name' => 'Bradt Travel Guides', 'url' => 'https://www.bradtguides.com'],
+        ];
+
+        foreach ($partnerLinks as $image => $meta) {
+            $partner = Partner::where('image', $image)->first();
+            if ($partner) {
+                $partner->update([
+                    'name' => $meta['name'],
+                    'url' => $partner->url ?: $meta['url'],
+                ]);
+            }
         }
 
         $this->call(TestimonialSeeder::class);
