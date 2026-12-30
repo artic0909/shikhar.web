@@ -98,7 +98,7 @@
                 </div>
 
                 <h2>Tour Overview</h2>
-                <p>{{ $tour['overview'] }}</p>
+                <div class="mb-3">{!! $tour['overview'] !!}</div>
 
                 <h2>Quick Facts</h2>
                 <table class="table table-bordered table-striped mb-4">
@@ -138,7 +138,7 @@
                 @foreach($tour['itinerary'] as $day)
                     <div class="mb-3 pb-2" style="border-bottom: 1px solid #e2e8f0;">
                         <p class="mb-1"><strong>{{ $day['day'] }}</strong></p>
-                        <p class="mb-1">{{ $day['desc'] }}</p>
+                        <div class="mb-1">{!! $day['desc'] !!}</div>
                         <p class="small text-muted mb-0">
                             <strong>Accommodation:</strong> {{ $day['accommodation'] }} &nbsp;|&nbsp; <strong>Meals:</strong> {{ $day['meals'] }}
                         </p>

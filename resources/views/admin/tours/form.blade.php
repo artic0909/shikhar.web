@@ -110,9 +110,9 @@
                 <div class="form-field">
                     <label>Private &amp; Group Collections</label>
                     @php $selectedCols = old('collections', $tour->collections->pluck('id')->all()); @endphp
-                    <div style="max-height: 220px; overflow-y: auto; border: 1px solid #e5e7eb; padding: 10px; border-radius: 8px;">
+                    <div id="collectionsList" style="max-height: 220px; overflow-y: auto; border: 1px solid #e5e7eb; padding: 10px; border-radius: 8px;">
                         @foreach($collections as $col)
-                            <label style="font-weight: 400; display: flex; align-items: center; gap: 6px; margin-bottom: 4px;">
+                            <label class="collection-item" data-group-type="{{ $col->group_type }}" style="font-weight: 400; display: flex; align-items: center; gap: 6px; margin-bottom: 4px;">
                                 <input type="checkbox" name="collections[]" value="{{ $col->id }}" @checked(in_array($col->id, $selectedCols))>
                                 [{{ strtoupper($col->group_type) }}] {{ $col->title }}
                             </label>
@@ -140,7 +140,8 @@
                     }
                 @endphp
                 @foreach($days as $idx => $day)
-                    <div class="itinerary-row" style="border: 1px solid #e5e7eb; border-radius: 8px; padding: 12px; margin-bottom: 10px; background: #f9fafb;">
+                    <div class="itinerary-row" style="position: relative; border: 1px solid #e5e7eb; border-radius: 8px; padding: 12px 36px 12px 12px; margin-bottom: 10px; background: #f9fafb;">
+                        <button type="button" class="remove-day-btn" title="Remove Day" style="position: absolute; top: 8px; right: 8px; width: 24px; height: 24px; border-radius: 50%; border: none; background: #ef4444; color: #ffffff; font-size: 16px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; cursor: pointer;">&times;</button>
                         <div class="form-grid">
                             <div class="form-field">
                                 <label>Day Title</label>
@@ -186,13 +187,39 @@
 
 @push('scripts')
     <script>
+        (function() {
+            var typeSelect = document.querySelector('select[name="tour_type"]');
+            var collectionItems = document.querySelectorAll('#collectionsList .collection-item');
+
+            function filterCollections(clearHidden) {
+                if (!typeSelect) return;
+                var val = typeSelect.value || 'both';
+                collectionItems.forEach(function(item) {
+                    var matches = val === 'both' || item.getAttribute('data-group-type') === val;
+                    item.style.display = matches ? 'flex' : 'none';
+                    if (clearHidden && !matches) {
+                        var cb = item.querySelector('input[type="checkbox"]');
+                        if (cb) cb.checked = false;
+                    }
+                });
+            }
+
+            if (typeSelect) {
+                filterCollections(false);
+                typeSelect.addEventListener('change', function() {
+                    filterCollections(true);
+                });
+            }
+        })();
+
         var dayIdx = {{ count($days) }};
         document.getElementById('addDayBtn').addEventListener('click', function() {
             var wrap = document.getElementById('itineraryRows');
             var div = document.createElement('div');
             div.className = 'itinerary-row';
-            div.style.cssText = 'border: 1px solid #e5e7eb; border-radius: 8px; padding: 12px; margin-bottom: 10px; background: #f9fafb;';
-            div.innerHTML = '<div class="form-grid">'
+            div.style.cssText = 'position: relative; border: 1px solid #e5e7eb; border-radius: 8px; padding: 12px 36px 12px 12px; margin-bottom: 10px; background: #f9fafb;';
+            div.innerHTML = '<button type="button" class="remove-day-btn" title="Remove Day" style="position: absolute; top: 8px; right: 8px; width: 24px; height: 24px; border-radius: 50%; border: none; background: #ef4444; color: #ffffff; font-size: 16px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; cursor: pointer;">&times;</button>'
+                + '<div class="form-grid">'
                 + '<div class="form-field"><label>Day Title</label><input type="text" name="itineraries[' + dayIdx + '][day_title]" class="form-control-metis" placeholder="Day ' + (dayIdx + 1) + ': ..."></div>'
                 + '<div class="form-field"><label>Accommodation / Meals</label><div style="display:flex;gap:8px;"><input type="text" name="itineraries[' + dayIdx + '][accommodation]" placeholder="Accommodation" class="form-control-metis"><input type="text" name="itineraries[' + dayIdx + '][meals]" placeholder="Meals" class="form-control-metis"></div></div>'
                 + '<div class="form-field full" style="margin-bottom:0;"><label>Description</label><textarea name="itineraries[' + dayIdx + '][description]" rows="2" class="form-control-metis tt-rich-editor"></textarea></div>'
@@ -200,6 +227,13 @@
             wrap.appendChild(div);
             if (window.ttInitRichEditors) window.ttInitRichEditors(div);
             dayIdx++;
+        });
+
+        document.getElementById('itineraryRows').addEventListener('click', function(e) {
+            var btn = e.target.closest('.remove-day-btn');
+            if (!btn) return;
+            var row = btn.closest('.itinerary-row');
+            if (row) row.remove();
         });
     </script>
 @endpush
