@@ -7,7 +7,7 @@
                         <i class="fa fa-whatsapp fa-lg" aria-hidden="true"></i> Tibet Helpdesk
                     </a>
                 </li>
-                <li><a href="{{ route('about') }}">Travel Guide</a></li>
+                <!-- <li><a href="{{ route('about') }}">Travel Guide</a></li> -->
                 <li><a href="{{ route('contact') }}">Contact Us</a></li>
             </ul>
         </div>
