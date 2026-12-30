@@ -53,7 +53,7 @@
                             <select name="tour_code" class="form-control">
                                 <option value="">Select a Tour (Optional)</option>
                                 @foreach($tours as $tour)
-                                    <option value="{{ $tour['code'] }}" @selected(old('tour_code') === $tour['code'])>{{ $tour['code'] }} &mdash; {{ $tour['short_title'] }}</option>
+                                    <option value="{{ $tour['code'] }}" @selected(old('tour_code', request()->query('tour')) === $tour['code'])>{{ $tour['code'] }} &mdash; {{ $tour['short_title'] }}</option>
                                 @endforeach
                             </select>
                         </div>

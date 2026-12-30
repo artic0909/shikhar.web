@@ -26,42 +26,37 @@
                     <div class="col-6 col-sm-4 mb-3 mb-sm-0">
                         <div class="shi-ftrhead">Tibet Regions</div>
                         <ul class="shi-ftrlist">
-                            @if(isset($footerDestinations) && $footerDestinations->isNotEmpty())
-                                @foreach($footerDestinations as $dest)
-                                    <li><a href="{{ route('tours.index', ['destination' => $dest->slug]) }}">&rsaquo; {{ $dest->title }}</a></li>
-                                @endforeach
-                            @else
-                                <li><a href="{{ route('tours.index', ['destination' => 'lhasa']) }}">&rsaquo; Lhasa &amp; Potala</a></li>
-                                <li><a href="{{ route('tours.index', ['destination' => 'mount-kailash']) }}">&rsaquo; Mount Kailash</a></li>
-                                <li><a href="{{ route('tours.index', ['destination' => 'everest-shigatse']) }}">&rsaquo; Everest North Camp</a></li>
-                                <li><a href="{{ route('tours.index', ['destination' => 'yamdrok-gyantse']) }}">&rsaquo; Yamdrok &amp; Gyantse</a></li>
-                                <li><a href="{{ route('tours.index', ['destination' => 'namtso-lake']) }}">&rsaquo; Namtso Lake</a></li>
-                                <li><a href="{{ route('tours.index', ['destination' => 'nyingchi']) }}">&rsaquo; Nyingchi Valley</a></li>
-                            @endif
+                            @foreach($footerDestinations ?? [] as $dest)
+                                <li><a href="{{ route('tours.index', ['destination' => $dest->slug]) }}">&rsaquo; {{ $dest->title }}</a></li>
+                            @endforeach
                         </ul>
                     </div>
 
                     <div class="col-6 col-sm-4 mb-3 mb-sm-0">
                         <div class="shi-ftrhead">Expeditions</div>
                         <ul class="shi-ftrlist">
-                            <li><a href="{{ route('tours.kailash') }}">&rsaquo; Kailash Yatra</a></li>
-                            <li><a href="{{ route('tours.show', 'ganden-to-samye-valley-trek') }}">&rsaquo; Ganden Samye Trek</a></li>
-                            <li><a href="{{ route('tours.overland') }}">&rsaquo; Overland 4x4 Tours</a></li>
-                            <li><a href="{{ route('tours.trekking') }}">&rsaquo; Tibet Trekking</a></li>
-                            <li><a href="{{ route('tours.special') }}">&rsaquo; Special Tours</a></li>
-                            <li><a href="{{ route('tours.show', 'grand-tibet-trekking-circuit') }}">&rsaquo; Grand Tibet Circuit</a></li>
+                            @foreach($footerTours ?? [] as $fTour)
+                                <li><a href="{{ route('tours.show', $fTour->slug) }}">&rsaquo; {{ $fTour->short_title ?: $fTour->title }}</a></li>
+                            @endforeach
                         </ul>
                     </div>
 
                     <div class="col-12 col-sm-4">
                         <div class="shi-ftrhead">Travel Info</div>
                         <ul class="shi-ftrlist">
-                            <li><a href="{{ route('about.tibet-permit-guide') }}">&rsaquo; Tibet Travel Permit</a></li>
-                            <li><a href="{{ route('about.altitude-safety') }}">&rsaquo; Altitude Safety</a></li>
-                            <li><a href="{{ route('about.our-story') }}">&rsaquo; Our Story</a></li>
-                            <li><a href="{{ route('about.why-travel-with-us') }}">&rsaquo; Why Travel With Us</a></li>
-                            <li><a href="#">&rsaquo; Terms &amp; Conditions</a></li>
-                            <li><a href="#">&rsaquo; Privacy Policy</a></li>
+                            @foreach($footerPages ?? [] as $fPage)
+                                @php
+                                    $pageRoute = match ($fPage->slug) {
+                                        'tibet-permit-guide' => route('about.tibet-permit-guide'),
+                                        'altitude-safety' => route('about.altitude-safety'),
+                                        'our-story' => route('about.our-story'),
+                                        'why-travel-with-us' => route('about.why-travel-with-us'),
+                                        'contact-us' => route('contact'),
+                                        default => route('about'),
+                                    };
+                                @endphp
+                                <li><a href="{{ $pageRoute }}">&rsaquo; {{ $fPage->title }}</a></li>
+                            @endforeach
                         </ul>
                     </div>
                 </div>

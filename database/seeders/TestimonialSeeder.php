@@ -72,6 +72,15 @@ class TestimonialSeeder extends Seeder
                 'quote' => 'Mild-altitude forest trails in Nyingchi followed by Lhasa monasteries was the perfect pace for our first visit to Tibet.',
                 'rating' => 5,
             ],
+            [
+                'type' => 'client_feedback',
+                'title' => 'Ganden to Samye Trek',
+                'author_name' => 'Lukas & Nina Weber',
+                'country' => 'Switzerland',
+                'date_label' => 'June 2026',
+                'quote' => 'Crossing alpine passes between Ganden and Samye with yak support and hot camp dinners was an experience we will cherish forever.',
+                'rating' => 5,
+            ],
 
             // Video Feedback
             [
@@ -105,6 +114,17 @@ class TestimonialSeeder extends Seeder
                 'duration' => '02:58',
                 'image' => 'img/Potala.webp',
                 'quote' => 'First-hand reflections on Tibetan hospitality, Sera Monastery debates, and walking beside Yamdrok Yumtso.',
+                'rating' => 5,
+            ],
+            [
+                'type' => 'video_feedback',
+                'title' => 'Qinghai-Tibet Sky Train & Jokhang Morning',
+                'author_name' => 'Kenji & Haruka Sato',
+                'country' => 'Japan',
+                'date_label' => '5 Days Sky Train & Lhasa',
+                'duration' => '04:18',
+                'image' => 'img/hero1.webp',
+                'quote' => 'Filming snow-dusted Tanggula Pass from the soft-sleeper train before arriving in sunny Lhasa.',
                 'rating' => 5,
             ],
 
@@ -153,6 +173,17 @@ class TestimonialSeeder extends Seeder
                 'quote' => 'Crossing alpine meadows and yak pastures between two of Tibet’s oldest monasteries was the highlight of our autumn expedition.',
                 'rating' => 5,
             ],
+            [
+                'type' => 'travel_story',
+                'title' => 'Starlight & Silence at Rongbuk Monastery (5,000m)',
+                'author_name' => 'Elena Rostova',
+                'country' => 'Everest Base Camp',
+                'read_time' => '5 min read',
+                'image' => 'img/mteverest%20.webp',
+                'tour_id' => $tourIdsBySlug->get('everest-base-camp-shigatse-loop', $fallbackTourId),
+                'quote' => 'Stepping outside our guesthouse under crystal-clear Himalayan stars with Everest glowing in the moonlight was pure magic.',
+                'rating' => 5,
+            ],
 
             // Tripadvisor Reviews
             [
@@ -189,6 +220,15 @@ class TestimonialSeeder extends Seeder
                 'country' => 'Nyingchi Forest & Lake Trails (5 Days)',
                 'date_label' => 'July 2026',
                 'quote' => 'Loved escaping the crowds at Basongcuo Lake and Yarlung Valley. Zero shopping stops and warm local hospitality.',
+                'rating' => 5,
+            ],
+            [
+                'type' => 'tripadvisor',
+                'title' => 'Smooth Kathmandu–Lhasa Overland Border Crossing',
+                'author_name' => 'Oliver M.',
+                'country' => 'Trans-Himalayan Overland (8 Days)',
+                'date_label' => 'November 2026',
+                'quote' => 'Both our Nepal and Tibetan crews coordinated the Gyirong border crossing effortlessly. Highly recommended for overland travelers.',
                 'rating' => 5,
             ],
         ];

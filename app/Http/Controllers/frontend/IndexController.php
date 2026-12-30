@@ -308,25 +308,7 @@ class IndexController extends Controller
     {
         $theme = TripTheme::where('slug', $slug)
             ->where('is_active', true)
-            ->first();
-
-        if (! $theme) {
-            $catalog = $this->loadThemeCatalog();
-            $jsonTheme = $catalog['themes']->firstWhere('slug', $slug);
-            abort_if(! $jsonTheme, 404);
-
-            $tours = $catalog['tours']->where('theme_slug', $slug);
-
-            return view('frontend.pages.tours', [
-                'paginator' => $this->paginateTours($tours, $request, 6),
-                'pageTitle' => $jsonTheme['title'],
-                'pageIntro' => $jsonTheme['intro'] ?? $jsonTheme['description'],
-                'pageMoreIntro' => $jsonTheme['moretext'] ?? '',
-                'breadcrumbParent' => ['label' => 'Trip Themes', 'url' => route('themes.index')],
-                'themes' => TripTheme::where('is_active', true)->orderBy('sort_order')->get()->map(fn (TripTheme $t) => $this->formatTheme($t))->all(),
-                'destinations' => Destination::where('is_active', true)->orderBy('sort_order')->get()->map(fn (Destination $d) => $this->formatDestination($d))->all(),
-            ]);
-        }
+            ->firstOrFail();
 
         $tours = Tour::with('tripTheme')
             ->where('is_active', true)
@@ -448,31 +430,23 @@ class IndexController extends Controller
         $dbTour = Tour::with(['tripTheme', 'itineraries'])
             ->where('slug', $slug)
             ->where('is_active', true)
-            ->first();
+            ->firstOrFail();
 
-        if ($dbTour) {
-            $tour = $this->formatTour($dbTour);
-            $otherTours = Tour::with('tripTheme')
-                ->where('is_active', true)
-                ->where('id', '!=', $dbTour->id)
-                ->orderBy('sort_order')
-                ->take(6)
-                ->get()
-                ->map(fn (Tour $t) => $this->formatTour($t))
-                ->all();
-        } else {
-            $catalog = $this->loadThemeCatalog();
-            $tour = $catalog['tours']->firstWhere('slug', $slug)
-                ?? collect(config('tibet_tours.tours'))->firstWhere('slug', $slug);
-            abort_if(! $tour, 404);
-            $otherTours = $catalog['tours']->where('slug', '!=', $slug)->take(6)->values()->all();
-        }
+        $tour = $this->formatTour($dbTour);
+        $otherTours = Tour::with('tripTheme')
+            ->where('is_active', true)
+            ->where('id', '!=', $dbTour->id)
+            ->orderBy('sort_order')
+            ->take(6)
+            ->get()
+            ->map(fn (Tour $t) => $this->formatTour($t))
+            ->all();
 
         return view('frontend.pages.tour-detail', [
             'tour' => $tour,
-            'included' => ! empty($tour['included']) ? $tour['included'] : config('tibet_tours.included'),
-            'excluded' => ! empty($tour['excluded']) ? $tour['excluded'] : config('tibet_tours.excluded'),
-            'remarks' => ! empty($tour['remarks']) ? $tour['remarks'] : config('tibet_tours.remarks'),
+            'included' => $tour['included'],
+            'excluded' => $tour['excluded'],
+            'remarks' => $tour['remarks'],
             'otherTours' => $otherTours,
         ]);
     }
@@ -480,7 +454,7 @@ class IndexController extends Controller
     /**
      * Display a Private or Group Tour Collection page from the database.
      */
-    private function renderCollection(Request $request, string $groupType, string $slug, string $groupLabel, string $routeName): View
+    private function renderCollection(Request $request, string $groupType, ?string $slug, string $groupLabel, string $routeName): View
     {
         $collections = TourCollection::where('group_type', $groupType)
             ->where('is_active', true)
@@ -488,7 +462,9 @@ class IndexController extends Controller
             ->orderBy('id')
             ->get();
 
-        $current = $collections->firstWhere('slug', $slug) ?? $collections->first();
+        $current = $slug !== null
+            ? $collections->firstWhere('slug', $slug)
+            : $collections->first();
         abort_if(! $current, 404);
 
         $tours = $current->tours()
@@ -518,7 +494,7 @@ class IndexController extends Controller
     /**
      * Display the Private Tours modern showcase page.
      */
-    public function privateTours(Request $request, string $slug = 'top-5-tibet-tours'): View
+    public function privateTours(Request $request, ?string $slug = null): View
     {
         return $this->renderCollection($request, 'private', $slug, 'Private Tours', 'private-tours.show');
     }
@@ -526,7 +502,7 @@ class IndexController extends Controller
     /**
      * Display the Group Tours modern showcase page.
      */
-    public function groupTours(Request $request, string $slug = '4-days-tibet-lhasa-tour-package'): View
+    public function groupTours(Request $request, ?string $slug = null): View
     {
         return $this->renderCollection($request, 'group', $slug, 'Group Tours', 'group-tours.show');
     }

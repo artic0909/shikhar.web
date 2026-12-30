@@ -116,7 +116,7 @@
                                         </p>
                                         <div class="d-flex pt-2 border-top" style="gap: 8px;">
                                             <a href="{{ route('tours.show', $tour['slug']) }}" class="shi-btn btncol flex-fill text-center" style="padding: 7px 10px; font-size: 12px;">View Itinerary</a>
-                                            <a href="{{ route('contact') }}" class="shi-btn flex-fill text-center" style="padding: 7px 10px; font-size: 12px;">Book Now</a>
+                                            <a href="{{ route('contact', ['tour' => $tour['code']]) }}" class="shi-btn flex-fill text-center" style="padding: 7px 10px; font-size: 12px;">Book Now</a>
                                         </div>
                                     </div>
                                 </div>
@@ -150,7 +150,7 @@
                                         </p>
                                         <div class="d-flex pt-2 border-top" style="gap: 8px;">
                                             <a href="{{ route('tours.show', $tour['slug']) }}" class="shi-btn btncol flex-fill text-center" style="padding: 7px 10px; font-size: 12px;">View Itinerary</a>
-                                            <a href="{{ route('contact') }}" class="shi-btn flex-fill text-center" style="padding: 7px 10px; font-size: 12px;">Book Now</a>
+                                            <a href="{{ route('contact', ['tour' => $tour['code']]) }}" class="shi-btn flex-fill text-center" style="padding: 7px 10px; font-size: 12px;">Book Now</a>
                                         </div>
                                     </div>
                                 </div>

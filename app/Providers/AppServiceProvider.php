@@ -4,8 +4,10 @@ namespace App\Providers;
 
 use App\Http\Controllers\Admin\PageController as AdminPageController;
 use App\Models\Destination;
+use App\Models\Page;
 use App\Models\Partner;
 use App\Models\SiteSetting;
+use App\Models\Tour;
 use App\Models\TourCollection;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Date;
@@ -45,6 +47,8 @@ class AppServiceProvider extends ServiceProvider
             $groupCols = collect();
             $footerDestinations = collect();
             $footerPartners = collect();
+            $footerTours = collect();
+            $footerPages = collect();
 
             try {
                 if (Schema::hasTable('site_settings')) {
@@ -75,6 +79,19 @@ class AppServiceProvider extends ServiceProvider
                         ->orderBy('id')
                         ->get();
                 }
+                if (Schema::hasTable('tours')) {
+                    $footerTours = Tour::where('is_active', true)
+                        ->orderBy('sort_order')
+                        ->orderBy('id')
+                        ->take(6)
+                        ->get();
+                }
+                if (Schema::hasTable('pages')) {
+                    $footerPages = Page::where('is_active', true)
+                        ->orderBy('id')
+                        ->take(6)
+                        ->get();
+                }
             } catch (\Throwable $e) {
                 // Keep empty fallbacks when database is not yet migrated.
             }
@@ -102,6 +119,8 @@ class AppServiceProvider extends ServiceProvider
                 'navGroupCollections' => $groupCols,
                 'footerDestinations' => $footerDestinations,
                 'footerPartners' => $footerPartners,
+                'footerTours' => $footerTours,
+                'footerPages' => $footerPages,
                 'whatsappHref' => $whatsappHref,
             ]);
         });
