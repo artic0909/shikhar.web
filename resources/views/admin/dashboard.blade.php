@@ -150,7 +150,7 @@
             <div>
                 <div class="kpi-label">Total Tours</div>
                 <div class="kpi-value">{{ $totalTours }}</div>
-                <div class="kpi-delta-up">{{ $totalCollections }} Collections</div>
+                <div class="kpi-delta-up">{{ $activeToursCount }} Active &bull; {{ $totalCollections }} Collections</div>
             </div>
         </div>
         <div class="kpi-card">
@@ -158,7 +158,7 @@
             <div>
                 <div class="kpi-label">Trip Themes</div>
                 <div class="kpi-value">{{ $totalThemes }}</div>
-                <div class="kpi-delta-up">{{ $totalDestinations }} Destinations</div>
+                <div class="kpi-delta-up">{{ $totalDestinations }} Destinations &bull; {{ $totalSubscribers }} Subscribers</div>
             </div>
         </div>
         <div class="kpi-card">
@@ -166,7 +166,7 @@
             <div>
                 <div class="kpi-label">Enquiries</div>
                 <div class="kpi-value">{{ $totalEnquiries }}</div>
-                <div class="kpi-delta-up">{{ $newEnquiriesCount }} New</div>
+                <div class="kpi-delta-up">{{ $newEnquiriesCount }} New &bull; {{ $confirmedEnquiriesCount }} Confirmed</div>
             </div>
         </div>
         <div class="kpi-card">
@@ -174,7 +174,7 @@
             <div>
                 <div class="kpi-label">Testimonials</div>
                 <div class="kpi-value">{{ $totalTestimonials }}</div>
-                <div class="kpi-delta-up">{{ $totalSlides }} Hero Slides</div>
+                <div class="kpi-delta-up">{{ $totalSlides }} Slides &bull; {{ $totalPartners }} Partners</div>
             </div>
         </div>
     </div>
@@ -183,11 +183,11 @@
         <div class="metis-card">
             <div class="card-head">
                 <h2>Bookings &amp; Enquiries Overview</h2>
-                <div class="range-tabs">
-                    <button type="button" class="active">7D</button>
-                    <button type="button">30D</button>
-                    <button type="button">90D</button>
-                    <button type="button">1Y</button>
+                <div class="range-tabs" id="overviewRangeTabs">
+                    <button type="button" class="active" data-range="7D">7D</button>
+                    <button type="button" data-range="30D">30D</button>
+                    <button type="button" data-range="90D">90D</button>
+                    <button type="button" data-range="1Y">1Y</button>
                 </div>
             </div>
             <div style="height: 270px;">
@@ -238,44 +238,65 @@
 @push('scripts')
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
     <script>
-        new Chart(document.getElementById('overviewChart'), {
+        var chartRanges = @json($chartRanges);
+        var initialRange = chartRanges['7D'] || { labels: [], enquiries: [], confirmed: [] };
+
+        var overviewChart = new Chart(document.getElementById('overviewChart'), {
             type: 'line',
             data: {
-                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                labels: initialRange.labels,
                 datasets: [{
-                    label: 'Bookings',
-                    data: [26, 23, 58, 12, 24, 19, 53, 46, 50, 30, 51, 53],
+                    label: 'Confirmed Bookings',
+                    data: initialRange.confirmed,
                     borderColor: '#2563eb',
                     backgroundColor: 'rgba(37, 99, 235, 0.10)',
                     fill: true,
-                    tension: 0.4,
+                    tension: 0.35,
                     borderWidth: 2,
-                    pointRadius: 0
+                    pointRadius: 3
                 }, {
-                    label: 'Enquiries',
-                    data: [20, 23, 12, 20, 9, 11, 18, 15, 7, 11, 15, 16],
+                    label: 'Total Enquiries',
+                    data: initialRange.enquiries,
                     borderColor: '#0d9488',
                     backgroundColor: 'rgba(13, 148, 136, 0.06)',
                     fill: true,
-                    tension: 0.4,
+                    tension: 0.35,
                     borderWidth: 2,
-                    pointRadius: 0
+                    pointRadius: 3
                 }]
             },
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
-                plugins: { legend: { display: false } },
+                plugins: { legend: { display: true, position: 'top' } },
                 scales: {
                     x: { grid: { display: false } },
-                    y: { beginAtZero: true, grid: { color: '#f1f5f9' } }
+                    y: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: '#f1f5f9' } }
                 }
             }
         });
 
+        document.querySelectorAll('#overviewRangeTabs button').forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                var key = this.getAttribute('data-range');
+                var series = chartRanges[key];
+                if (!series) return;
+
+                document.querySelectorAll('#overviewRangeTabs button').forEach(function(b) {
+                    b.classList.remove('active');
+                });
+                this.classList.add('active');
+
+                overviewChart.data.labels = series.labels;
+                overviewChart.data.datasets[0].data = series.confirmed;
+                overviewChart.data.datasets[1].data = series.enquiries;
+                overviewChart.update();
+            });
+        });
+
         @php
-            $themeLabels = $themes->take(7)->pluck('title')->values()->all();
-            $themeCounts = $themes->take(7)->pluck('tours_count')->values()->all();
+            $themeLabels = $themes->take(10)->pluck('title')->values()->all();
+            $themeCounts = $themes->take(10)->pluck('tours_count')->values()->all();
         @endphp
 
         new Chart(document.getElementById('themeBarChart'), {
@@ -296,7 +317,7 @@
                 plugins: { legend: { display: false } },
                 scales: {
                     x: { grid: { display: false } },
-                    y: { beginAtZero: true, grid: { color: '#f1f5f9' } }
+                    y: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: '#f1f5f9' } }
                 }
             }
         });
@@ -304,10 +325,10 @@
         new Chart(document.getElementById('distributionChart'), {
             type: 'doughnut',
             data: {
-                labels: ['Tours', 'Themes', 'Destinations', 'Testimonials', 'Partners'],
+                labels: ['Tours', 'Themes', 'Destinations', 'Testimonials', 'Partners', 'Subscribers'],
                 datasets: [{
-                    data: [{{ $totalTours }}, {{ $totalThemes }}, {{ $totalDestinations }}, {{ $totalTestimonials }}, {{ $totalPartners }}],
-                    backgroundColor: ['#2563eb', '#16a34a', '#0284c7', '#d97706', '#dc2626'],
+                    data: [{{ $totalTours }}, {{ $totalThemes }}, {{ $totalDestinations }}, {{ $totalTestimonials }}, {{ $totalPartners }}, {{ $totalSubscribers }}],
+                    backgroundColor: ['#2563eb', '#16a34a', '#0284c7', '#d97706', '#dc2626', '#7c3aed'],
                     borderWidth: 2,
                     borderColor: '#ffffff'
                 }]
