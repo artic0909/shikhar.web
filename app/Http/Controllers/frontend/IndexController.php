@@ -104,10 +104,17 @@ class IndexController extends Controller
             ->orderBy('id')
             ->get();
 
-        $allActiveTours = Tour::where('is_active', true)
+        $allActiveTours = Tour::with(['tripTheme:id,slug', 'destinations:id,slug'])
+            ->where('is_active', true)
             ->orderBy('sort_order')
             ->orderBy('id')
             ->get();
+
+        $searchMatrix = $allActiveTours->map(fn (Tour $t) => [
+            'theme' => $t->tripTheme?->slug,
+            'destinations' => $t->destinations->pluck('slug')->values()->all(),
+            'days' => (int) $t->days_count,
+        ])->values()->all();
 
         $featuredTours = $allActiveTours->where('featured_section', 'featured')->values();
         if ($featuredTours->isEmpty()) {
@@ -139,6 +146,7 @@ class IndexController extends Controller
             'kailashTours' => $kailashTours,
             'signatureTours' => $signatureTours,
             'homeTestimonials' => $homeTestimonials,
+            'searchMatrix' => $searchMatrix,
         ]);
     }
 
@@ -616,12 +624,25 @@ class IndexController extends Controller
             ->where('is_active', true)
             ->first();
 
+        $monthNames = ['4' => 'April', '5' => 'May', '6' => 'June', '7' => 'July', '8' => 'August', '9' => 'September', '10' => 'October'];
+        $rawMonth = trim((string) $request->query('month', ''));
+        if (preg_match('/^\d{4}-\d{2}$/', $rawMonth)) {
+            try {
+                $prefillTravelDates = \Carbon\Carbon::createFromFormat('Y-m', $rawMonth)->format('F Y');
+            } catch (\Throwable $e) {
+                $prefillTravelDates = $rawMonth;
+            }
+        } else {
+            $prefillTravelDates = $monthNames[$rawMonth] ?? $rawMonth;
+        }
+
         return view('frontend.pages.contact', [
             'tours' => $tours,
             'contactPage' => $contactPage,
             'selectedTour' => $selectedTour,
             'enquirySource' => $request->query('source', $selectedTour ? 'tour_detail' : 'contact'),
             'originDetail' => $request->query('origin', ''),
+            'prefillTravelDates' => $prefillTravelDates,
         ]);
     }
 

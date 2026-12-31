@@ -176,8 +176,29 @@
                         <li><i class="fa fa-compass"></i> <strong>Theme:</strong> {{ $tour['theme'] }}</li>
                         <li><i class="fa fa-file-text-o"></i> <strong>Permit:</strong> {{ $tour['travel_notice'] ?: 'Tibet Travel Permit Required' }}</li>
                     </ul>
+                    @php
+                        $monthNames = ['4' => 'April', '5' => 'May', '6' => 'June', '7' => 'July', '8' => 'August', '9' => 'September', '10' => 'October'];
+                        $searchParts = [];
+                        if (request()->filled('theme')) $searchParts[] = 'Theme: ' . ucwords(str_replace('-', ' ', (string) request('theme')));
+                        if (request()->filled('destination')) $searchParts[] = 'Destination: ' . ucwords(str_replace('-', ' ', (string) request('destination')));
+                        if (request()->filled('days')) $searchParts[] = 'Days: ' . request('days');
+                        if (request()->filled('month')) {
+                            $rawM = (string) request('month');
+                            $fmtM = preg_match('/^\d{4}-\d{2}$/', $rawM)
+                                ? \Carbon\Carbon::createFromFormat('Y-m', $rawM)->format('F Y')
+                                : ($monthNames[$rawM] ?? $rawM);
+                            $searchParts[] = 'Month: ' . $fmtM;
+                        }
+
+                        $detailSource = !empty($searchParts) ? 'search' : 'tour_detail';
+                        $detailOrigin = !empty($searchParts)
+                            ? 'Search (' . implode(' | ', $searchParts) . ') — ' . ($tour['code'] ?? '') . ' ' . ($tour['short_title'] ?? '')
+                            : 'Tour Detail: ' . ($tour['code'] ?? '') . ' — ' . ($tour['short_title'] ?? '');
+                        $detailContactParams = ['tour' => $tour['slug'], 'source' => $detailSource, 'origin' => $detailOrigin];
+                        if (request()->filled('month')) $detailContactParams['month'] = request('month');
+                    @endphp
                     <div class="mt-3 text-center">
-                        <a href="{{ route('contact', ['tour' => $tour['slug'], 'source' => 'tour_detail', 'origin' => 'Tour Detail: ' . ($tour['code'] ?? '') . ' — ' . ($tour['short_title'] ?? '')]) }}" class="shi-btn btncol d-inline-block">Enquire Now</a>
+                        <a href="{{ route('contact', $detailContactParams) }}" class="shi-btn btncol d-inline-block">Enquire Now</a>
                     </div>
                 </div>
 

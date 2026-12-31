@@ -64,16 +64,7 @@
                         </select>
                     </li>
                     <li>
-                        <select class="form-control" name="month" id="destination_of_month_id">
-                            <option value="">Select Month</option>
-                            <option value="4">April</option>
-                            <option value="5">May</option>
-                            <option value="6">June</option>
-                            <option value="7">July</option>
-                            <option value="8">August</option>
-                            <option value="9">September</option>
-                            <option value="10">October</option>
-                        </select>
+                        <input type="month" class="form-control" name="month" id="destination_of_month_id" min="{{ now()->format('Y-m') }}" value="{{ request('month') }}" title="Select Travel Month & Year" style="min-width: 165px;">
                     </li>
                     <li>
                         <input id="searchbtn" type="submit" value="Search" class="shi-btn" />
@@ -539,5 +530,96 @@
                 $(multipleItemCarousel).addClass("slide");
             }
         }
+
+        // Interconnected (cascading) Find a Tour dropdowns: Theme -> Destination -> Days
+        (function() {
+            var matrix = @json($searchMatrix ?? []);
+            var allDestinations = @json($destinations->map(fn ($d) => ['slug' => $d->slug, 'title' => $d->title])->values()->all());
+            var themeEl = document.getElementById('theme_id');
+            var destEl = document.getElementById('page_id');
+            var daysEl = document.getElementById('days');
+            if (!themeEl || !destEl || !daysEl) return;
+
+            var dayRanges = [
+                { val: '1-4', label: '1 – 4 Days', match: function(d) { return d <= 4; } },
+                { val: '4-6', label: '4 – 6 Days', match: function(d) { return d >= 4 && d <= 6; } },
+                { val: '7-10', label: '7 – 10 Days', match: function(d) { return d >= 7 && d <= 10; } },
+                { val: '11-15', label: '11 – 15 Days', match: function(d) { return d >= 11 && d <= 15; } },
+                { val: '16+', label: '16+ Days', match: function(d) { return d >= 16; } }
+            ];
+
+            function filterTours(themeSlug, destSlug) {
+                return matrix.filter(function(t) {
+                    if (themeSlug && t.theme !== themeSlug) return false;
+                    if (destSlug && (!Array.isArray(t.destinations) || t.destinations.indexOf(destSlug) === -1)) return false;
+                    return true;
+                });
+            }
+
+            function syncDestinations() {
+                var themeSlug = themeEl.value;
+                var prevDest = destEl.value;
+                var matching = filterTours(themeSlug, '');
+                var allowedSlugs = {};
+                matching.forEach(function(t) {
+                    (t.destinations || []).forEach(function(s) { allowedSlugs[s] = true; });
+                });
+
+                var list = themeSlug
+                    ? allDestinations.filter(function(d) { return !!allowedSlugs[d.slug]; })
+                    : allDestinations;
+
+                destEl.innerHTML = '';
+                var defOpt = document.createElement('option');
+                defOpt.value = '';
+                defOpt.textContent = list.length ? 'Select Destination' : 'No Destinations for Theme';
+                destEl.appendChild(defOpt);
+
+                var stillValid = false;
+                list.forEach(function(d) {
+                    var opt = document.createElement('option');
+                    opt.value = d.slug;
+                    opt.textContent = d.title;
+                    if (d.slug === prevDest) {
+                        opt.selected = true;
+                        stillValid = true;
+                    }
+                    destEl.appendChild(opt);
+                });
+                if (!stillValid) destEl.value = '';
+            }
+
+            function syncDays() {
+                var matching = filterTours(themeEl.value, destEl.value);
+                var prevDays = daysEl.value;
+
+                daysEl.innerHTML = '';
+                var defOpt = document.createElement('option');
+                defOpt.value = '';
+                defOpt.textContent = 'Select Days';
+                daysEl.appendChild(defOpt);
+
+                var stillValid = false;
+                dayRanges.forEach(function(r) {
+                    var hasAny = matching.some(function(t) { return r.match(t.days || 0); });
+                    if (!hasAny && (themeEl.value || destEl.value)) return;
+                    var opt = document.createElement('option');
+                    opt.value = r.val;
+                    opt.textContent = r.label;
+                    if (r.val === prevDays) {
+                        opt.selected = true;
+                        stillValid = true;
+                    }
+                    daysEl.appendChild(opt);
+                });
+                if (!stillValid) daysEl.value = '';
+            }
+
+            themeEl.addEventListener('change', function() {
+                syncDestinations();
+                syncDays();
+            });
+            destEl.addEventListener('change', syncDays);
+        })();
     </script>
 @endpush

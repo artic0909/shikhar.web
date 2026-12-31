@@ -75,6 +75,14 @@
                                 @endforeach
                             </select>
                         </div>
+                        <div class="col-12 col-md-6 mb-3">
+                            <label class="font-weight-bold">Preferred Travel Dates / Month</label>
+                            <input type="text" name="travel_dates" value="{{ old('travel_dates', $prefillTravelDates ?? '') }}" class="form-control" placeholder="e.g., June 2027 or Flexible">
+                        </div>
+                        <div class="col-12 col-md-6 mb-3">
+                            <label class="font-weight-bold">Group Size</label>
+                            <input type="text" name="group_size" value="{{ old('group_size') }}" class="form-control" placeholder="e.g., 2 Travelers">
+                        </div>
                         <div class="col-12 mb-3">
                             <label class="font-weight-bold">Trip Details &amp; Questions *</label>
                             <textarea name="message" class="form-control" rows="4" placeholder="Share your preferred travel dates, nationality (for permit planning), and group size..." required>{{ old('message') }}</textarea>

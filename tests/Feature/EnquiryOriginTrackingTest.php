@@ -67,4 +67,40 @@ test('book now pre-selects tour on contact page and tracks origin separately in 
         ->assertSee('Maria Gomez')
         ->assertSee('Destination: Lhasa')
         ->assertDontSee('Rohan Sen');
+
+    // Full Search -> Tour Detail -> Contact -> Admin Tour Search tracking
+    $this->get(route('tours.show', ['slug' => $tour->slug, 'theme' => 'cycling-trips', 'destination' => 'lhasa', 'days' => '1-4', 'month' => '6']))
+        ->assertOk()
+        ->assertSee('source=search', false);
+
+    $this->get(route('contact', [
+        'tour' => $tour->slug,
+        'source' => 'search',
+        'origin' => 'Search (Theme: Cycling Trips | Destination: Lhasa | Days: 1-4 | Month: June)',
+        'month' => '6',
+    ]))
+        ->assertOk()
+        ->assertSee('value="June"', false);
+
+    $this->post(route('enquiry.store'), [
+        'full_name' => 'Kiran Das',
+        'email' => 'kiran@example.com',
+        'tour_code' => $tour->slug,
+        'source' => 'search',
+        'origin_detail' => 'Search (Theme: Cycling Trips | Destination: Lhasa | Days: 1-4 | Month: June)',
+        'travel_dates' => 'June',
+        'group_size' => '3 Travelers',
+        'message' => 'Booking from search results.',
+    ])->assertRedirect();
+
+    $searchEnq = Enquiry::where('email', 'kiran@example.com')->firstOrFail();
+    expect($searchEnq->source)->toBe('search');
+    expect($searchEnq->travel_dates)->toBe('June');
+    expect($searchEnq->group_size)->toBe('3 Travelers');
+
+    $this->actingAs($admin)
+        ->get(route('admin.enquiries.index', ['source' => 'search']))
+        ->assertOk()
+        ->assertSee('Kiran Das')
+        ->assertSee('Search (Theme: Cycling Trips | Destination: Lhasa | Days: 1-4 | Month: June)');
 });

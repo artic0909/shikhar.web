@@ -14,6 +14,7 @@ class EnquiryController extends Controller
     use HandlesIndexTable;
 
     public const SOURCES = [
+        'search' => 'Tour Search',
         'private_tour' => 'Private Tour',
         'group_tour' => 'Group Tour',
         'trip_theme' => 'Trip Theme',

@@ -61,12 +61,7 @@
                         </select>
                     </li>
                     <li>
-                        <select class="form-control" name="month" id="destination_of_month_id">
-                            <option value="">Select Month</option>
-                            @foreach(['May', 'June', 'July', 'August', 'September', 'October'] as $month)
-                                <option value="{{ strtolower($month) }}" @selected(request('month') === strtolower($month))>{{ $month }}</option>
-                            @endforeach
-                        </select>
+                        <input type="month" class="form-control" name="month" id="destination_of_month_id" min="{{ now()->format('Y-m') }}" value="{{ preg_match('/^\d{4}-\d{2}$/', (string) request('month')) ? request('month') : '' }}" title="Select Travel Month & Year" style="min-width: 165px;">
                     </li>
                     <li>
                         <input type="submit" value="Submit" class="shi-btn">
@@ -178,13 +173,22 @@
                                 ->take(3)
                                 ->values();
                         @endphp
+                        @php
+                            $searchParams = array_filter([
+                                'theme' => request('theme'),
+                                'destination' => request('destination'),
+                                'days' => request('days'),
+                                'month' => request('month'),
+                            ]);
+                            $detailUrl = route('tours.show', $tour['slug']) . ($searchParams ? '?' . http_build_query($searchParams) : '');
+                        @endphp
                         <div class="shi-showblk">
                             <div class="imgblk">
                                 <div class="swiper tt-card-swiper">
                                     <div class="swiper-wrapper">
                                         @foreach($gallery as $slideImg)
                                             <div class="swiper-slide">
-                                                <a href="{{ route('tours.show', $tour['slug']) }}">
+                                                <a href="{{ $detailUrl }}">
                                                     <img alt="{{ $tour['short_title'] }}" src="{{ $slideImg }}">
                                                 </a>
                                             </div>
@@ -197,7 +201,7 @@
 
                             <div class="contentblk">
                                 <h3 class="shi-shead">
-                                    <a href="{{ route('tours.show', $tour['slug']) }}">{{ $tour['title'] }}</a>
+                                    <a href="{{ $detailUrl }}">{{ $tour['title'] }}</a>
                                 </h3>
                                 <span class="divlin1"></span>
                                 <span class="divlin2"></span>
@@ -208,17 +212,35 @@
                                 <div class="shi-stxt"><span>Places Covered:</span> {{ $tour['route'] }}</div>
 
                                 @php
-                                    $enqSource = request()->filled('destination')
-                                        ? 'destination'
-                                        : (request()->routeIs('themes.show') || request()->filled('theme') ? 'trip_theme' : 'tibet_tour');
-                                    $enqOrigin = request()->filled('destination')
-                                        ? 'Destination: ' . ucwords(str_replace('-', ' ', (string) request('destination')))
-                                        : ($enqSource === 'trip_theme' ? 'Trip Theme: ' . ($tour['theme'] ?? $pageTitle) : $pageTitle);
+                                    $monthNames = ['4' => 'April', '5' => 'May', '6' => 'June', '7' => 'July', '8' => 'August', '9' => 'September', '10' => 'October'];
+                                    $isFromSearch = request()->has('searchbtn') || request()->filled('days') || request()->filled('month') || (request()->filled('theme') && request()->filled('destination'));
+                                    $searchParts = [];
+                                    if (request()->filled('theme')) $searchParts[] = 'Theme: ' . ucwords(str_replace('-', ' ', (string) request('theme')));
+                                    if (request()->filled('destination')) $searchParts[] = 'Destination: ' . ucwords(str_replace('-', ' ', (string) request('destination')));
+                                    if (request()->filled('days')) $searchParts[] = 'Days: ' . request('days');
+                                    if (request()->filled('month')) {
+                                        $rawM = (string) request('month');
+                                        $fmtM = preg_match('/^\d{4}-\d{2}$/', $rawM)
+                                            ? \Carbon\Carbon::createFromFormat('Y-m', $rawM)->format('F Y')
+                                            : ($monthNames[$rawM] ?? $rawM);
+                                        $searchParts[] = 'Month: ' . $fmtM;
+                                    }
+
+                                    $enqSource = $isFromSearch
+                                        ? 'search'
+                                        : (request()->filled('destination') ? 'destination' : (request()->routeIs('themes.show') || request()->filled('theme') ? 'trip_theme' : 'tibet_tour'));
+                                    $enqOrigin = $isFromSearch && !empty($searchParts)
+                                        ? 'Search (' . implode(' | ', $searchParts) . ')'
+                                        : (request()->filled('destination')
+                                            ? 'Destination: ' . ucwords(str_replace('-', ' ', (string) request('destination')))
+                                            : ($enqSource === 'trip_theme' ? 'Trip Theme: ' . ($tour['theme'] ?? $pageTitle) : $pageTitle));
+                                    $contactParams = ['tour' => $tour['slug'], 'source' => $enqSource, 'origin' => $enqOrigin];
+                                    if (request()->filled('month')) $contactParams['month'] = request('month');
                                 @endphp
                                 <ul class="btnall">
-                                    <li><a href="{{ route('contact', ['tour' => $tour['slug'], 'source' => $enqSource, 'origin' => $enqOrigin]) }}">Book Now</a></li>
-                                    <li><a href="{{ route('tours.show', $tour['slug']) }}">View Itinerary</a></li>
-                                    <li><a href="{{ route('contact', ['tour' => $tour['slug'], 'source' => $enqSource, 'origin' => $enqOrigin]) }}">Send E-mail <span class="hideb">Enquiry</span></a></li>
+                                    <li><a href="{{ route('contact', $contactParams) }}">Book Now</a></li>
+                                    <li><a href="{{ $detailUrl }}">View Itinerary</a></li>
+                                    <li><a href="{{ route('contact', $contactParams) }}">Send E-mail <span class="hideb">Enquiry</span></a></li>
                                 </ul>
                             </div>
                         </div>
