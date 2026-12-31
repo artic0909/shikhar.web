@@ -281,7 +281,7 @@
                             <p class="text-muted mb-0">Based on {{ count($tripadvisorReviews) }} verified {{ count($tripadvisorReviews) === 1 ? 'review' : 'reviews' }} for Lhasa Cultural Tours, Everest Base Camp, and Mount Kailash Yatra.</p>
                         </div>
                         <div class="col-12 col-md-4 text-md-right">
-                            <a href="{{ route('contact') }}" class="shi-btn btncol d-inline-block">Plan Your Trip</a>
+                            <a href="{{ route('contact', ['source' => 'testimonial', 'origin' => 'Testimonials: ' . ($pageTitle ?? 'Reviews')]) }}" class="shi-btn btncol d-inline-block">Plan Your Trip</a>
                         </div>
                     </div>
                 </div>

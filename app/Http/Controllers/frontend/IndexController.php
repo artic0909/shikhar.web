@@ -592,16 +592,25 @@ class IndexController extends Controller
     /**
      * Display the Contact Us page from the database.
      */
-    public function contact(): View
+    public function contact(Request $request): View
     {
         $tours = Tour::with('tripTheme')
             ->where('is_active', true)
             ->orderBy('sort_order')
             ->orderBy('id')
-            ->take(25)
             ->get()
             ->map(fn (Tour $t) => $this->formatTour($t))
             ->all();
+
+        $requestedTour = trim((string) $request->query('tour', ''));
+        $selectedTour = collect($tours)->first(function ($t) use ($requestedTour) {
+            if ($requestedTour === '') {
+                return false;
+            }
+
+            return strcasecmp((string) ($t['slug'] ?? ''), $requestedTour) === 0
+                || strcasecmp((string) ($t['code'] ?? ''), $requestedTour) === 0;
+        });
 
         $contactPage = Page::where('slug', 'contact-us')
             ->where('is_active', true)
@@ -610,6 +619,9 @@ class IndexController extends Controller
         return view('frontend.pages.contact', [
             'tours' => $tours,
             'contactPage' => $contactPage,
+            'selectedTour' => $selectedTour,
+            'enquirySource' => $request->query('source', $selectedTour ? 'tour_detail' : 'contact'),
+            'originDetail' => $request->query('origin', ''),
         ]);
     }
 
@@ -623,23 +635,32 @@ class IndexController extends Controller
             'email' => ['required', 'email', 'max:255'],
             'phone' => ['nullable', 'string', 'max:40'],
             'country' => ['nullable', 'string', 'max:80'],
-            'tour_code' => ['nullable', 'string', 'max:60'],
+            'tour_code' => ['nullable', 'string', 'max:120'],
+            'travel_dates' => ['nullable', 'string', 'max:120'],
+            'group_size' => ['nullable', 'string', 'max:60'],
             'message' => ['required', 'string', 'max:2000'],
-            'source' => ['nullable', 'in:quick_enquiry,contact,customise_tour'],
+            'source' => ['nullable', 'string', 'max:40'],
+            'origin_detail' => ['nullable', 'string', 'max:255'],
         ]);
 
         $tourId = null;
         if (! empty($validated['tour_code'])) {
-            $tourId = Tour::where('code', $validated['tour_code'])->value('id');
+            $lookup = trim($validated['tour_code']);
+            $tourId = Tour::where('slug', $lookup)
+                ->orWhere('code', $lookup)
+                ->value('id');
         }
 
         Enquiry::create([
             'tour_id' => $tourId,
-            'source' => $validated['source'] ?? 'contact',
+            'source' => $validated['source'] ?: 'contact',
+            'origin_detail' => $validated['origin_detail'] ?? null,
             'full_name' => $validated['full_name'],
             'email' => $validated['email'],
             'phone' => $validated['phone'] ?? null,
             'country' => $validated['country'] ?? null,
+            'travel_dates' => $validated['travel_dates'] ?? null,
+            'group_size' => $validated['group_size'] ?? null,
             'message' => $validated['message'],
             'status' => 'new',
         ]);

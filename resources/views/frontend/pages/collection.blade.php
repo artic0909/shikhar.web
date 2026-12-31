@@ -55,6 +55,7 @@
                             <form method="POST" action="{{ route('enquiry.store') }}" class="p-4 rounded" style="background: #f8fafc; border: 1px solid #e2e8f0;">
                                 @csrf
                                 <input type="hidden" name="source" value="customise_tour" />
+                                <input type="hidden" name="origin_detail" value="Private Tours: Customise A Tour" />
                                 <h5 class="font-weight-bold text-dark mb-3">Request Custom Itinerary</h5>
                                 <div class="mb-2"><input type="text" name="full_name" value="{{ old('full_name') }}" class="form-control" placeholder="Full Name *" required></div>
                                 <div class="mb-2"><input type="email" name="email" value="{{ old('email') }}" class="form-control" placeholder="Email Address *" required></div>
@@ -114,9 +115,13 @@
                                         <p class="small text-muted mb-3 flex-grow-1" style="line-height: 1.5;">
                                             <strong>Route:</strong> {{ $tour['route'] }}
                                         </p>
+                                        @php
+                                            $colSource = $routeName === 'private-tours.show' ? 'private_tour' : 'group_tour';
+                                            $colOrigin = $groupLabel . ': ' . $pageTitle;
+                                        @endphp
                                         <div class="d-flex pt-2 border-top" style="gap: 8px;">
                                             <a href="{{ route('tours.show', $tour['slug']) }}" class="shi-btn btncol flex-fill text-center" style="padding: 7px 10px; font-size: 12px;">View Itinerary</a>
-                                            <a href="{{ route('contact', ['tour' => $tour['code']]) }}" class="shi-btn flex-fill text-center" style="padding: 7px 10px; font-size: 12px;">Book Now</a>
+                                            <a href="{{ route('contact', ['tour' => $tour['slug'], 'source' => $colSource, 'origin' => $colOrigin]) }}" class="shi-btn flex-fill text-center" style="padding: 7px 10px; font-size: 12px;">Book Now</a>
                                         </div>
                                     </div>
                                 </div>
@@ -148,9 +153,13 @@
                                         <p class="small text-muted mb-3 flex-grow-1" style="line-height: 1.5;">
                                             <strong>Route:</strong> {{ $tour['route'] }}
                                         </p>
+                                        @php
+                                            $colSource = $routeName === 'private-tours.show' ? 'private_tour' : 'group_tour';
+                                            $colOrigin = $groupLabel . ': ' . $pageTitle;
+                                        @endphp
                                         <div class="d-flex pt-2 border-top" style="gap: 8px;">
                                             <a href="{{ route('tours.show', $tour['slug']) }}" class="shi-btn btncol flex-fill text-center" style="padding: 7px 10px; font-size: 12px;">View Itinerary</a>
-                                            <a href="{{ route('contact', ['tour' => $tour['code']]) }}" class="shi-btn flex-fill text-center" style="padding: 7px 10px; font-size: 12px;">Book Now</a>
+                                            <a href="{{ route('contact', ['tour' => $tour['slug'], 'source' => $colSource, 'origin' => $colOrigin]) }}" class="shi-btn flex-fill text-center" style="padding: 7px 10px; font-size: 12px;">Book Now</a>
                                         </div>
                                     </div>
                                 </div>

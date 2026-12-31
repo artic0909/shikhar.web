@@ -207,10 +207,18 @@
                                 <div class="shi-stxt"><span>Highlights :</span> {{ $tour['highlights'] }}</div>
                                 <div class="shi-stxt"><span>Places Covered:</span> {{ $tour['route'] }}</div>
 
+                                @php
+                                    $enqSource = request()->filled('destination')
+                                        ? 'destination'
+                                        : (request()->routeIs('themes.show') || request()->filled('theme') ? 'trip_theme' : 'tibet_tour');
+                                    $enqOrigin = request()->filled('destination')
+                                        ? 'Destination: ' . ucwords(str_replace('-', ' ', (string) request('destination')))
+                                        : ($enqSource === 'trip_theme' ? 'Trip Theme: ' . ($tour['theme'] ?? $pageTitle) : $pageTitle);
+                                @endphp
                                 <ul class="btnall">
-                                    <li><a href="{{ route('contact') }}">Book Now</a></li>
+                                    <li><a href="{{ route('contact', ['tour' => $tour['slug'], 'source' => $enqSource, 'origin' => $enqOrigin]) }}">Book Now</a></li>
                                     <li><a href="{{ route('tours.show', $tour['slug']) }}">View Itinerary</a></li>
-                                    <li><a href="mailto:info@tibettrekkingtour.com?Subject={{ rawurlencode($tour['title']) }}">Send E-mail <span class="hideb">Enquiry</span></a></li>
+                                    <li><a href="{{ route('contact', ['tour' => $tour['slug'], 'source' => $enqSource, 'origin' => $enqOrigin]) }}">Send E-mail <span class="hideb">Enquiry</span></a></li>
                                 </ul>
                             </div>
                         </div>

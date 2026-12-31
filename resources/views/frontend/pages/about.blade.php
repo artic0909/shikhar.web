@@ -283,7 +283,7 @@
                         <h2 class="tt-sec-title text-white mb-1">Ask Our Experts</h2>
                         <p class="mb-0" style="color: #cbd5e1; font-size: 14px;">Speak directly with our Lhasa &amp; Kathmandu travel specialists for custom itineraries and permit advice.</p>
                     </div>
-                    <a href="{{ route('contact') }}" class="btn btn-warning font-weight-bold mt-3 mt-md-0" style="background: #eab308; border-color: #eab308; color: #1e293b; border-radius: 8px; padding: 10px 22px;">
+                    <a href="{{ route('contact', ['source' => 'about', 'origin' => 'About Us Page']) }}" class="btn btn-warning font-weight-bold mt-3 mt-md-0" style="background: #eab308; border-color: #eab308; color: #1e293b; border-radius: 8px; padding: 10px 22px;">
                         Send Custom Enquiry <i class="fa fa-paper-plane ml-1"></i>
                     </a>
                 </div>

@@ -131,7 +131,7 @@
                                 <div class="shi-durationinner">{{ $tour->duration }}</div>
                                 <div class="shi-theadinner"><a href="{{ route('tours.show', $tour->slug) }}">{{ $tour->short_title ?: $tour->title }}</a></div>
                                 <p class="shi-textinner">{{ $tour->route ?: \Illuminate\Support\Str::limit($tour->highlights, 110) }}</p>
-                                <a href="{{ route('tours.show', $tour->slug) }}" class="shi-btn btncol">Book Now</a>
+                                <a href="{{ route('contact', ['tour' => $tour->slug, 'source' => 'home', 'origin' => 'Home Page: Featured Tours']) }}" class="shi-btn btncol">Book Now</a>
                             </div>
                         </div>
                     </li>
@@ -157,7 +157,7 @@
                                 <div class="shi-durationinner">{{ $tour->duration }}</div>
                                 <div class="shi-theadinner"><a href="{{ route('tours.show', $tour->slug) }}">{{ $tour->short_title ?: $tour->title }}</a></div>
                                 <p class="shi-textinner">{{ $tour->route ?: \Illuminate\Support\Str::limit($tour->highlights, 110) }}</p>
-                                <a href="{{ route('tours.show', $tour->slug) }}" class="shi-btn btncol">Book Now</a>
+                                <a href="{{ route('contact', ['tour' => $tour->slug, 'source' => 'home', 'origin' => 'Home Page: Kailash & Treks']) }}" class="shi-btn btncol">Book Now</a>
                             </div>
                         </div>
                     </li>
@@ -187,7 +187,7 @@
                                 <div class="shi-durationinner">{{ $tour->duration }}</div>
                                 <div class="shi-theadinner"><a href="{{ route('tours.show', $tour->slug) }}">{{ $tour->short_title ?: $tour->title }}</a></div>
                                 <p class="shi-textinner">{{ $tour->route ?: \Illuminate\Support\Str::limit($tour->highlights, 110) }}</p>
-                                <a href="{{ route('tours.show', $tour->slug) }}" class="shi-btn btncol">Book Now</a>
+                                <a href="{{ route('contact', ['tour' => $tour->slug, 'source' => 'home', 'origin' => 'Home Page: Signature Tours']) }}" class="shi-btn btncol">Book Now</a>
                             </div>
                         </div>
                     </li>

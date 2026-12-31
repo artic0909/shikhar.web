@@ -13,22 +13,57 @@ class EnquiryController extends Controller
 {
     use HandlesIndexTable;
 
+    public const SOURCES = [
+        'private_tour' => 'Private Tour',
+        'group_tour' => 'Group Tour',
+        'trip_theme' => 'Trip Theme',
+        'destination' => 'Destination',
+        'tibet_tour' => 'Tibet Tour',
+        'tour_detail' => 'Tour Detail',
+        'customise_tour' => 'Custom Tour',
+        'quick_enquiry' => 'Quick Enquiry',
+        'home' => 'Home Page',
+        'contact' => 'Contact Page',
+        'about' => 'About Page',
+        'testimonial' => 'Testimonials',
+    ];
+
     public function index(Request $request): View
     {
         $query = Enquiry::with('tour')->orderByDesc('id');
 
-        $this->applySearchFilter($query, $request, ['full_name', 'email', 'phone', 'country', 'message']);
+        $this->applySearchFilter($query, $request, ['full_name', 'email', 'phone', 'country', 'origin_detail', 'message']);
 
         if ($status = $request->query('status')) {
             $query->where('status', $status);
         }
 
         if ($source = $request->query('source')) {
-            $query->where('source', $source);
+            if ($source === 'quick_enquiry') {
+                $query->whereIn('source', ['quick_enquiry', 'quick']);
+            } elseif ($source === 'customise_tour') {
+                $query->whereIn('source', ['customise_tour', 'custom_tour']);
+            } else {
+                $query->where('source', $source);
+            }
+        }
+
+        $sourceCounts = ['all' => Enquiry::count()];
+        foreach (array_keys(self::SOURCES) as $key) {
+            if ($key === 'quick_enquiry') {
+                $sourceCounts[$key] = Enquiry::whereIn('source', ['quick_enquiry', 'quick'])->count();
+            } elseif ($key === 'customise_tour') {
+                $sourceCounts[$key] = Enquiry::whereIn('source', ['customise_tour', 'custom_tour'])->count();
+            } else {
+                $sourceCounts[$key] = Enquiry::where('source', $key)->count();
+            }
         }
 
         return view('admin.enquiries.index', [
             'enquiries' => $this->paginateIndex($query, $request, 10),
+            'sources' => self::SOURCES,
+            'sourceCounts' => $sourceCounts,
+            'activeSource' => $request->query('source'),
         ]);
     }
 

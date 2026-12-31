@@ -10,6 +10,7 @@ class Enquiry extends Model
     protected $fillable = [
         'tour_id',
         'source',
+        'origin_detail',
         'full_name',
         'email',
         'phone',

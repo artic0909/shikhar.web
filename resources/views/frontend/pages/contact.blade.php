@@ -32,9 +32,21 @@
                         </ul>
                     </div>
                 @endif
+                @if(!empty($selectedTour) || !empty($originDetail))
+                    <div class="p-3 mb-3 rounded" style="background: #fefce8; border: 1px solid #fde047; color: #1e293b; font-size: 14px;">
+                        @if(!empty($originDetail))
+                            <div><strong>Enquiry Source:</strong> {{ $originDetail }}</div>
+                        @endif
+                        @if(!empty($selectedTour))
+                            <div><strong>Selected Tour:</strong> {{ $selectedTour['code'] }} &mdash; {{ $selectedTour['title'] }}</div>
+                        @endif
+                    </div>
+                @endif
+
                 <form method="POST" action="{{ route('enquiry.store') }}" class="mt-4">
                     @csrf
-                    <input type="hidden" name="source" value="contact" />
+                    <input type="hidden" name="source" value="{{ old('source', $enquirySource ?? 'contact') }}" />
+                    <input type="hidden" name="origin_detail" value="{{ old('origin_detail', $originDetail ?? '') }}" />
                     <div class="row">
                         <div class="col-12 col-md-6 mb-3">
                             <label class="font-weight-bold">Full Name *</label>
@@ -53,7 +65,13 @@
                             <select name="tour_code" class="form-control">
                                 <option value="">Select a Tour (Optional)</option>
                                 @foreach($tours as $tour)
-                                    <option value="{{ $tour['code'] }}" @selected(old('tour_code', request()->query('tour')) === $tour['code'])>{{ $tour['code'] }} &mdash; {{ $tour['short_title'] }}</option>
+                                    @php
+                                        $optVal = $tour['slug'] ?: $tour['code'];
+                                        $isSel = old('tour_code') !== null
+                                            ? (old('tour_code') === $optVal || old('tour_code') === ($tour['code'] ?? ''))
+                                            : (!empty($selectedTour) && (($selectedTour['slug'] ?? '') === ($tour['slug'] ?? '') || ($selectedTour['code'] ?? '') === ($tour['code'] ?? '')));
+                                    @endphp
+                                    <option value="{{ $optVal }}" @selected($isSel)>{{ $tour['code'] }} &mdash; {{ $tour['short_title'] }}</option>
                                 @endforeach
                             </select>
                         </div>

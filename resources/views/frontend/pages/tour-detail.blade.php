@@ -177,7 +177,7 @@
                         <li><i class="fa fa-file-text-o"></i> <strong>Permit:</strong> {{ $tour['travel_notice'] ?: 'Tibet Travel Permit Required' }}</li>
                     </ul>
                     <div class="mt-3 text-center">
-                        <a href="{{ route('contact', ['tour' => $tour['code']]) }}" class="shi-btn btncol d-inline-block">Enquire Now</a>
+                        <a href="{{ route('contact', ['tour' => $tour['slug'], 'source' => 'tour_detail', 'origin' => 'Tour Detail: ' . ($tour['code'] ?? '') . ' — ' . ($tour['short_title'] ?? '')]) }}" class="shi-btn btncol d-inline-block">Enquire Now</a>
                     </div>
                 </div>
 
