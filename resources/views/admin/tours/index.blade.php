@@ -31,6 +31,15 @@
                 'placeholder' => 'All Tour Types',
                 'options' => ['both' => 'Both Private & Group', 'private' => 'Private Only', 'group' => 'Group Only'],
             ],
+            [
+                'name' => 'featured_section',
+                'placeholder' => 'All Home Sections',
+                'options' => [
+                    'featured' => 'Featured Tours',
+                    'kailash' => 'Kailash & Treks',
+                    'signature' => 'Signature Tours',
+                ],
+            ],
         ],
     ])
 
@@ -45,6 +54,7 @@
                     <th>Theme</th>
                     <th>Duration</th>
                     <th>Days</th>
+                    <th>Home Section</th>
                     <th>Status</th>
                     <th>Actions</th>
                 </tr>
@@ -59,6 +69,17 @@
                         <td>{{ $tour->tripTheme?->title ?? '—' }}</td>
                         <td>{{ $tour->duration }}</td>
                         <td>{{ $tour->itineraries_count }}</td>
+                        <td>
+                            <form method="POST" action="{{ route('admin.tours.featured-section', $tour) }}">
+                                @csrf @method('PATCH')
+                                <select name="featured_section" onchange="this.form.submit()" class="form-control-metis" style="padding: 4px 8px; font-size: 12px; min-width: 145px;">
+                                    <option value="">— None —</option>
+                                    <option value="featured" @selected($tour->featured_section === 'featured')>Featured Tours</option>
+                                    <option value="kailash" @selected($tour->featured_section === 'kailash')>Kailash &amp; Treks</option>
+                                    <option value="signature" @selected($tour->featured_section === 'signature')>Signature Tours</option>
+                                </select>
+                            </form>
+                        </td>
                         <td>
                             <span class="pill-badge {{ $tour->is_active ? 'pill-green' : 'pill-red' }}">
                                 {{ $tour->is_active ? 'Active' : 'Hidden' }}
@@ -76,7 +97,7 @@
                         </td>
                     </tr>
                 @empty
-                    <tr><td colspan="9" style="text-align: center; color: #6b7280; padding: 24px;">No tour packages found.</td></tr>
+                    <tr><td colspan="10" style="text-align: center; color: #6b7280; padding: 24px;">No tour packages found.</td></tr>
                 @endforelse
             </tbody>
         </table>

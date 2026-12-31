@@ -22,6 +22,7 @@ Route::middleware('admin.auth')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     Route::post('/tours/bulk-destroy', [TourController::class, 'bulkDestroy'])->name('tours.bulk-destroy');
+    Route::patch('/tours/{tour}/featured-section', [TourController::class, 'updateFeaturedSection'])->name('tours.featured-section');
     Route::resource('tours', TourController::class)->except(['show']);
 
     Route::post('/themes/bulk-destroy', [ThemeController::class, 'bulkDestroy'])->name('themes.bulk-destroy');

@@ -34,10 +34,27 @@ class TourController extends Controller
             $query->where('tour_type', $tourType);
         }
 
+        if ($featuredSection = $request->query('featured_section')) {
+            $query->where('featured_section', $featuredSection);
+        }
+
         return view('admin.tours.index', [
             'tours' => $this->paginateIndex($query, $request, 10),
             'themes' => TripTheme::orderBy('title')->get(),
         ]);
+    }
+
+    public function updateFeaturedSection(Request $request, Tour $tour): RedirectResponse
+    {
+        $validated = $request->validate([
+            'featured_section' => ['nullable', 'in:featured,kailash,signature'],
+        ]);
+
+        $tour->update([
+            'featured_section' => $validated['featured_section'] ?: null,
+        ]);
+
+        return back()->with('success', 'Tour home section updated.');
     }
 
     public function bulkDestroy(Request $request): RedirectResponse

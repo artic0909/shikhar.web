@@ -6,7 +6,7 @@
     <div class="page-head">
         <div>
             <h1>Destinations ({{ $destinations->total() }})</h1>
-            <p>Manage Tibet regions shown on the Destinations page and header</p>
+            <p>Manage Tibet regions — top 3 active destinations by Sort Order appear in &ldquo;Discover Tibet&rsquo;s Sacred Regions&rdquo; on Home Page</p>
         </div>
         <div class="head-actions">
             <a href="{{ route('admin.destinations.create') }}" class="btn-primary-metis"><i class="fa fa-plus"></i> Add Destination</a>
@@ -20,6 +20,9 @@
         'bulkTarget' => 'destinations-table',
     ])
 
+    @php
+        $homeDestIds = \App\Models\Destination::where('is_active', true)->orderBy('sort_order')->orderBy('id')->take(3)->pluck('id')->all();
+    @endphp
     <div class="metis-card" style="overflow-x: auto;">
         <table class="metis-table" data-bulk-table="destinations-table">
             <thead>
@@ -40,7 +43,12 @@
                         <td class="tt-check-col"><input type="checkbox" class="tt-row-check" value="{{ $dest->id }}"></td>
                         <td class="tt-index-col">{{ ($destinations->firstItem() ?? 1) + $loop->index }}</td>
                         <td>{{ $dest->sort_order }}</td>
-                        <td><strong>{{ $dest->title }}</strong></td>
+                        <td>
+                            <strong>{{ $dest->title }}</strong>
+                            @if(in_array($dest->id, $homeDestIds, true))
+                                <span class="pill-badge pill-blue" style="margin-left: 6px;">Home Top 3</span>
+                            @endif
+                        </td>
                         <td style="color: #6b7280;">{{ $dest->subtitle }}</td>
                         <td>{{ $dest->tours_count }}</td>
                         <td><span class="pill-badge {{ $dest->is_active ? 'pill-green' : 'pill-red' }}">{{ $dest->is_active ? 'Active' : 'Hidden' }}</span></td>

@@ -62,6 +62,15 @@
                         <option value="group" @selected(old('tour_type', $tour->tour_type) === 'group')>Group Only</option>
                     </select>
                 </div>
+                <div class="form-field">
+                    <label>Home Page Section</label>
+                    <select name="featured_section" class="form-control-metis">
+                        <option value="">— None (Not on Home Page) —</option>
+                        <option value="featured" @selected(old('featured_section', $tour->featured_section) === 'featured')>Featured Tibet &amp; Himalayan Tours</option>
+                        <option value="kailash" @selected(old('featured_section', $tour->featured_section) === 'kailash')>Kailash Yatra &amp; High-Altitude Treks</option>
+                        <option value="signature" @selected(old('featured_section', $tour->featured_section) === 'signature')>Signature Cultural &amp; Overland Tours</option>
+                    </select>
+                </div>
                 <div class="form-field full">
                     <label>Route</label>
                     <input type="text" name="route" value="{{ old('route', $tour->route) }}" class="form-control-metis">
