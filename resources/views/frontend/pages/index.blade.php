@@ -32,7 +32,7 @@
 
 @section('content')
     {{-- 1. Find a Tour Search Bar (shikhar.com UI) --}}
-    <div class="shi-searchbg sec-slide-effect">
+    <div class="shi-searchbg sec-slide-effect" @if(!empty($homeSections['find_tour']['bg_image'])) style="background-image:url('{{ asset($homeSections['find_tour']['bg_image']) }}'); background-size:cover; background-position:center;" @endif>
         <div class="container">
             <form name="formnewsearch" method="get" action="{{ route('tours.index') }}">
                 <ul class="shi-serblk">
@@ -56,6 +56,7 @@
                     <li>
                         <select class="form-control" id="days" name="days">
                             <option value="">Select Days</option>
+                            <option value="1-4">1 &ndash; 4 Days</option>
                             <option value="4-6">4 &ndash; 6 Days</option>
                             <option value="7-10">7 &ndash; 10 Days</option>
                             <option value="11-15">11 &ndash; 15 Days</option>
