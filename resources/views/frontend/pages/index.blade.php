@@ -129,6 +129,10 @@
                     </li>
                 @endforeach
             </ul>
+
+            <div class="viewallblk">
+                <a href="{{ route('tours.index') }}" class="shi-btn btncol">View All Featured Tours</a>
+            </div>
         </div>
     </div>
 

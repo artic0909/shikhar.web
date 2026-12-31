@@ -383,6 +383,22 @@
         /* #FAD216 Theme Accents on shikhar.com UI Sections (native style.css layout & responsive preserved) */
         .shi-onpack {
             background: #FAD216 !important;
+            padding: 50px 0 !important;
+        }
+        .shi-onpack .viewallblk {
+            clear: both;
+            margin-top: 0 !important;
+            padding-top: 105px !important;
+            position: relative;
+            z-index: 2;
+        }
+        .shi-onpack .viewallblk .shi-btn.btncol {
+            background-color: #49452c !important;
+            color: #FAD216 !important;
+        }
+        .shi-onpack .viewallblk .shi-btn.btncol:hover {
+            background-color: #1e293b !important;
+            color: #ffffff !important;
         }
         .shi-btn.btncol {
             background-color: #FAD216 !important;
