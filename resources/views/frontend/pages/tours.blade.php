@@ -61,7 +61,7 @@
                         </select>
                     </li>
                     <li>
-                        <input type="month" class="form-control" name="month" id="destination_of_month_id" min="{{ now()->format('Y-m') }}" value="{{ preg_match('/^\d{4}-\d{2}$/', (string) request('month')) ? request('month') : '' }}" title="Select Travel Month & Year" style="min-width: 165px;">
+                        <input type="month" class="form-control" name="month" id="destination_of_month_id" min="{{ now()->format('Y-m') }}" value="{{ preg_match('/^\d{4}-\d{2}$/', (string) request('month')) ? request('month') : '' }}" title="Select Travel Month & Year">
                     </li>
                     <li>
                         <input type="submit" value="Submit" class="shi-btn">

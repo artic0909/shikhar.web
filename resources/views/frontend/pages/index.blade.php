@@ -64,7 +64,7 @@
                         </select>
                     </li>
                     <li>
-                        <input type="month" class="form-control" name="month" id="destination_of_month_id" min="{{ now()->format('Y-m') }}" value="{{ request('month') }}" title="Select Travel Month & Year" style="min-width: 165px;">
+                        <input type="month" class="form-control" name="month" id="destination_of_month_id" min="{{ now()->format('Y-m') }}" value="{{ request('month') }}" title="Select Travel Month & Year">
                     </li>
                     <li>
                         <input id="searchbtn" type="submit" value="Search" class="shi-btn" />
@@ -114,7 +114,7 @@
 
             <ul class="tourlist">
                 @foreach($featuredTours as $tour)
-                    <li>
+                    <li @if($loop->iteration === 2) class="applytri" @endif>
                         <div class="tourinner">
                             <a href="{{ route('tours.show', $tour->slug) }}">
                                 <img src="{{ asset($tour->image ?: 'img/Potala.webp') }}" alt="{{ $tour->short_title ?: $tour->title }}" />
@@ -306,7 +306,7 @@
                             <div class="carousel-item {{ $loop->first ? 'active' : '' }}">
                                 <div class="card shadow-sm rounded-3">
                                     <div class="card-body">
-                                        <p class="card-text">&ldquo;{{ $review->quote }}&rdquo;</p>
+                                        <p class="card-text">&ldquo;{{ strip_tags($review->quote) }}&rdquo;</p>
                                         <div class="d-flex align-items-center pt-2">
                                             <div>
                                                 <h5 class="card-title fw-bold">{{ $review->author_name }}</h5>
