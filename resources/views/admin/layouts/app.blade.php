@@ -973,7 +973,6 @@
                     <div class="sidebar-subnav">
                         <a href="{{ route('admin.pages.home') }}" class="sidebar-sublink {{ request()->routeIs('admin.pages.home') ? 'active' : '' }}">
                             <span>Home Page</span>
-                            <span class="pill-badge pill-muted">{{ $adminNavCounts['home_sections'] ?? 10 }}</span>
                         </a>
                         @foreach($sidebarPages as $sp)
                             <a href="{{ route('admin.pages.edit', $sp) }}" class="sidebar-sublink {{ request()->routeIs('admin.pages.edit') && (int) $currentPageId === (int) $sp->id ? 'active' : '' }}">
