@@ -4,11 +4,16 @@ namespace App\Providers;
 
 use App\Http\Controllers\Admin\PageController as AdminPageController;
 use App\Models\Destination;
+use App\Models\Enquiry;
+use App\Models\HeroSlide;
+use App\Models\NewsletterSubscriber;
 use App\Models\Page;
 use App\Models\Partner;
 use App\Models\SiteSetting;
+use App\Models\Testimonial;
 use App\Models\Tour;
 use App\Models\TourCollection;
+use App\Models\TripTheme;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
@@ -34,6 +39,76 @@ class AppServiceProvider extends ServiceProvider
     {
         $this->configureDefaults();
         $this->registerFrontendViewComposer();
+        $this->registerAdminViewComposer();
+    }
+
+    /**
+     * Share accurate live counts with all admin sidebar views.
+     */
+    protected function registerAdminViewComposer(): void
+    {
+        View::composer('admin.*', function ($view) {
+            $counts = [
+                'tours' => 0,
+                'themes' => 0,
+                'destinations' => 0,
+                'private_tours' => 0,
+                'group_tours' => 0,
+                'collections' => 0,
+                'client_feedback' => 0,
+                'video_feedback' => 0,
+                'travel_story' => 0,
+                'tripadvisor' => 0,
+                'testimonials' => 0,
+                'hero_slides' => 0,
+                'enquiries' => 0,
+                'partners' => 0,
+                'subscribers' => 0,
+                'partners_news' => 0,
+                'home_sections' => 10,
+            ];
+
+            try {
+                if (Schema::hasTable('tours')) {
+                    $counts['tours'] = Tour::count();
+                }
+                if (Schema::hasTable('trip_themes')) {
+                    $counts['themes'] = TripTheme::count();
+                }
+                if (Schema::hasTable('destinations')) {
+                    $counts['destinations'] = Destination::count();
+                }
+                if (Schema::hasTable('tour_collections')) {
+                    $counts['private_tours'] = TourCollection::where('group_type', 'private')->count();
+                    $counts['group_tours'] = TourCollection::where('group_type', 'group')->count();
+                    $counts['collections'] = $counts['private_tours'] + $counts['group_tours'];
+                }
+                if (Schema::hasTable('testimonials')) {
+                    $counts['client_feedback'] = Testimonial::where('type', 'client_feedback')->count();
+                    $counts['video_feedback'] = Testimonial::where('type', 'video_feedback')->count();
+                    $counts['travel_story'] = Testimonial::where('type', 'travel_story')->count();
+                    $counts['tripadvisor'] = Testimonial::where('type', 'tripadvisor')->count();
+                    $counts['testimonials'] = $counts['client_feedback'] + $counts['video_feedback'] + $counts['travel_story'] + $counts['tripadvisor'];
+                }
+                if (Schema::hasTable('hero_slides')) {
+                    $counts['hero_slides'] = HeroSlide::count();
+                }
+                if (Schema::hasTable('enquiries')) {
+                    $counts['enquiries'] = Enquiry::count();
+                }
+                if (Schema::hasTable('partners')) {
+                    $counts['partners'] = Partner::count();
+                }
+                if (Schema::hasTable('newsletter_subscribers')) {
+                    $counts['subscribers'] = NewsletterSubscriber::count();
+                }
+                $counts['partners_news'] = $counts['partners'] + $counts['subscribers'];
+            } catch (\Throwable $e) {
+                // Keep zero fallbacks before migrations run.
+            }
+
+            $view->with('adminNavCounts', $counts);
+        });
     }
 
     /**

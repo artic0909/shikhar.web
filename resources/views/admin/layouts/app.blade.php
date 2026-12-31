@@ -190,6 +190,7 @@
         .pill-red { background: #ef4444; color: #ffffff; }
         .pill-green { background: #10b981; color: #ffffff; }
         .pill-blue { background: #2563eb; color: #ffffff; }
+        .pill-muted { background: #f3f4f6; color: #374151; }
 
         /* Main Area */
         .admin-main {
@@ -880,16 +881,17 @@
 
                 <a href="{{ route('admin.tours.index') }}" class="sidebar-link {{ request()->routeIs('admin.tours.*') ? 'active' : '' }}">
                     <span class="sidebar-link-left"><i class="fa fa-cube"></i> Tour Packages</span>
-                    <span class="pill-badge pill-red">Hot</span>
+                    <span class="pill-badge pill-red">{{ $adminNavCounts['tours'] ?? 0 }}</span>
                 </a>
 
                 <a href="{{ route('admin.themes.index') }}" class="sidebar-link {{ request()->routeIs('admin.themes.*') ? 'active' : '' }}">
                     <span class="sidebar-link-left"><i class="fa fa-line-chart"></i> Trip Themes</span>
-                    <span class="pill-badge pill-green">10</span>
+                    <span class="pill-badge pill-green">{{ $adminNavCounts['themes'] ?? 0 }}</span>
                 </a>
 
                 <a href="{{ route('admin.destinations.index') }}" class="sidebar-link {{ request()->routeIs('admin.destinations.*') ? 'active' : '' }}">
                     <span class="sidebar-link-left"><i class="fa fa-map-marker"></i> Destinations</span>
+                    <span class="pill-badge pill-muted">{{ $adminNavCounts['destinations'] ?? 0 }}</span>
                 </a>
 
                 @php
@@ -899,17 +901,16 @@
                 <div class="sidebar-group {{ $isCollectionsRoute ? 'is-open' : '' }}" data-sidebar-group>
                     <button type="button" class="sidebar-link sidebar-group-toggle {{ $isCollectionsRoute ? 'active' : '' }}" aria-expanded="{{ $isCollectionsRoute ? 'true' : 'false' }}">
                         <span class="sidebar-link-left"><i class="fa fa-compass"></i> Private &amp; Group</span>
-                        <span style="display:flex;align-items:center;gap:6px;">
-                            <span class="pill-badge pill-blue">2</span>
-                            <i class="fa fa-chevron-down sidebar-group-chevron"></i>
-                        </span>
+                        <i class="fa fa-chevron-down sidebar-group-chevron"></i>
                     </button>
                     <div class="sidebar-subnav">
                         <a href="{{ route('admin.collections.index', ['group_type' => 'private']) }}" class="sidebar-sublink {{ $isCollectionsRoute && $currentCollectionType === 'private' ? 'active' : '' }}">
                             <span>Private Tours</span>
+                            <span class="pill-badge pill-muted">{{ $adminNavCounts['private_tours'] ?? 0 }}</span>
                         </a>
                         <a href="{{ route('admin.collections.index', ['group_type' => 'group']) }}" class="sidebar-sublink {{ $isCollectionsRoute && $currentCollectionType === 'group' ? 'active' : '' }}">
                             <span>Group Tours</span>
+                            <span class="pill-badge pill-muted">{{ $adminNavCounts['group_tours'] ?? 0 }}</span>
                         </a>
                     </div>
                 </div>
@@ -921,33 +922,36 @@
                 <div class="sidebar-group {{ $isTestimonialsRoute ? 'is-open' : '' }}" data-sidebar-group>
                     <button type="button" class="sidebar-link sidebar-group-toggle {{ $isTestimonialsRoute ? 'active' : '' }}" aria-expanded="{{ $isTestimonialsRoute ? 'true' : 'false' }}">
                         <span class="sidebar-link-left"><i class="fa fa-star-o"></i> Testimonials</span>
-                        <span style="display:flex;align-items:center;gap:6px;">
-                            <span class="pill-badge pill-blue">4</span>
-                            <i class="fa fa-chevron-down sidebar-group-chevron"></i>
-                        </span>
+                        <i class="fa fa-chevron-down sidebar-group-chevron"></i>
                     </button>
                     <div class="sidebar-subnav">
                         <a href="{{ route('admin.testimonials.index', ['type' => 'client_feedback']) }}" class="sidebar-sublink {{ $isTestimonialsRoute && $currentTestimonialType === 'client_feedback' ? 'active' : '' }}">
                             <span>Client Feedback</span>
+                            <span class="pill-badge pill-muted">{{ $adminNavCounts['client_feedback'] ?? 0 }}</span>
                         </a>
                         <a href="{{ route('admin.testimonials.index', ['type' => 'video_feedback']) }}" class="sidebar-sublink {{ $isTestimonialsRoute && $currentTestimonialType === 'video_feedback' ? 'active' : '' }}">
                             <span>Video Feedback</span>
+                            <span class="pill-badge pill-muted">{{ $adminNavCounts['video_feedback'] ?? 0 }}</span>
                         </a>
                         <a href="{{ route('admin.testimonials.index', ['type' => 'travel_story']) }}" class="sidebar-sublink {{ $isTestimonialsRoute && $currentTestimonialType === 'travel_story' ? 'active' : '' }}">
                             <span>Travel Stories</span>
+                            <span class="pill-badge pill-muted">{{ $adminNavCounts['travel_story'] ?? 0 }}</span>
                         </a>
                         <a href="{{ route('admin.testimonials.index', ['type' => 'tripadvisor']) }}" class="sidebar-sublink {{ $isTestimonialsRoute && $currentTestimonialType === 'tripadvisor' ? 'active' : '' }}">
                             <span>Tripadvisor Review</span>
+                            <span class="pill-badge pill-muted">{{ $adminNavCounts['tripadvisor'] ?? 0 }}</span>
                         </a>
                     </div>
                 </div>
 
                 <a href="{{ route('admin.hero-slides.index') }}" class="sidebar-link {{ request()->routeIs('admin.hero-slides.*') ? 'active' : '' }}">
                     <span class="sidebar-link-left"><i class="fa fa-picture-o"></i> Hero Slides</span>
+                    <span class="pill-badge pill-muted">{{ $adminNavCounts['hero_slides'] ?? 0 }}</span>
                 </a>
 
                 <a href="{{ route('admin.enquiries.index') }}" class="sidebar-link {{ request()->routeIs('admin.enquiries.*') ? 'active' : '' }}">
                     <span class="sidebar-link-left"><i class="fa fa-comment-o"></i> Enquiries</span>
+                    <span class="pill-badge pill-muted">{{ $adminNavCounts['enquiries'] ?? 0 }}</span>
                 </a>
 
                 @php
@@ -964,14 +968,12 @@
                 <div class="sidebar-group {{ $isPagesRoute ? 'is-open' : '' }}" data-sidebar-group>
                     <button type="button" class="sidebar-link sidebar-group-toggle {{ $isPagesRoute ? 'active' : '' }}" aria-expanded="{{ $isPagesRoute ? 'true' : 'false' }}">
                         <span class="sidebar-link-left"><i class="fa fa-file-text-o"></i> Pages</span>
-                        <span style="display:flex;align-items:center;gap:6px;">
-                            <span class="pill-badge pill-blue">{{ $sidebarPages->count() + 1 }}</span>
-                            <i class="fa fa-chevron-down sidebar-group-chevron"></i>
-                        </span>
+                        <i class="fa fa-chevron-down sidebar-group-chevron"></i>
                     </button>
                     <div class="sidebar-subnav">
                         <a href="{{ route('admin.pages.home') }}" class="sidebar-sublink {{ request()->routeIs('admin.pages.home') ? 'active' : '' }}">
                             <span>Home Page</span>
+                            <span class="pill-badge pill-muted">{{ $adminNavCounts['home_sections'] ?? 10 }}</span>
                         </a>
                         @foreach($sidebarPages as $sp)
                             <a href="{{ route('admin.pages.edit', $sp) }}" class="sidebar-sublink {{ request()->routeIs('admin.pages.edit') && (int) $currentPageId === (int) $sp->id ? 'active' : '' }}">
@@ -987,17 +989,16 @@
                 <div class="sidebar-group {{ $isPartnersNewsRoute ? 'is-open' : '' }}" data-sidebar-group>
                     <button type="button" class="sidebar-link sidebar-group-toggle {{ $isPartnersNewsRoute ? 'active' : '' }}" aria-expanded="{{ $isPartnersNewsRoute ? 'true' : 'false' }}">
                         <span class="sidebar-link-left"><i class="fa fa-handshake-o"></i> Partners &amp; News</span>
-                        <span style="display:flex;align-items:center;gap:6px;">
-                            <span class="pill-badge pill-blue">2</span>
-                            <i class="fa fa-chevron-down sidebar-group-chevron"></i>
-                        </span>
+                        <i class="fa fa-chevron-down sidebar-group-chevron"></i>
                     </button>
                     <div class="sidebar-subnav">
                         <a href="{{ route('admin.partners.index') }}" class="sidebar-sublink {{ request()->routeIs('admin.partners.*') ? 'active' : '' }}">
                             <span>Partners</span>
+                            <span class="pill-badge pill-muted">{{ $adminNavCounts['partners'] ?? 0 }}</span>
                         </a>
                         <a href="{{ route('admin.subscribers.index') }}" class="sidebar-sublink {{ request()->routeIs('admin.subscribers.*') ? 'active' : '' }}">
                             <span>Newsletter</span>
+                            <span class="pill-badge pill-muted">{{ $adminNavCounts['subscribers'] ?? 0 }}</span>
                         </a>
                     </div>
                 </div>
