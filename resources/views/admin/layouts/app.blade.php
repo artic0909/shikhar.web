@@ -951,7 +951,7 @@
 
                 <a href="{{ route('admin.enquiries.index') }}" class="sidebar-link {{ request()->routeIs('admin.enquiries.*') ? 'active' : '' }}">
                     <span class="sidebar-link-left"><i class="fa fa-comment-o"></i> Enquiries</span>
-                    <span class="pill-badge pill-muted">{{ $adminNavCounts['enquiries'] ?? 0 }}</span>
+                    <span class="pill-badge {{ ($adminNavCounts['enquiries'] ?? 0) > 0 ? 'pill-red' : 'pill-muted' }}">{{ $adminNavCounts['enquiries'] ?? 0 }}</span>
                 </a>
 
                 @php
@@ -1030,9 +1030,11 @@
                     <button type="button" class="icon-btn" title="Fullscreen" onclick="document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()">
                         <i class="fa fa-expand"></i>
                     </button>
-                    <a href="{{ route('admin.enquiries.index') }}" class="icon-btn" title="Notifications">
+                    <a href="{{ route('admin.enquiries.index', ['status' => 'new']) }}" class="icon-btn" title="New Enquiries ({{ $adminNavCounts['enquiries'] ?? 0 }})">
                         <i class="fa fa-bell-o"></i>
-                        <span class="notif-dot">{{ \App\Models\Enquiry::where('status', 'new')->count() }}</span>
+                        @if(($adminNavCounts['enquiries'] ?? 0) > 0)
+                            <span class="notif-dot">{{ $adminNavCounts['enquiries'] }}</span>
+                        @endif
                     </a>
 
                     <div class="user-menu">

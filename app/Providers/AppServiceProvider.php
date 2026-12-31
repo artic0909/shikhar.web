@@ -94,7 +94,7 @@ class AppServiceProvider extends ServiceProvider
                     $counts['hero_slides'] = HeroSlide::count();
                 }
                 if (Schema::hasTable('enquiries')) {
-                    $counts['enquiries'] = Enquiry::count();
+                    $counts['enquiries'] = Enquiry::where('status', 'new')->count();
                 }
                 if (Schema::hasTable('partners')) {
                     $counts['partners'] = Partner::count();
