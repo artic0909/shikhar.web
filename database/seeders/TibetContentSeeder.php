@@ -223,17 +223,41 @@ class TibetContentSeeder extends Seeder
             NewsletterSubscriber::create(['email' => 'traveler@example.com', 'subscribed_at' => now()]);
         }
 
-        // 10. Seed Site Settings
+        // 10. Seed Site Settings & Home Page Sections
         $settings = [
             'site_name' => 'Tibet Trekking Tour',
             'contact_email' => 'info@tibettrekkingtour.com',
             'contact_phone' => '+977 1 555 0198',
+            'whatsapp_number' => '+977 1 555 0198',
             'lhasa_address' => 'Barkhor East Road, Lhasa, Tibet',
             'kathmandu_address' => 'Thamel Marg, Kathmandu, Nepal',
-            'theme_color' => '#FAD216',
+            'facebook_url' => '',
+            'instagram_url' => '',
+            'youtube_url' => '',
+            'twitter_url' => '',
+            'tripadvisor_url' => '',
+            'trustpilot_url' => '',
+            'google_reviews_url' => '',
         ];
         foreach ($settings as $key => $val) {
-            SiteSetting::updateOrCreate(['key' => $key], ['value' => $val]);
+            SiteSetting::firstOrCreate(['key' => $key], ['value' => $val]);
+        }
+
+        SiteSetting::firstOrCreate(
+            ['key' => 'home_sections'],
+            ['value' => json_encode(\App\Http\Controllers\Admin\PageController::HOME_SECTIONS)]
+        );
+
+        // 11. Assign Home Page featured_section slots on key tours if none assigned yet
+        if (Tour::whereNotNull('featured_section')->count() === 0) {
+            $slotMap = [
+                'featured' => ['lhasa-easy-hikes', 'everest-base-camp-shigatse-loop', 'namtso-lake-trek'],
+                'kailash' => ['mount-kailash-kora-pilgrimage-trek', 'ganden-to-samye-valley-trek', 'grand-tibet-trekking-circuit'],
+                'signature' => ['nyingchi-forest-lake-trails', 'yarlung-tsangpo-canyon-hike', 'yamdrok-lake-circuit-walk'],
+            ];
+            foreach ($slotMap as $section => $slugs) {
+                Tour::whereIn('slug', $slugs)->update(['featured_section' => $section]);
+            }
         }
     }
 }
